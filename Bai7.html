@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 – 1954) – Lịch sử 12</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH & THÔNG BÁO NỔI (TOAST)
+    ========================================================== */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 5 phần (4 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #991b1b 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #1e3a8a;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .poem-box {
+      background: #fef2f2;
+      border-left: 4px solid #b91c1c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #7f1d1d;
+    }
+
+    .keyword-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--green);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #fecaca;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#muc4" class="btn-nav">Mục 4</a>
+        <a href="#tongket" class="btn-nav">Tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 40:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 3</div>
+      <h1>BÀI 7: CUỘC KHÁNG CHIẾN CHỐNG THỰC DÂN PHÁP (1945 – 1954)</h1>
+      <p>Tóm tắt 4 mục lý thuyết bám sát SGK trang 37–44 kèm 5 sơ đồ tư duy SVG phóng to, 48 câu trắc nghiệm + 8 câu Đúng/Sai chuẩn đề tốt nghiệp THPT 2024–2025 và Bài kiểm tra chung 40 phút.</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 5 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Bối cảnh, Nam Bộ &amp; 1946–1950</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Bước phát triển mới (1951–1953)</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Điện Biên Phủ &amp; Giơ-ne-vơ</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#muc4" class="prog-item" id="prog-muc4">
+          <span><strong>Mục 4:</strong> Nguyên nhân &amp; Ý nghĩa</span>
+          <span class="prog-score" id="score-muc4">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (24 TN + 4 Đ/S • 40')</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ 0: TỔNG QUAN TOÀN BÀI (5 MỐC LỚN 1945 – 1954) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Trục thời gian 5 mốc lớn Kháng chiến chống Pháp (1945 – 1954)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Trục thời gian 5 mốc lớn Kháng chiến chống thực dân Pháp (1945 – 1954)')">
+          <rect x="0" y="0" width="820" height="250" rx="12" fill="#fffaf5"/>
+          <text x="410" y="28" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#991b1b">5 MỐC LỚN CUỘC KHÁNG CHIẾN CHỐNG THỰC DÂN PHÁP (1945 – 1954)</text>
+
+          <line x1="36" y1="78" x2="774" y2="78" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="774,70 794,78 774,86" fill="#dc2626"/>
+
+          <!-- Mốc 1: 23/9/1945 -->
+          <circle cx="92" cy="78" r="11" fill="#b91c1c" stroke="#fff" stroke-width="2.5"/>
+          <text x="92" y="57" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">23 – 9 – 1945</text>
+          <rect x="18" y="102" width="148" height="130" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="92" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">NAM BỘ KC</text>
+          <text x="26" y="144" font-size="11" fill="#1f2937">• Pháp đánh úp Sài Gòn</text>
+          <text x="26" y="162" font-size="11" fill="#1f2937">• Lập UBKC Nam Bộ</text>
+          <text x="26" y="180" font-size="11" fill="#1f2937">• Đơn vị Nam tiến</text>
+          <text x="26" y="202" font-size="11" font-weight="bold" fill="#991b1b">→ Bước đầu đánh bại</text>
+          <text x="26" y="218" font-size="11" font-weight="bold" fill="#991b1b">  “đánh nhanh thắng nhanh”</text>
+
+          <!-- Mốc 2: 19/12/1946 -->
+          <circle cx="250" cy="78" r="11" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+          <text x="250" y="57" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">19 – 12 – 1946</text>
+          <rect x="176" y="102" width="148" height="130" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="250" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">TOÀN QUỐC KC</text>
+          <text x="184" y="144" font-size="11" fill="#1f2937">• Lời kêu gọi TQKC</text>
+          <text x="184" y="162" font-size="11" fill="#1f2937">• Đô thị Bắc vĩ tuyến 16</text>
+          <text x="184" y="180" font-size="11" fill="#1f2937">• Giam chân Pháp, rút</text>
+          <text x="184" y="196" font-size="11" fill="#1f2937">  chủ lực lên chiến khu</text>
+          <text x="184" y="216" font-size="11" font-weight="bold" fill="#b45309">→ Thất bại 1 bước</text>
+
+          <!-- Mốc 3: 1947 -->
+          <circle cx="408" cy="78" r="11" fill="#15803d" stroke="#fff" stroke-width="2.5"/>
+          <text x="408" y="57" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">THU – ĐÔNG 1947</text>
+          <rect x="334" y="102" width="148" height="130" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+          <text x="408" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">CD VIỆT BẮC</text>
+          <text x="342" y="144" font-size="11" fill="#1f2937">• Phản công lớn đầu tiên</text>
+          <text x="342" y="162" font-size="11" fill="#1f2937">• Bảo vệ cơ quan đầu</text>
+          <text x="342" y="178" font-size="11" fill="#1f2937">  não kháng chiến</text>
+          <text x="342" y="202" font-size="11" font-weight="bold" fill="#15803d">→ Thất bại HOÀN TOÀN</text>
+          <text x="342" y="218" font-size="11" font-weight="bold" fill="#15803d">  “đánh nhanh thắng nhanh”</text>
+
+          <!-- Mốc 4: 1950–1951 -->
+          <circle cx="566" cy="78" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="2.5"/>
+          <text x="566" y="57" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">1950 – 1951</text>
+          <rect x="492" y="102" width="148" height="130" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+          <text x="566" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">BIÊN GIỚI &amp; ĐH II</text>
+          <text x="500" y="144" font-size="11" fill="#1f2937">• CD Biên giới 1950:</text>
+          <text x="500" y="160" font-size="11" font-weight="bold" fill="#1e40af">  Giành thế chủ động</text>
+          <text x="500" y="180" font-size="11" fill="#1f2937">• ĐH II (2-1951): Đảng</text>
+          <text x="500" y="196" font-size="11" fill="#1f2937">  Lao động Việt Nam</text>
+          <text x="500" y="216" font-size="11" fill="#1f2937">• Hậu phương lớn mạnh</text>
+
+          <!-- Mốc 5: 1953–1954 -->
+          <circle cx="724" cy="78" r="11" fill="#991b1b" stroke="#fff" stroke-width="2.5"/>
+          <text x="724" y="57" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">1953 – 1954</text>
+          <rect x="650" y="102" width="148" height="130" rx="9" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+          <text x="724" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">ĐIỆN BIÊN PHỦ</text>
+          <text x="658" y="144" font-size="11" fill="#1f2937">• Đông–Xuân 1953–1954</text>
+          <text x="658" y="162" font-size="11" font-weight="bold" fill="#991b1b">• Điện Biên Phủ (7-5-54)</text>
+          <text x="658" y="180" font-size="11" fill="#1f2937">  56 ngày đêm, 3 đợt</text>
+          <text x="658" y="202" font-size="11" font-weight="bold" fill="#1e40af">• Giơ-ne-vơ (21-7-54)</text>
+          <text x="658" y="218" font-size="11" fill="#1f2937">→ Miền Bắc giải phóng</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh 5 mốc lớn:</strong> Nam Bộ (1945) → Đô thị Bắc VT 16 (1946) → Việt Bắc (1947) → Biên giới (1950) &amp; ĐH II (1951) → Điện Biên Phủ &amp; Giơ-ne-vơ (1954).</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Trục thời gian 5 mốc lớn Kháng chiến chống thực dân Pháp (1945 – 1954)')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: BỐI CẢNH, NAM BỘ (1945) & NHỮNG NĂM ĐẦU (1946 – 1950)
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Bối cảnh lịch sử, Kháng chiến ở Nam Bộ (1945) &amp; Những năm đầu toàn quốc kháng chiến (1946 – 1950)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 37 – 40)</h3>
+          <ul class="theory-list">
+            <li><strong>Bối cảnh thế giới &amp; trong nước:</strong>
+              <br/>• <em>Thế giới:</em> Hệ thống XHCN đang hình thành; phong trào GPDT dâng cao; phong trào hoà bình, dân chủ phát triển; sự hình thành <strong>Trật tự hai cực I-an-ta</strong> và <strong>Chiến tranh lạnh</strong> tác động lớn đến Việt Nam.
+              <br/>• <em>Trong nước (“ngàn cân treo sợi tóc”):</em> Thuận lợi là nhân dân đã giành quyền làm chủ, đồng lòng ủng hộ cách mạng. Khó khăn: quân Đồng minh kéo vào, thế lực phản động chống phá, còn khoảng <strong>6 vạn quân Nhật</strong> chờ giải giáp, chính quyền và LLVT còn non trẻ, kinh tế nghèo nàn. Chính phủ Pháp lập đạo quân viễn chinh, cử <strong>Đác-giăng-li-ơ</strong> làm Cao uỷ Đông Dương nhằm xâm lược Việt Nam lần thứ hai.
+            </li>
+            <li><strong>Kháng chiến của nhân dân Nam Bộ (1945):</strong> Ngày 2–9–1945 Pháp xả súng ở Sài Gòn – Chợ Lớn; đêm 22 rạng sáng <strong>23 – 9 – 1945</strong> Pháp đánh úp trụ sở Uỷ ban hành chính Nam Bộ và cơ quan tự vệ Sài Gòn, mở đầu xâm lược lần hai. Ngày <strong>23 – 9 – 1945</strong> lập Uỷ ban kháng chiến Nam Bộ; cả nước chi viện, các đơn vị <strong>Nam tiến</strong> lên đường → bước đầu làm thất bại âm mưu <strong>“đánh nhanh, thắng nhanh”</strong>.</li>
+            <li><strong>Toàn quốc kháng chiến (1946 – 1950):</strong> Sau Hiệp ước Hoa – Pháp (28–2–1946), Chủ tịch Hồ Chí Minh kí <strong>Hiệp định Sơ bộ (6 – 3 – 1946)</strong>. Thực dân Pháp bội ước, đẩy mạnh xâm lược cả nước → ngày <strong>19 – 12 – 1946</strong> Chủ tịch Hồ Chí Minh ra <strong>Lời kêu gọi toàn quốc kháng chiến</strong>. Đường lối kháng chiến: <strong>toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế</strong>.</li>
+          </ul>
+
+          <div class="quote-box">
+            “...Hỡi đồng bào! Chúng ta phải đứng lên! Bất kì đàn ông, đàn bà, bất kì người già, người trẻ không chia tôn giáo, đảng phái, dân tộc. Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc. Ai có súng dùng súng. Ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc. Ai cũng phải ra sức chống thực dân Pháp cứu nước...”
+            <span class="quote-src">— Tư liệu 1 (Lời kêu gọi toàn quốc kháng chiến – Hồ Chí Minh Toàn tập, Tập 4, tr. 534)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> “Ngàn cân treo sợi tóc” • ~6 vạn quân Nhật • Đác-giăng-li-ơ • <strong>23–9–1945</strong> (Nam Bộ KC, Nam tiến) • Hiệp định Sơ bộ (6–3–1946) • <strong>19–12–1946</strong> (Toàn quốc KC) • 3 thắng lợi: ① Đô thị Bắc VT 16 (giam chân Pháp, “Quyết tử để Tổ quốc quyết sinh” 27–1–1947) → ② <strong>Việt Bắc 1947</strong> (phản công lớn đầu tiên, thất bại hoàn toàn “đánh nhanh thắng nhanh”) → ③ <strong>Biên giới 1950</strong> (tiến công lớn đầu tiên, Đông Khê – Đường số 4, phá sản Kế hoạch Rơ-ve, giành thế chủ động Bắc Bộ).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Thắng lợi tiêu biểu (1946 – 1950)</th>
+                <th style="width: 38%;">Diễn biến &amp; Kết quả</th>
+                <th style="width: 38%;">Ý nghĩa bước ngoặt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16</strong><br/>(19-12-1946 – 17-2-1947)</td>
+                <td>Ác liệt ở Hà Nội (Bắc Bộ Phủ, Bưu điện Bờ Hồ, ga Hàng Cỏ, phố Khâm Thiên...), Nam Định, Vinh... Giam chân Pháp; bộ đội chủ lực rút an toàn ra căn cứ. (27-1-1947: Bác gửi thư <em>“Quyết tử để Tổ quốc quyết sinh”</em>).</td>
+                <td>Làm thất bại một bước kế hoạch “đánh nhanh, thắng nhanh”; có thêm thời gian di chuyển cơ quan, cơ sở vật chất lên chiến khu; củng cố niềm tin cả nước.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Chiến dịch Việt Bắc thu – đông 1947</strong><br/>(10 – 12/1947)</td>
+                <td>Pháp tấn công lên Việt Bắc. Quân ta bao vây, đẩy lùi địch ở Chợ Đồn, Chợ Rã, Đoan Hùng... Đại bộ phận quân Pháp rút chạy; cơ quan đầu não được bảo vệ an toàn.</td>
+                <td>Là <strong>chiến dịch phản công lớn đầu tiên</strong>; làm <strong>thất bại hoàn toàn</strong> chiến lược “đánh nhanh, thắng nhanh” của thực dân Pháp.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Chiến dịch Biên giới thu – đông 1950</strong><br/>(9 – 10/1950)</td>
+                <td>Tấn công cứ điểm <strong>Đông Khê</strong>, mai phục trên <strong>Đường số 4</strong>. Giải phóng biên giới rộng lớn, mở đường liên lạc quốc tế, chọc thủng Hành lang Đông – Tây, phá sản <strong>Kế hoạch Rơ-ve</strong>.</td>
+                <td>Là <strong>chiến dịch tiến công lớn đầu tiên</strong> của bộ đội chủ lực; quân ta <strong>giành được thế chủ động trên chiến trường chính (Bắc Bộ)</strong>, mở ra bước phát triển mới.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 1 -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Từ Kháng chiến Nam Bộ (1945) đến Chiến dịch Biên giới (1950)')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff"/>
+            <rect x="145" y="14" width="530" height="44" rx="10" fill="#b91c1c"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">TỪ NAM BỘ (1945) ĐẾN GIÀNH THẾ CHỦ ĐỘNG (1950)</text>
+
+            <rect x="18" y="88" width="176" height="152" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="106" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">NAM BỘ (23-9-1945)</text>
+            <text x="28" y="138" font-size="11.5" fill="#1f2937">• Pháp đánh úp Sài Gòn</text>
+            <text x="28" y="158" font-size="11.5" fill="#1f2937">• Lập UBKC Nam Bộ,</text>
+            <text x="28" y="176" font-size="11.5" fill="#1f2937">  đơn vị Nam tiến.</text>
+            <text x="28" y="202" font-size="11.5" font-weight="bold" fill="#991b1b">→ Bước đầu đánh bại</text>
+            <text x="28" y="220" font-size="11.5" font-weight="bold" fill="#991b1b">  “đánh nhanh thắng nhanh”</text>
+
+            <polygon points="200,158 216,164 200,170" fill="#dc2626"/>
+
+            <rect x="222" y="88" width="176" height="152" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="310" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">ĐÔ THỊ BẮC VT 16</text>
+            <text x="232" y="138" font-size="11.5" fill="#1f2937">• 19-12-46 → 17-2-47</text>
+            <text x="232" y="158" font-size="11.5" fill="#1f2937">• Giam chân Pháp,</text>
+            <text x="232" y="176" font-size="11.5" fill="#1f2937">  rút lên chiến khu.</text>
+            <text x="232" y="202" font-size="11.5" font-weight="bold" fill="#b45309">→ Thất bại 1 bước</text>
+            <text x="232" y="220" font-size="11.5" font-weight="bold" fill="#b45309">  “đánh nhanh thắng nhanh”</text>
+
+            <polygon points="404,158 420,164 404,170" fill="#dc2626"/>
+
+            <rect x="426" y="88" width="176" height="152" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="514" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">VIỆT BẮC (1947)</text>
+            <text x="436" y="138" font-size="11.5" fill="#1f2937">• Phản công lớn đầu tiên</text>
+            <text x="436" y="158" font-size="11.5" fill="#1f2937">• Bảo vệ cơ quan đầu</text>
+            <text x="436" y="176" font-size="11.5" fill="#1f2937">  não kháng chiến.</text>
+            <text x="436" y="202" font-size="11.5" font-weight="bold" fill="#15803d">→ Thất bại HOÀN TOÀN</text>
+            <text x="436" y="220" font-size="11.5" font-weight="bold" fill="#15803d">  “đánh nhanh thắng nhanh”</text>
+
+            <polygon points="608,158 624,164 608,170" fill="#1d4ed8"/>
+
+            <rect x="630" y="88" width="172" height="152" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+            <text x="716" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">BIÊN GIỚI (1950)</text>
+            <text x="640" y="138" font-size="11.5" fill="#1f2937">• Tiến công lớn đầu tiên</text>
+            <text x="640" y="158" font-size="11.5" fill="#1f2937">• Đông Khê, Đường số 4</text>
+            <text x="640" y="176" font-size="11.5" fill="#1f2937">• Phá sản KH Rơ-ve</text>
+            <text x="640" y="202" font-size="11.5" font-weight="bold" fill="#1e40af">→ Giành thế chủ động</text>
+            <text x="640" y="220" font-size="11.5" font-weight="bold" fill="#1e40af">  trên chiến trường Bắc Bộ</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Từ Kháng chiến Nam Bộ (1945) đến Chiến dịch Biên giới (1950)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: BƯỚC PHÁT TRIỂN MỚI (1951 – 1953)
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner amber">
+        <span>2. Bước phát triển mới của cuộc kháng chiến toàn quốc (1951 – 1953)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 40 – 41)</h3>
+          <ul class="theory-list">
+            <li><strong>Chính trị:</strong> Tháng <strong>2 – 1951</strong>, Đại hội đại biểu lần thứ <strong>II</strong> của Đảng Cộng sản Đông Dương (tại Chiêm Hoá, Tuyên Quang) quyết định đổi tên Đảng là <strong>Đảng Lao động Việt Nam</strong> và khẳng định, bổ sung, hoàn chỉnh đường lối kháng chiến. Ngày <strong>3 – 3 – 1951</strong>, <strong>Mặt trận Liên Việt</strong> ra đời trên cơ sở hợp nhất Mặt trận Việt Minh và Hội Liên Việt.</li>
+            <li><strong>Kinh tế – Xã hội:</strong> Năm <strong>1952</strong>, cuộc vận động sản xuất và tiết kiệm phát triển sôi nổi; các ngành kinh tế cơ bản đáp ứng yêu cầu kháng chiến và đời sống nhân dân. Tháng <strong>12 – 1953</strong>, Quốc hội thông qua <strong>Luật Cải cách ruộng đất</strong> và quyết định tiến hành cải cách ruộng đất ở vùng tự do.</li>
+            <li><strong>Văn hoá – Thi đua:</strong> Sự nghiệp văn hoá, giáo dục, y tế được chú trọng phát triển. Năm <strong>1952</strong>, <strong>Đại hội Chiến sĩ thi đua và Cán bộ gương mẫu toàn quốc lần thứ nhất</strong> tổ chức tại chiến khu Việt Bắc tuyên dương những anh hùng đầu tiên; Chủ tịch Hồ Chí Minh khẳng định: <em>“Thi đua là yêu nước, yêu nước thì phải thi đua”</em>.</li>
+            <li><strong>Quân sự:</strong> Quân đội Việt Nam liên tiếp mở các chiến dịch tiến công, tiếp tục giữ vững quyền chủ động trên chiến trường: 3 chiến dịch <strong>Trần Hưng Đạo</strong> (Trung du), <strong>Hoàng Hoa Thám</strong> (Đường số 18), <strong>Quang Trung</strong> (Hà – Nam – Ninh) (cuối 1950 – giữa 1951); <strong>Hoà Bình</strong> (đông – xuân 1951–1952); <strong>Tây Bắc</strong> (thu – đông 1952); <strong>Thượng Lào</strong> (xuân – hè 1953).</li>
+          </ul>
+
+          <div class="quote-box">
+            “Vậy nhiệm vụ cơ bản của cách mạng Việt Nam là gì? Là:<br/>
+            a. Đánh đuổi bọn đế quốc xâm lược, làm cho Việt Nam hoàn toàn thống nhất và độc lập (phản đế);<br/>
+            b. Xoá bỏ những di tích phong kiến và nửa phong kiến, làm cho người cày có ruộng, phát triển chế độ dân chủ nhân dân (phản phong kiến);<br/>
+            c. Gây dựng cơ sở cho chủ nghĩa xã hội.”
+            <span class="quote-src">— Tư liệu 2 (Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 12, NXB Chính trị quốc gia, 2001, tr. 75)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Đại hội II (2–1951, Chiêm Hoá, Đảng Lao động VN, 3 nhiệm vụ) • Mặt trận Liên Việt (3–3–1951) • Sản xuất – tiết kiệm &amp; ĐH Chiến sĩ thi đua lần I (1952) • Luật Cải cách ruộng đất (12–1953) • 6 chiến dịch tiến công giữ vững quyền chủ động.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 2 (4 nhánh) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Bước phát triển mới toàn diện giai đoạn 1951 – 1953')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="165" y="14" width="490" height="44" rx="10" fill="#b45309"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BƯỚC PHÁT TRIỂN MỚI TOÀN DIỆN (1951 – 1953)</text>
+
+            <line x1="250" y1="58" x2="112" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="360" y1="58" x2="310" y2="92" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="460" y1="58" x2="510" y2="92" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="570" y1="58" x2="708" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="18" y="92" width="188" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="112" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. CHÍNH TRỊ</text>
+            <text x="30" y="142" font-size="11.5" font-weight="bold" fill="#991b1b">• ĐH II (2–1951):</text>
+            <text x="30" y="160" font-size="11.5" fill="#1f2937">  Đảng Lao động VN,</text>
+            <text x="30" y="178" font-size="11.5" fill="#1f2937">  3 nhiệm vụ cơ bản.</text>
+            <text x="30" y="204" font-size="11.5" font-weight="bold" fill="#991b1b">• 3–3–1951:</text>
+            <text x="30" y="222" font-size="11.5" fill="#1f2937">  Mặt trận Liên Việt.</text>
+
+            <rect x="216" y="92" width="188" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="310" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">2. KINH TẾ – XH</text>
+            <text x="228" y="142" font-size="11.5" fill="#1f2937">• 1952: Vận động sản</text>
+            <text x="228" y="160" font-size="11.5" fill="#1f2937">  xuất &amp; tiết kiệm.</text>
+            <text x="228" y="186" font-size="11.5" fill="#1f2937">• Kinh tế đáp ứng</text>
+            <text x="228" y="204" font-size="11.5" fill="#1f2937">  kháng chiến &amp; dân sinh.</text>
+            <text x="228" y="228" font-size="11.5" font-weight="bold" fill="#b45309">• 12-53: Luật CCRĐ.</text>
+
+            <rect x="416" y="92" width="188" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="510" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. VĂN HOÁ – THI ĐUA</text>
+            <text x="428" y="142" font-size="11.5" fill="#1f2937">• Chú trọng văn hoá,</text>
+            <text x="428" y="160" font-size="11.5" fill="#1f2937">  giáo dục, y tế.</text>
+            <text x="428" y="186" font-size="11.5" font-weight="bold" fill="#15803d">• ĐH Chiến sĩ thi đua</text>
+            <text x="428" y="204" font-size="11.5" fill="#1f2937">  lần I (1952, Việt Bắc):</text>
+            <text x="428" y="224" font-size="11" font-style="italic" fill="#15803d">  “Thi đua là yêu nước”</text>
+
+            <rect x="614" y="92" width="188" height="156" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="708" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">4. QUÂN SỰ</text>
+            <text x="626" y="140" font-size="11.5" fill="#1f2937">• Trần Hưng Đạo, Hoàng</text>
+            <text x="626" y="158" font-size="11.5" fill="#1f2937">  Hoa Thám, Quang Trung</text>
+            <text x="626" y="180" font-size="11.5" fill="#1f2937">• Hoà Bình (51–52)</text>
+            <text x="626" y="200" font-size="11.5" fill="#1f2937">• Tây Bắc (1952)</text>
+            <text x="626" y="220" font-size="11.5" fill="#1f2937">• Thượng Lào (1953)</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Bước phát triển mới toàn diện giai đoạn 1951 – 1953')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: THẮNG LỢI QUYẾT ĐỊNH (1953 – 1954)
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Cuộc kháng chiến toàn quốc chống thực dân Pháp thắng lợi (1953 – 1954)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 41 – 43)</h3>
+          <ul class="theory-list">
+            <li><strong>Kế hoạch Na-va (7 – 1953):</strong> Được sự thoả thuận của Mỹ, thực dân Pháp đề ra Kế hoạch Na-va với hi vọng trong vòng <strong>18 tháng</strong> giành một thắng lợi quân sự quyết định để kết thúc chiến tranh trong danh dự.</li>
+            <li><strong>Cuộc Tiến công chiến lược Đông – Xuân 1953 – 1954:</strong> Làm <strong>phá sản bước đầu Kế hoạch Na-va</strong>, đồng thời chuẩn bị về vật chất và tinh thần để mở chiến dịch Điện Biên Phủ.</li>
+            <li><strong>Chiến dịch Điện Biên Phủ (13 – 3 đến 7 – 5 – 1954):</strong> Đầu tháng 12 – 1953 Bộ Chính trị quyết định mở chiến dịch. Trải qua <strong>56 ngày đêm</strong> với <strong>3 đợt</strong>:
+              <br/>• <em>Đợt 1 (13 – 3 đến 17 – 3 – 1954):</em> Tấn công cụm cứ điểm <strong>Him Lam</strong> và đồi <strong>Độc Lập</strong>, bức hàng cứ điểm <strong>Bản Kéo</strong>.
+              <br/>• <em>Đợt 2 (30 – 3 đến 26 – 4 – 1954):</em> Tấn công các cứ điểm phía đông phân khu Trung tâm; tấn công và kiểm soát <strong>sân bay Mường Thanh</strong>, hạn chế tiếp viện của Pháp.
+              <br/>• <em>Đợt 3 (1 – 5 đến 7 – 5 – 1954):</em> Đồng loạt tấn công phân khu Trung tâm và phân khu Nam. <strong>17 giờ 30 ngày 7 – 5 – 1954</strong>, tướng <strong>Đờ Ca-xtơ-ri</strong> cùng toàn bộ Bộ Tham mưu của Pháp đầu hàng.
+            </li>
+            <li><strong>Hiệp định Giơ-ne-vơ (21 – 7 – 1954):</strong> Thắng lợi Điện Biên Phủ tạo cơ sở đàm phán và kí kết Hiệp định Giơ-ne-vơ về chấm dứt chiến tranh, lập lại hoà bình ở Đông Dương. Pháp buộc phải rút quân về nước; Mỹ thất bại trong âm mưu kéo dài, mở rộng chiến tranh xâm lược Đông Dương; <strong>miền Bắc được hoàn toàn giải phóng</strong>, chuyển sang thời kì cách mạng XHCN.</li>
+          </ul>
+
+          <div class="poem-box">
+            “Năm mươi sáu ngày đêm, khoét núi, ngủ hầm, mưa dầm, cơm vắt<br/>
+            Máu trộn bùn non / Gan không núng / Chí không mòn!”
+            <span class="quote-src" style="color: #991b1b;">— Kết nối với văn học (Trích <em>Hoan hô chiến sĩ Điện Biên</em> – Tố Hữu, SGK trang 43)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> Kế hoạch Na-va (7–1953, 18 tháng) • Đông – Xuân 1953–1954 (phá sản bước đầu) • <strong>Điện Biên Phủ: 56 ngày đêm (13–3 → 7–5–1954), 3 đợt</strong> (Đợt 1: Him Lam, Độc Lập, Bản Kéo; Đợt 2: Mường Thanh; Đợt 3: 17h30 ngày 7–5 bắt sống Đờ Ca-xtơ-ri) • <strong>Hiệp định Giơ-ne-vơ (21–7–1954)</strong>.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 3 -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: 3 đợt Chiến dịch Điện Biên Phủ (1954) & Hiệp định Giơ-ne-vơ')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="115" y="14" width="590" height="44" rx="10" fill="#15803d"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">CHIẾN DỊCH ĐIỆN BIÊN PHỦ (56 NGÀY ĐÊM) &amp; HIỆP ĐỊNH GIƠ-NE-VƠ</text>
+
+            <rect x="18" y="88" width="176" height="145" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="106" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">ĐỢT 1 (13 – 17/3)</text>
+            <text x="28" y="140" font-size="11.5" fill="#1f2937">• Tấn công cụm cứ điểm:</text>
+            <text x="28" y="162" font-size="11.5" font-weight="bold" fill="#b45309">  Him Lam, Độc Lập</text>
+            <text x="28" y="186" font-size="11.5" fill="#1f2937">• Bức hàng cứ điểm</text>
+            <text x="28" y="206" font-size="11.5" font-weight="bold" fill="#b45309">  Bản Kéo.</text>
+
+            <polygon points="200,154 216,160 200,166" fill="#dc2626"/>
+
+            <rect x="222" y="88" width="176" height="145" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="310" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">ĐỢT 2 (30/3 – 26/4)</text>
+            <text x="232" y="140" font-size="11.5" fill="#1f2937">• Đánh phía đông phân</text>
+            <text x="232" y="158" font-size="11.5" fill="#1f2937">  khu Trung tâm.</text>
+            <text x="232" y="184" font-size="11.5" font-weight="bold" fill="#15803d">• Kiểm soát sân bay</text>
+            <text x="232" y="204" font-size="11.5" font-weight="bold" fill="#15803d">  Mường Thanh.</text>
+
+            <polygon points="404,154 420,160 404,166" fill="#dc2626"/>
+
+            <rect x="426" y="88" width="176" height="145" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+            <text x="514" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">ĐỢT 3 (1 – 7/5/1954)</text>
+            <text x="436" y="140" font-size="11.5" fill="#1f2937">• Tổng công kích Trung</text>
+            <text x="436" y="158" font-size="11.5" fill="#1f2937">  tâm và phân khu Nam.</text>
+            <text x="436" y="184" font-size="11.5" font-weight="bold" fill="#991b1b">• 17h30 ngày 7-5-1954:</text>
+            <text x="436" y="204" font-size="11.5" font-weight="bold" fill="#991b1b">  Đờ Ca-xtơ-ri đầu hàng!</text>
+
+            <polygon points="608,154 624,160 608,166" fill="#1d4ed8"/>
+
+            <rect x="630" y="88" width="172" height="145" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="716" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">GIƠ-NE-VƠ (21-7-54)</text>
+            <text x="640" y="140" font-size="11.5" fill="#1f2937">• Chấm dứt chiến tranh,</text>
+            <text x="640" y="158" font-size="11.5" fill="#1f2937">  lập lại hoà bình ĐD.</text>
+            <text x="640" y="184" font-size="11.5" font-weight="bold" fill="#1e40af">• Pháp rút quân về nước.</text>
+            <text x="640" y="206" font-size="11.5" font-weight="bold" fill="#15803d">• Miền Bắc giải phóng!</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: 3 đợt Chiến dịch Điện Biên Phủ (1954) & Hiệp định Giơ-ne-vơ')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 4: NGUYÊN NHÂN THẮNG LỢI & Ý NGHĨA LỊCH SỬ
+    ========================================================== -->
+    <section class="section-wrap" id="muc4">
+      <div class="section-banner blue">
+        <span>4. Nguyên nhân thắng lợi &amp; Ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp (1945 – 1954)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 43 – 44)</h3>
+          <ul class="theory-list">
+            <li><strong>Nguyên nhân chủ quan:</strong>
+              <br/>• Sự lãnh đạo sáng suốt của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh với đường lối kháng chiến đúng đắn, sáng tạo.
+              <br/>• Toàn dân, toàn quân phát huy tinh thần yêu nước, đoàn kết, sáng tạo trong chiến đấu và sản xuất.
+              <br/>• Hệ thống chính quyền dân chủ nhân dân, mặt trận dân tộc thống nhất không ngừng củng cố, mở rộng; lực lượng vũ trang lớn mạnh; hậu phương rộng lớn, vững chắc về mọi mặt.
+            </li>
+            <li><strong>Nguyên nhân khách quan:</strong>
+              <br/>• Sự ủng hộ, giúp đỡ của nhân dân Lào và Cam-pu-chia trong <strong>Liên minh nhân dân Việt – Miên – Lào</strong> cùng chiến đấu chống kẻ thù chung.
+              <br/>• Sự ủng hộ, giúp đỡ của Trung Quốc, Liên Xô và các nước dân chủ nhân dân, của nhân dân Pháp và các lực lượng yêu chuộng hoà bình trên thế giới.
+            </li>
+            <li><strong>Ý nghĩa lịch sử đối với Việt Nam:</strong> Chấm dứt cuộc chiến tranh xâm lược và ách thống trị của thực dân Pháp trên đất nước Việt Nam; bảo vệ và phát triển thành quả Cách mạng tháng Tám; đưa cách mạng Việt Nam chuyển sang thời kì mới: miền Bắc giải phóng tiến lên xây dựng CNXH, tiếp tục nhiệm vụ giải phóng miền Nam, thống nhất đất nước.</li>
+            <li><strong>Ý nghĩa lịch sử đối với quốc tế:</strong> Giáng đòn nặng nề vào tham vọng xâm lược, nô dịch của chủ nghĩa đế quốc sau CTTG thứ hai; cùng nhân dân Lào, Cam-pu-chia đập tan ách thống trị của Pháp trên toàn bán đảo Đông Dương, góp phần làm tan rã hệ thống thuộc địa; cổ vũ phong trào GPDT ở châu Á, châu Phi và Mỹ La-tinh.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới.”
+            <span class="quote-src">— Tư liệu 3 (Hồ Chí Minh: Toàn tập, Tập 12, NXB Chính trị quốc gia, 2011, tr. 410)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 4:</strong> Chủ quan: Đảng &amp; Bác Hồ, toàn dân đoàn kết, chính quyền/mặt trận/LLVT/hậu phương vững chắc • Khách quan: Liên minh Việt – Miên – Lào; Trung Quốc, Liên Xô, nhân dân Pháp • Ý nghĩa: Chấm dứt ách thống trị Pháp; miền Bắc lên CNXH; làm tan rã hệ thống thuộc địa; cổ vũ Á – Phi – Mỹ La-tinh.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 4 -->
+        <div class="diagram-box">
+          <svg id="svg-muc4" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: Nguyên nhân thắng lợi & Ý nghĩa lịch sử (1945 – 1954)')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff"/>
+            <rect x="160" y="14" width="500" height="44" rx="10" fill="#1d4ed8"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">NGUYÊN NHÂN THẮNG LỢI &amp; Ý NGHĨA LỊCH SỬ (1945 – 1954)</text>
+
+            <line x1="300" y1="58" x2="210" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="520" y1="58" x2="610" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <rect x="20" y="90" width="380" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="210" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">NGUYÊN NHÂN THẮNG LỢI</text>
+            <text x="34" y="138" font-size="12" font-weight="bold" fill="#991b1b">1. Chủ quan:</text>
+            <text x="34" y="158" font-size="11.5" fill="#1f2937">• Sự lãnh đạo sáng suốt của Đảng, Chủ tịch Hồ Chí Minh.</text>
+            <text x="34" y="176" font-size="11.5" fill="#1f2937">• Toàn dân yêu nước; chính quyền, LLVT, hậu phương mạnh.</text>
+            <text x="34" y="200" font-size="12" font-weight="bold" fill="#b45309">2. Khách quan:</text>
+            <text x="34" y="220" font-size="11.5" fill="#1f2937">• Liên minh nhân dân Việt – Miên – Lào chống kẻ thù chung.</text>
+            <text x="34" y="238" font-size="11.5" fill="#1f2937">• Ủng hộ của Trung Quốc, Liên Xô, nhân dân Pháp &amp; TG.</text>
+
+            <rect x="420" y="90" width="380" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="610" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">Ý NGHĨA LỊCH SỬ</text>
+            <text x="434" y="138" font-size="12" font-weight="bold" fill="#15803d">1. Đối với Việt Nam:</text>
+            <text x="434" y="158" font-size="11.5" fill="#1f2937">• Chấm dứt chiến tranh xâm lược và ách thống trị của Pháp.</text>
+            <text x="434" y="176" font-size="11.5" fill="#1f2937">• Miền Bắc giải phóng lên CNXH; tiếp tục GP miền Nam.</text>
+            <text x="434" y="200" font-size="12" font-weight="bold" fill="#1d4ed8">2. Đối với quốc tế:</text>
+            <text x="434" y="220" font-size="11.5" fill="#1f2937">• Góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa ĐQ.</text>
+            <text x="434" y="238" font-size="11.5" fill="#1f2937">• Cổ vũ PTGPDT ở châu Á, châu Phi và Mỹ La-tinh.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 4 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: Nguyên nhân thắng lợi & Ý nghĩa lịch sử (1945 – 1954)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng tổng kết &amp; Phân biệt mốc dễ nhầm trong đề thi THPT</h2>
+
+      <p style="margin: 0 0 8px; font-weight: 700; color: #991b1b;">Bảng 1. So sánh các chiến dịch quân sự tiêu biểu (1946 – 1954)</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Chiến dịch / Cuộc chiến đấu</th>
+              <th style="width: 18%;">Thời gian</th>
+              <th style="width: 28%;">Điểm nhấn diễn biến</th>
+              <th style="width: 30%;">Kết quả &amp; Ý nghĩa bước ngoặt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Đô thị phía Bắc vĩ tuyến 16</strong></td>
+              <td>19-12-1946 – 17-2-1947</td>
+              <td>Hà Nội (Bắc Bộ Phủ, Bờ Hồ, Hàng Cỏ, Khâm Thiên), Nam Định, Vinh.</td>
+              <td>Giam chân Pháp, rút chủ lực an toàn; làm thất bại một bước “đánh nhanh, thắng nhanh”.</td>
+            </tr>
+            <tr>
+              <td><strong>Việt Bắc thu – đông 1947</strong></td>
+              <td>10 – 12/1947</td>
+              <td>Bao vây, đẩy lùi Pháp ở Chợ Đồn, Chợ Rã, Đoan Hùng.</td>
+              <td><strong>Phản công lớn đầu tiên</strong>; làm <strong>thất bại hoàn toàn</strong> “đánh nhanh, thắng nhanh”.</td>
+            </tr>
+            <tr>
+              <td><strong>Biên giới thu – đông 1950</strong></td>
+              <td>9 – 10/1950</td>
+              <td>Đánh cứ điểm Đông Khê, mai phục trên Đường số 4.</td>
+              <td><strong>Tiến công lớn đầu tiên</strong>; phá sản Kế hoạch Rơ-ve; <strong>giành thế chủ động</strong> chiến trường chính Bắc Bộ.</td>
+            </tr>
+            <tr>
+              <td><strong>Điện Biên Phủ 1954</strong></td>
+              <td>13-3 – 7-5-1954 (56 ngày đêm)</td>
+              <td>3 đợt: Him Lam, Độc Lập, Bản Kéo → Mường Thanh → bắt Đờ Ca-xtơ-ri (7-5).</td>
+              <td>Đập tan hoàn toàn Kế hoạch Na-va; tạo cơ sở kí <strong>Hiệp định Giơ-ne-vơ (21-7-1954)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin: 14px 0 8px; font-weight: 700; color: #991b1b;">Bảng 2. Phân biệt nhanh các mốc “đầu tiên” / “bước ngoặt” dễ nhầm khi làm đề thi</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">Sự kiện</th>
+              <th style="width: 68%;">Từ khóa phân biệt chính xác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nam Bộ (1945)</strong> vs <strong>Đô thị Bắc VT 16 (1946)</strong></td>
+              <td>Nam Bộ: <em>bước đầu làm thất bại</em> âm mưu “đánh nhanh, thắng nhanh”. Đô thị phía Bắc vĩ tuyến 16: <em>làm thất bại một bước</em> kế hoạch “đánh nhanh, thắng nhanh”.</td>
+            </tr>
+            <tr>
+              <td><strong>Việt Bắc (1947)</strong> vs <strong>Biên giới (1950)</strong></td>
+              <td>Việt Bắc 1947: chiến dịch <strong>phản công</strong> lớn đầu tiên (thất bại <em>hoàn toàn</em> “đánh nhanh, thắng nhanh”). Biên giới 1950: chiến dịch <strong>tiến công</strong> lớn đầu tiên (phá sản Kế hoạch Rơ-ve, giành <em>thế chủ động</em> Bắc Bộ).</td>
+            </tr>
+            <tr>
+              <td><strong>Đông – Xuân 1953–1954</strong> vs <strong>Điện Biên Phủ (1954)</strong></td>
+              <td>Đông – Xuân 1953–1954: làm <em>phá sản bước đầu</em> Kế hoạch Na-va. Điện Biên Phủ: đập tan hoàn toàn Kế hoạch Na-va, tạo cơ sở quyết định kí Hiệp định Giơ-ne-vơ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 7 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 40:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Lịch sử (28 câu = 10,0 điểm • Thời gian: 40 phút):</strong><br/>
+          • <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu/mục × 4 mục = 24 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục × 4 mục = 4 câu</strong>, chấm chính xác quy tắc Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 40 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">⏱️ Bắt đầu làm bài kiểm tra (40 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 7 – Lịch sử 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT 2024 – 2025
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Sử 12 - Bài 7";
+    const LESSON_NAME = "Sử 12 - Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)";
+
+    // =========================================================================
+    // NGÂN HÀNG 48 CÂU TN + 8 CÂU ĐÚNG/SAI (32 Ý) CHUẨN ĐỀ THPT 2024 – 2025
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (1945-1950)",
+        mcq: [
+          {
+            q: "Ngay sau Cách mạng tháng Tám năm 1945, Chính phủ Pháp đã cử ai làm Cao uỷ ở Đông Dương nhằm thực hiện dã tâm xâm lược Việt Nam một lần nữa?",
+            opts: [
+              "Đác-giăng-li-ơ.",
+              "Đờ Ca-xtơ-ri.",
+              "H. Na-va.",
+              "Rơ-ve."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chính phủ Pháp lập đạo quân viễn chinh và cử Đác-giăng-li-ơ làm Cao uỷ ở Đông Dương. Mẹo loại trừ: Rơ-ve (1949–1950), Na-va (1953), Đờ Ca-xtơ-ri (1954)."
+          },
+          {
+            q: "Sự kiện nào vào đêm 22, rạng sáng 23 – 9 – 1945 đã mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai của thực dân Pháp?",
+            opts: [
+              "Thực dân Pháp đánh úp trụ sở Uỷ ban hành chính Nam Bộ và cơ quan tự vệ thành phố Sài Gòn.",
+              "Thực dân Pháp mở cuộc tấn công quy mô lớn lên căn cứ địa Việt Bắc.",
+              "Thực dân Pháp kí Hiệp ước Hoa – Pháp với Chính phủ Trung Hoa Dân quốc.",
+              "Thực dân Pháp gửi tối hậu thư đòi Chính phủ Việt Nam giải tán lực lượng tự vệ ở Hà Nội."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đêm 22, rạng sáng 23 – 9 – 1945, Pháp đánh úp trụ sở Uỷ ban hành chính Nam Bộ và cơ quan tự vệ Sài Gòn."
+          },
+          {
+            q: "Ngày 19 – 12 – 1946, trước việc thực dân Pháp bội ước và đẩy mạnh xâm lược cả nước, Chủ tịch Hồ Chí Minh đã ra văn kiện lịch sử nào?",
+            opts: [
+              "Lời kêu gọi toàn quốc kháng chiến.",
+              "Hiệp định Sơ bộ Việt – Pháp.",
+              "Quân lệnh số 1.",
+              "Tuyên ngôn Độc lập."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 19 – 12 – 1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến."
+          },
+          {
+            q: "Trong Chiến dịch Biên giới thu – đông năm 1950, quân đội Việt Nam đã tấn công cứ điểm nào để mở màn chiến dịch và chặn đánh địch trên Đường số 4?",
+            opts: [
+              "Cứ điểm Đông Khê.",
+              "Cụm cứ điểm Him Lam.",
+              "Cứ điểm Bản Kéo.",
+              "Pháo đài Đồng Đăng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quân ta tấn công cứ điểm Đông Khê, mai phục chặn đánh Pháp trên Đường số 4. Loại trừ: Him Lam, Bản Kéo thuộc Điện Biên Phủ 1954."
+          },
+          {
+            q: "Chiến dịch Biên giới thu – đông năm 1950 đã làm phá sản kế hoạch quân sự nào của thực dân Pháp?",
+            opts: [
+              "Kế hoạch Rơ-ve.",
+              "Kế hoạch Na-va.",
+              "Kế hoạch Xta-lây Tay-lo.",
+              "Chiến lược 'Chiến tranh cục bộ'."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chiến dịch Biên giới thu – đông 1950 chọc thủng Hành lang Đông – Tây và làm phá sản Kế hoạch Rơ-ve của Pháp."
+          },
+          {
+            q: "Đường lối kháng chiến chống thực dân Pháp của Đảng và Chủ tịch Hồ Chí Minh (1946 – 1954) gồm những nội dung cơ bản nào?",
+            opts: [
+              "Toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế.",
+              "Đánh nhanh, thắng nhanh dựa vào lực lượng quân đội chính quy hiện đại.",
+              "Chỉ tiến hành đấu tranh quân sự ở vùng rừng núi, bỏ qua các đô thị.",
+              "Dựa hoàn toàn vào viện trợ quân sự từ bên ngoài để kết thúc chiến tranh sớm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đường lối kháng chiến là toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế."
+          },
+          {
+            q: "Cuộc chiến đấu của quân dân ta ở các đô thị phía Bắc vĩ tuyến 16 (19 – 12 – 1946 đến 17 – 2 – 1947) đã đạt được ý nghĩa quan trọng nào?",
+            opts: [
+              "Giam chân Pháp trong đô thị, làm thất bại một bước kế hoạch 'đánh nhanh, thắng nhanh' và tạo thời gian chuyển cơ quan kháng chiến lên chiến khu.",
+              "Tiêu diệt toàn bộ đạo quân viễn chinh Pháp ở Hà Nội và các thành phố lớn.",
+              "Làm thất bại hoàn toàn chiến lược 'đánh nhanh, thắng nhanh' của thực dân Pháp.",
+              "Giải phóng khu vực biên giới Việt – Trung và mở đường liên lạc quốc tế."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đô thị phía Bắc vĩ tuyến 16 làm thất bại MỘT BƯỚC 'đánh nhanh, thắng nhanh'. (Thất bại HOÀN TOÀN là Việt Bắc 1947)."
+          },
+          {
+            q: "Chiến dịch Việt Bắc thu – đông năm 1947 có vị trí như thế nào trong tiến trình cuộc kháng chiến chống thực dân Pháp?",
+            opts: [
+              "Là chiến dịch phản công lớn đầu tiên, làm thất bại hoàn toàn chiến lược 'đánh nhanh, thắng nhanh' của thực dân Pháp.",
+              "Là chiến dịch tiến công lớn đầu tiên, giúp ta giành thế chủ động trên chiến trường chính Bắc Bộ.",
+              "Là chiến dịch mở đầu cho cuộc kháng chiến toàn quốc chống thực dân Pháp.",
+              "Là chiến dịch quyết định buộc thực dân Pháp kí Hiệp định Giơ-ne-vơ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Việt Bắc 1947 là chiến dịch PHẢN CÔNG lớn đầu tiên, bảo vệ an toàn cơ quan đầu não, đánh bại hoàn toàn 'đánh nhanh, thắng nhanh'."
+          },
+          {
+            q: "Việc Đảng và Chính phủ huy động cả nước chi viện cho Nam Bộ và thành lập các đơn vị Nam tiến cuối năm 1945 thể hiện điều gì?",
+            opts: [
+              "Tinh thần đại đoàn kết dân tộc, ý chí thống nhất non sông và quyết tâm bảo vệ nền độc lập vừa giành được.",
+              "Sự chuyển hướng sang giai đoạn tổng phản công trên chiến trường Bắc Bộ.",
+              "Kết quả của việc thiết lập quan hệ ngoại giao với Liên Xô và Trung Quốc.",
+              "Chủ trương kết thúc chiến tranh bằng giải pháp ngoại giao tại Giơ-ne-vơ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phong trào Nam tiến thể hiện tình đoàn kết Bắc – Nam một nhà, quyết tâm bảo vệ thành quả Cách mạng tháng Tám."
+          },
+          {
+            q: "Điểm khác biệt cơ bản giữa Chiến dịch Biên giới thu – đông năm 1950 so với Chiến dịch Việt Bắc thu – đông năm 1947 là gì?",
+            opts: [
+              "Biên giới 1950 là chiến dịch tiến công lớn đầu tiên do ta chủ động mở, đưa quân ta giành thế chủ động trên chiến trường chính Bắc Bộ.",
+              "Biên giới 1950 là chiến dịch phản công lớn đầu tiên khi quân Pháp tấn công lên căn cứ địa Việt Bắc.",
+              "Biên giới 1950 chỉ có sự tham gia của lực lượng dân quân tự vệ ở các đô thị.",
+              "Biên giới 1950 nhằm mục tiêu giam chân quân Pháp để di chuyển cơ quan đầu não lên chiến khu."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Việt Bắc 1947: phản công khi Pháp đánh lên. Biên giới 1950: ta chủ động mở chiến dịch tiến công lớn đầu tiên, mở đường liên lạc quốc tế và giành thế chủ động Bắc Bộ."
+          },
+          {
+            q: "Vì sao nước Việt Nam Dân chủ Cộng hoà ngay sau Cách mạng tháng Tám năm 1945 được đánh giá là ở trong tình thế “ngàn cân treo sợi tóc”?",
+            opts: [
+              "Cùng lúc đối mặt với quân Đồng minh kéo vào, khoảng 6 vạn quân Nhật chờ giải giáp, phản động chống phá, kinh tế kiệt quệ và Pháp quyết tâm xâm lược lần hai.",
+              "Nhân dân cả nước chưa đồng lòng ủng hộ chính quyền cách mạng và Mặt trận Việt Minh.",
+              "Quân đội Mỹ đã trực tiếp đổ bộ vào miền Nam và ném bom phá hoại miền Bắc.",
+              "Chưa thành lập được lực lượng vũ trang cách mạng và chưa có sự lãnh đạo của Đảng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Thù trong, giặc ngoài, kinh tế nghèo nàn, chính quyền non trẻ và dã tâm xâm lược của Pháp đẩy nước ta vào thế 'ngàn cân treo sợi tóc'."
+          },
+          {
+            q: "Nhận xét nào sau đây phản ánh đúng mối quan hệ giữa ba thắng lợi quân sự (Đô thị Bắc vĩ tuyến 16, Việt Bắc 1947, Biên giới 1950)?",
+            opts: [
+              "Thể hiện bước trưởng thành vượt bậc của quân đội ta: từ phòng ngự giam chân địch → phản công lớn → tiến công lớn giành thế chủ động chiến trường.",
+              "Đều là các chiến dịch tiến công quy mô lớn vào tập đoàn cứ điểm của thực dân Pháp.",
+              "Đều diễn ra trong thế bị động khi thực dân Pháp hoàn toàn kiểm soát chiến trường Bắc Bộ.",
+              "Đều nhằm mục tiêu làm phá sản Kế hoạch Na-va của thực dân Pháp và đế quốc Mỹ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Mạch phát triển quân sự rõ nét: giam chân địch (1946–1947) → phản công thắng lợi (1947) → chủ động tiến công giành thế chủ động (1950)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“...Hỡi đồng bào! Chúng ta phải đứng lên! Bất kì đàn ông, đàn bà, bất kì người già, người trẻ không chia tôn giáo, đảng phái, dân tộc. Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc. Ai có súng dùng súng. Ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc. Ai cũng phải ra sức chống thực dân Pháp cứu nước...” (Trích Lời kêu gọi toàn quốc kháng chiến – Hồ Chí Minh: Toàn tập, Tập 4, tr. 534)",
+            items: [
+              { text: "Đoạn tư liệu trích từ Lời kêu gọi toàn quốc kháng chiến do Chủ tịch Hồ Chí Minh ban hành ngày 19 – 12 – 1946.", ans: true, exp: "[Nhận biết] Đúng. Văn kiện mở đầu cuộc kháng chiến toàn quốc chống thực dân Pháp." },
+              { text: "Lời kêu gọi huy động mọi tầng lớp nhân dân không phân biệt giới tính, tuổi tác, tôn giáo, đảng phái, dân tộc đứng lên cứu nước.", ans: true, exp: "[Nhận biết] Đúng. Thể hiện rõ nội dung 'toàn dân' trong đường lối kháng chiến." },
+              { text: "Lời kêu gọi được ban hành sau khi thực dân Pháp liên tục phá hoại Hiệp định Sơ bộ (6 – 3 – 1946) và đẩy mạnh xâm lược cả nước.", ans: true, exp: "[Thông hiểu] Đúng. Thiện chí hoà bình của ta bị Pháp chà đạp nên ta buộc phải đứng lên kháng chiến toàn quốc." },
+              { text: "Tư liệu trên khẳng định cuộc kháng chiến chống Pháp chỉ nên dựa vào vũ khí hiện đại, không sử dụng vũ khí thô sơ.", ans: false, exp: "[Vận dụng] Sai. Bác kêu gọi 'không có gươm thì dùng cuốc, thuổng, gậy gộc', thể hiện tinh thần tự lực cánh sinh, toàn dân đánh giặc." }
+            ]
+          },
+          {
+            stem: "Đọc bảng tóm tắt hai chiến dịch lớn giai đoạn 1947 – 1950 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Chiến dịch Việt Bắc thu – đông 1947 (10 – 12/1947): Pháp tấn công lên Việt Bắc; quân ta chủ động bao vây, đẩy lùi địch ở Chợ Đồn, Chợ Rã, Đoan Hùng... bảo vệ an toàn cơ quan đầu não kháng chiến. | Chiến dịch Biên giới thu – đông 1950 (9 – 10/1950): Quân ta tấn công cứ điểm Đông Khê, mai phục chặn đánh địch trên Đường số 4; giải phóng vùng biên giới rộng lớn, mở đường liên lạc quốc tế, chọc thủng Hành lang Đông – Tây.”",
+            items: [
+              { text: "Chiến dịch Việt Bắc thu – đông 1947 đã bảo vệ an toàn cơ quan đầu não của cuộc kháng chiến.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong bảng dữ kiện." },
+              { text: "Trong Chiến dịch Biên giới thu – đông 1950, quân ta tấn công cứ điểm Đông Khê và chặn đánh địch trên Đường số 4.", ans: true, exp: "[Nhận biết] Đúng. Đây là điểm nhấn diễn biến của Chiến dịch Biên giới 1950." },
+              { text: "Chiến dịch Biên giới thu – đông 1950 đã làm phá sản Kế hoạch Rơ-ve và đưa quân ta giành thế chủ động trên chiến trường chính Bắc Bộ.", ans: true, exp: "[Thông hiểu] Đúng. Đây là bước ngoặt chuyển sang thế chủ động chiến trường." },
+              { text: "Cả Chiến dịch Việt Bắc 1947 và Chiến dịch Biên giới 1950 đều là những chiến dịch phản công của quân đội Việt Nam.", ans: false, exp: "[Vận dụng] Sai. Việt Bắc 1947 là chiến dịch PHẢN CÔNG lớn đầu tiên; Biên giới 1950 là chiến dịch TIẾN CÔNG lớn đầu tiên." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (1951-1953)",
+        mcq: [
+          {
+            q: "Tháng 2 – 1951, Đại hội đại biểu lần thứ II của Đảng Cộng sản Đông Dương (tại Chiêm Hoá, Tuyên Quang) đã quyết định đổi tên Đảng là gì?",
+            opts: [
+              "Đảng Lao động Việt Nam.",
+              "Đảng Cộng sản Việt Nam.",
+              "Mặt trận Liên Việt.",
+              "Hội Liên hiệp quốc dân Việt Nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đại hội đại biểu lần thứ II (2 – 1951) quyết định đổi tên Đảng là Đảng Lao động Việt Nam."
+          },
+          {
+            q: "Ngày 3 – 3 – 1951, Mặt trận Liên hiệp quốc dân Việt Nam (Mặt trận Liên Việt) ra đời trên cơ sở hợp nhất hai tổ chức nào?",
+            opts: [
+              "Mặt trận Việt Minh và Hội Liên Việt.",
+              "Mặt trận Việt Minh và Mặt trận Dân tộc giải phóng miền Nam.",
+              "Đảng Cộng sản Đông Dương và Hội Liên Việt.",
+              "Mặt trận Tổ quốc Việt Nam và Mặt trận Việt Minh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 3 – 3 – 1951, Mặt trận Liên Việt ra đời trên cơ sở hợp nhất Mặt trận Việt Minh và Hội Liên Việt."
+          },
+          {
+            q: "Tại Đại hội Chiến sĩ thi đua và Cán bộ gương mẫu toàn quốc lần thứ nhất (1952) ở Việt Bắc, Chủ tịch Hồ Chí Minh đã khẳng định câu nói nổi tiếng nào?",
+            opts: [
+              "“Thi đua là yêu nước, yêu nước thì phải thi đua”.",
+              "“Quyết tử để Tổ quốc quyết sinh”.",
+              "“Không có gì quý hơn độc lập, tự do”.",
+              "“Thần tốc, thần tốc hơn nữa; táo bạo, táo bạo hơn nữa”."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục 'Em có biết?' SGK trang 41: Bác Hồ khẳng định 'Thi đua là yêu nước, yêu nước thì phải thi đua'."
+          },
+          {
+            q: "Tháng 12 – 1953, Quốc hội nước Việt Nam Dân chủ Cộng hoà đã thông qua đạo luật quan trọng nào để tiến hành ở vùng tự do?",
+            opts: [
+              "Luật Cải cách ruộng đất.",
+              "Luật Biển Việt Nam.",
+              "Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hoà.",
+              "Luật Nghĩa vụ quân sự."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tháng 12 – 1953, Quốc hội thông qua Luật Cải cách ruộng đất và quyết định tiến hành ở vùng tự do."
+          },
+          {
+            q: "Trong giai đoạn 1951 – 1953, quân đội Việt Nam liên tiếp mở những chiến dịch tiến công nào sau đây?",
+            opts: [
+              "Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung, Hoà Bình, Tây Bắc và Thượng Lào.",
+              "Việt Bắc, Biên giới, Điện Biên Phủ và Hồ Chí Minh.",
+              "Ấp Bắc, Vạn Tường, Bình Giã và Đồng Xoài.",
+              "Đường 9 – Nam Lào, Tây Nguyên và Huế – Đà Nẵng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Các chiến dịch tiến công giai đoạn cuối 1950 – 1953: Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung, Hoà Bình, Tây Bắc, Thượng Lào."
+          },
+          {
+            q: "Ý nghĩa nổi bật của Đại hội đại biểu lần thứ II của Đảng (tháng 2 – 1951) đối với cuộc kháng chiến chống thực dân Pháp là gì?",
+            opts: [
+              "Khẳng định, bổ sung và hoàn chỉnh đường lối kháng chiến, đưa Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam.",
+              "Quyết định phát động Tổng khởi nghĩa giành chính quyền trong cả nước.",
+              "Đề ra kế hoạch mở Chiến dịch Điện Biên Phủ tiêu diệt tập đoàn cứ điểm của Pháp.",
+              "Đề ra đường lối Đổi mới toàn diện đất nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đại hội II (2-1951) được mệnh danh là Đại hội kháng chiến thắng lợi, hoàn chỉnh đường lối kháng chiến."
+          },
+          {
+            q: "Việc Quốc hội thông qua Luật Cải cách ruộng đất (tháng 12 – 1953) có tác động thiết thực nào đối với cuộc kháng chiến chống Pháp?",
+            opts: [
+              "Đáp ứng nguyện vọng 'người cày có ruộng' của nông dân, củng cố khối liên minh công – nông và tăng cường sức mạnh hậu phương cho tiền tuyến.",
+              "Hoàn thành ngay quá trình công nghiệp hoá xã hội chủ nghĩa ở vùng tự do.",
+              "Chấm dứt hoàn toàn sự tồn tại của nền kinh tế tư nhân ở thành thị.",
+              "Thay thế hoàn toàn cuộc vận động sản xuất và tiết kiệm năm 1952."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Thực hiện nhiệm vụ phản phong kiến ('người cày có ruộng') trực tiếp bồi dưỡng sức dân, cổ vũ nông dân hăng hái tham gia kháng chiến."
+          },
+          {
+            q: "Cuộc vận động sản xuất và tiết kiệm phát động năm 1952 đã đạt được kết quả cơ bản nào?",
+            opts: [
+              "Trở thành phong trào quần chúng sôi nổi, giúp các ngành kinh tế cơ bản đáp ứng yêu cầu kháng chiến và đời sống nhân dân.",
+              "Đưa nước ta trở thành nước xuất khẩu lương thực đứng đầu Đông Nam Á.",
+              "Xoá bỏ hoàn toàn cơ chế tập trung quan liêu, bao cấp.",
+              "Giúp Việt Nam tự sản xuất được toàn bộ máy bay và xe tăng hiện đại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phong trào sản xuất và tiết kiệm lôi cuốn mọi ngành, mọi giới, giúp kinh tế hậu phương đáp ứng yêu cầu kháng chiến và đời sống."
+          },
+          {
+            q: "Việc quân đội Việt Nam liên tiếp mở các chiến dịch tiến công trong giai đoạn 1951 – 1953 (Hoà Bình, Tây Bắc, Thượng Lào...) chứng tỏ điều gì?",
+            opts: [
+              "Quân đội Việt Nam tiếp tục giữ vững quyền chủ động trên chiến trường chính và mở rộng vùng giải phóng.",
+              "Quân đội Pháp đã hoàn toàn rút khỏi bán đảo Đông Dương.",
+              "Cuộc kháng chiến chuyển từ giai đoạn tiến công sang giai đoạn phòng ngự.",
+              "Kế hoạch Na-va của Pháp và Mỹ đã hoàn toàn bị đập tan."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Sau Biên giới 1950, ta liên tiếp mở các chiến dịch tiến công để giữ vững và phát huy quyền chủ động trên chiến trường."
+          },
+          {
+            q: "Điểm nổi bật về tính chất phát triển của cuộc kháng chiến chống thực dân Pháp giai đoạn 1951 – 1953 là gì?",
+            opts: [
+              "Phát triển toàn diện trên tất cả các lĩnh vực: chính trị, kinh tế, văn hoá – xã hội và quân sự, tạo thế và lực vững chắc cho bước quyết định.",
+              "Chỉ tập trung phát triển về mặt quân sự mà tạm gác các lĩnh vực kinh tế, văn hoá.",
+              "Chỉ tập trung xây dựng hậu phương mà không mở thêm chiến dịch quân sự nào.",
+              "Phụ thuộc hoàn toàn vào kết quả đàm phán ngoại giao tại Hội nghị Giơ-ne-vơ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Giai đoạn 1951–1953 thể hiện rõ sức mạnh của đường lối kháng chiến 'toàn diện': cả chính trị, kinh tế, văn hoá, giáo dục, y tế và quân sự cùng phát triển mạnh."
+          },
+          {
+            q: "Việc hợp nhất Mặt trận Việt Minh và Hội Liên Việt thành Mặt trận Liên Việt (3 – 3 – 1951) có ý nghĩa chiến lược nào?",
+            opts: [
+              "Củng cố và mở rộng khối đại đoàn kết toàn dân tộc lên tầm cao mới để phục vụ cuộc kháng chiến đang phát triển.",
+              "Thay thế vai trò lãnh đạo của Đảng Lao động Việt Nam trong kháng chiến.",
+              "Thành lập liên minh quân sự chung giữa Việt Nam, Lào và Cam-pu-chia.",
+              "Chuẩn bị trực tiếp cho cuộc Tổng khởi nghĩa giành chính quyền ở Hà Nội."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Hợp nhất hai tổ chức mặt trận giúp tập hợp rộng rãi mọi tầng lớp nhân dân yêu nước, củng cố sức mạnh đại đoàn kết toàn dân."
+          },
+          {
+            q: "Nhiệm vụ “phản đế” và “phản phong kiến” được xác định tại Đại hội đại biểu lần thứ II của Đảng (1951) có mối quan hệ như thế nào?",
+            opts: [
+              "Gắn bó chặt chẽ với nhau, trong đó đánh đuổi đế quốc xâm lược giành độc lập là hàng đầu, kết hợp từng bước xoá bỏ tàn tích phong kiến để bồi dưỡng sức dân.",
+              "Tiến hành xong hoàn toàn nhiệm vụ cải cách ruộng đất rồi mới đánh đuổi thực dân Pháp.",
+              "Chỉ thực hiện nhiệm vụ đánh đuổi đế quốc, hoàn toàn không giải quyết vấn đề ruộng đất cho nông dân.",
+              "Hai nhiệm vụ này tách biệt, thực hiện ở hai thời kì lịch sử khác nhau."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Phản đế và phản phong kiến kết hợp hài hoà; thực hiện cải cách ruộng đất ở vùng tự do (1953) trực tiếp phục vụ thắng lợi của cuộc kháng chiến chống Pháp."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Vậy nhiệm vụ cơ bản của cách mạng Việt Nam là gì? Là: a. Đánh đuổi bọn đế quốc xâm lược, làm cho Việt Nam hoàn toàn thống nhất và độc lập (phản đế); b. Xoá bỏ những di tích phong kiến và nửa phong kiến, làm cho người cày có ruộng, phát triển chế độ dân chủ nhân dân (phản phong kiến); c. Gây dựng cơ sở cho chủ nghĩa xã hội.” (Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 12, tr. 75)",
+            items: [
+              { text: "Đoạn tư liệu trích từ Văn kiện Đại hội đại biểu lần thứ II của Đảng (tháng 2 – 1951).", ans: true, exp: "[Nhận biết] Đúng. Đây là Văn kiện Đại hội II họp tại Chiêm Hoá (Tuyên Quang)." },
+              { text: "Đại hội xác định cách mạng Việt Nam gồm ba nhiệm vụ cơ bản: phản đế, phản phong kiến và gây dựng cơ sở cho chủ nghĩa xã hội.", ans: true, exp: "[Nhận biết] Đúng. Cả ba nhiệm vụ đều được nêu rõ ở các mục a, b, c." },
+              { text: "Chủ trương thông qua Luật Cải cách ruộng đất (tháng 12 – 1953) là bước cụ thể hoá nhiệm vụ 'phản phong kiến' trong đoạn tư liệu.", ans: true, exp: "[Thông hiểu] Đúng. Cải cách ruộng đất trực tiếp thực hiện khẩu hiệu 'người cày có ruộng'." },
+              { text: "Đoạn tư liệu cho thấy Đại hội II chủ trương tạm gác nhiệm vụ giải phóng dân tộc để tập trung xây dựng chủ nghĩa xã hội ngay từ năm 1951.", ans: false, exp: "[Vận dụng] Sai. Nhiệm vụ hàng đầu (mục a) vẫn là đánh đuổi đế quốc xâm lược, làm cho Việt Nam hoàn toàn thống nhất và độc lập." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin tổng hợp về hậu phương kháng chiến giai đoạn 1951 – 1953 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Ngày 3 – 3 – 1951, Mặt trận Liên Việt ra đời trên cơ sở hợp nhất Mặt trận Việt Minh và Hội Liên Việt. Năm 1952, cuộc vận động sản xuất và tiết kiệm được phát động; Đại hội Chiến sĩ thi đua và Cán bộ gương mẫu toàn quốc lần thứ nhất tổ chức tại chiến khu Việt Bắc, Chủ tịch Hồ Chí Minh khẳng định: ‘Thi đua là yêu nước, yêu nước thì phải thi đua’. Tháng 12 – 1953, Quốc hội thông qua Luật Cải cách ruộng đất.”",
+            items: [
+              { text: "Mặt trận Liên Việt được thành lập ngày 3 – 3 – 1951 từ sự hợp nhất giữa Mặt trận Việt Minh và Hội Liên Việt.", ans: true, exp: "[Nhận biết] Đúng. Dữ kiện nêu trực tiếp trong đoạn thông tin." },
+              { text: "Đại hội Chiến sĩ thi đua và Cán bộ gương mẫu toàn quốc lần thứ nhất được tổ chức năm 1952 tại chiến khu Việt Bắc.", ans: true, exp: "[Nhận biết] Đúng. Đại hội tuyên dương những anh hùng đầu tiên tiêu biểu cho phong trào thi đua yêu nước." },
+              { text: "Các thành tựu về chính trị, kinh tế, văn hoá – xã hội giai đoạn 1951 – 1953 đã xây dựng hậu phương vững mạnh, tạo tiền đề vật chất và tinh thần cho chiến dịch Điện Biên Phủ.", ans: true, exp: "[Thông hiểu] Đúng. Hậu phương vững chắc là nhân tố trực tiếp bảo đảm thắng lợi ở Điện Biên Phủ." },
+              { text: "Trong giai đoạn 1951 – 1953, do tập trung xây dựng hậu phương nên quân đội Việt Nam không mở thêm chiến dịch quân sự nào.", ans: false, exp: "[Vận dụng] Sai. Quân ta liên tiếp mở các chiến dịch Trần Hưng Đạo, Hoàng Hoa Thám, Quang Trung, Hoà Bình, Tây Bắc, Thượng Lào." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (1953-1954)",
+        mcq: [
+          {
+            q: "Được sự thoả thuận của Mỹ, tháng 7 – 1953 thực dân Pháp đã đề ra kế hoạch quân sự nào với hi vọng giành thắng lợi quyết định trong vòng 18 tháng?",
+            opts: [
+              "Kế hoạch Na-va.",
+              "Kế hoạch Rơ-ve.",
+              "Kế hoạch Xta-lây Tay-lo.",
+              "Kế hoạch Đánh nhanh, thắng nhanh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tháng 7 – 1953, Pháp đề ra Kế hoạch Na-va với hi vọng trong 18 tháng giành thắng lợi quân sự quyết định để kết thúc chiến tranh trong danh dự."
+          },
+          {
+            q: "Bộ Chính trị Trung ương Đảng thông qua quyết định mở chiến dịch Điện Biên Phủ vào thời gian nào?",
+            opts: [
+              "Đầu tháng 12 – 1953.",
+              "Tháng 7 – 1953.",
+              "Tháng 3 – 1954.",
+              "Tháng 5 – 1954."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đầu tháng 12 – 1953, Bộ Chính trị Trung ương Đảng thông qua quyết định mở chiến dịch Điện Biên Phủ."
+          },
+          {
+            q: "Chiến dịch Điện Biên Phủ diễn ra trong 56 ngày đêm (từ 13 – 3 đến 7 – 5 – 1954) gồm mấy đợt tiến công?",
+            opts: [
+              "3 đợt.",
+              "2 đợt.",
+              "4 đợt.",
+              "5 đợt."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chiến dịch Điện Biên Phủ trải qua 56 ngày đêm với 3 đợt tiến công."
+          },
+          {
+            q: "Trong đợt 1 của Chiến dịch Điện Biên Phủ (13 – 3 đến 17 – 3 – 1954), quân đội Việt Nam đã tấn công và bức hàng những cứ điểm nào?",
+            opts: [
+              "Tấn công cụm cứ điểm Him Lam, đồi Độc Lập và bức hàng cứ điểm Bản Kéo.",
+              "Tấn công và kiểm soát sân bay Mường Thanh.",
+              "Đồng loạt tấn công phân khu Trung tâm và phân khu Nam.",
+              "Tấn công cứ điểm Đông Khê trên Đường số 4."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đợt 1 (13–17/3/1954): Quân ta tấn công cụm cứ điểm Him Lam, đồi Độc Lập, bức hàng Bản Kéo."
+          },
+          {
+            q: "Vào lúc 17 giờ 30 phút ngày 7 – 5 – 1954, sự kiện nào đánh dấu sự toàn thắng của Chiến dịch Điện Biên Phủ?",
+            opts: [
+              "Tướng Đờ Ca-xtơ-ri cùng toàn bộ Bộ Tham mưu của Pháp đầu hàng.",
+              "Hiệp định Giơ-ne-vơ về Đông Dương chính thức được kí kết.",
+              "Quân đội ta bắt đầu kiểm soát sân bay Mường Thanh.",
+              "Quân đội Pháp rút hết khỏi Thủ đô Hà Nội."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 17 giờ 30 ngày 7 – 5 – 1954, tướng Đờ Ca-xtơ-ri cùng toàn bộ Bộ Tham mưu của Pháp đầu hàng."
+          },
+          {
+            q: "Cuộc Tiến công chiến lược Đông – Xuân 1953 – 1954 của quân dân Việt Nam đã đạt được kết quả trực tiếp nào?",
+            opts: [
+              "Làm phá sản bước đầu Kế hoạch Na-va, đồng thời chuẩn bị về vật chất và tinh thần để mở chiến dịch Điện Biên Phủ.",
+              "Làm phá sản hoàn toàn Kế hoạch Rơ-ve và mở đường liên lạc quốc tế.",
+              "Buộc tướng Đờ Ca-xtơ-ri cùng toàn bộ Bộ Tham mưu Pháp phải đầu hàng.",
+              "Chấm dứt hoàn toàn sự can thiệp của Mỹ vào bán đảo Đông Dương."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tiến công Đông – Xuân 1953–1954 làm phá sản BƯỚC ĐẦU Kế hoạch Na-va và chuẩn bị cho Điện Biên Phủ."
+          },
+          {
+            q: "Trong đợt 2 của Chiến dịch Điện Biên Phủ (30 – 3 đến 26 – 4 – 1954), việc quân ta tấn công và kiểm soát sân bay Mường Thanh có ý nghĩa chiến thuật quan trọng nào?",
+            opts: [
+              "Hạn chế việc tiếp viện của quân Pháp vào tập đoàn cứ điểm Điện Biên Phủ.",
+              "Đập tan hoàn toàn cụm cứ điểm phân khu Bắc của quân Pháp.",
+              "Bắt sống ngay tướng Đờ Ca-xtơ-ri tại hầm chỉ huy.",
+              "Mở đường liên lạc quốc tế sang Trung Quốc và Liên Xô."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Kiểm soát sân bay Mường Thanh cắt đứt/hạn chế đường tiếp viện hàng không chủ yếu của quân Pháp, siết chặt vòng vây."
+          },
+          {
+            q: "Hiệp định Giơ-ne-vơ (21 – 7 – 1954) về chấm dứt chiến tranh, lập lại hoà bình ở Đông Dương đã mang lại kết quả trực tiếp nào cho cách mạng Việt Nam?",
+            opts: [
+              "Pháp buộc phải rút quân về nước, Mỹ thất bại âm mưu kéo dài chiến tranh, miền Bắc hoàn toàn giải phóng tiến lên CNXH.",
+              "Cả hai miền Nam – Bắc Việt Nam đều được hoàn toàn giải phóng và thống nhất ngay năm 1954.",
+              "Mỹ phải rút hết quân viễn chinh khỏi miền Nam Việt Nam.",
+              "Thực dân Pháp tiếp tục đóng quân lâu dài ở miền Bắc Việt Nam."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Sau Giơ-ne-vơ 1954: Pháp rút quân, Mỹ thất bại âm mưu kéo dài chiến tranh của Pháp, miền Bắc hoàn toàn giải phóng tiến lên CNXH."
+          },
+          {
+            q: "Bốn câu thơ trong bài “Hoan hô chiến sĩ Điện Biên” của Tố Hữu (SGK trang 43) khắc hoạ nổi bật nhất phẩm chất nào của bộ đội ta trong 56 ngày đêm?",
+            opts: [
+              "Tinh thần vượt qua mọi gian khổ, hi sinh, ý chí kiên cường, gan dạ và quyết tâm chiến thắng.",
+              "Ưu thế vượt trội về vũ khí hiện đại và phương tiện vận tải cơ giới.",
+              "Sự hỗ trợ trực tiếp của lực lượng không quân và hải quân.",
+              "Nghệ thuật đàm phán ngoại giao khéo léo trên bàn hội nghị."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] 'Khoét núi, ngủ hầm, mưa dầm, cơm vắt / Máu trộn bùn non / Gan không núng / Chí không mòn' ngợi ca ý chí kiên cường vượt gian khổ của chiến sĩ Điện Biên."
+          },
+          {
+            q: "Mối quan hệ giữa thắng lợi quân sự tại Điện Biên Phủ (7 – 5 – 1954) và thắng lợi ngoại giao tại Hiệp định Giơ-ne-vơ (21 – 7 – 1954) cho thấy quy luật nào?",
+            opts: [
+              "Thắng lợi quyết định trên chiến trường là cơ sở thực lực trực tiếp quyết định thắng lợi trên bàn đàm phán ngoại giao.",
+              "Thắng lợi trên bàn đàm phán ngoại giao quyết định hoàn toàn cục diện chiến trường mà không cần chiến thắng quân sự.",
+              "Hai sự kiện diễn ra hoàn toàn độc lập, không có sự tác động qua lại.",
+              "Hiệp định Giơ-ne-vơ được kí kết trước khi Chiến dịch Điện Biên Phủ kết thúc."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] SGK trang 42 khẳng định: Thắng lợi ở Điện Biên Phủ đã tạo cơ sở cho việc đàm phán và kí kết Hiệp định Giơ-ne-vơ."
+          },
+          {
+            q: "Vì sao nói Kế hoạch Na-va (7 – 1953) là nỗ lực quân sự lớn nhất nhưng cũng là nỗ lực cuối cùng của thực dân Pháp có sự giúp sức của Mỹ ở Đông Dương?",
+            opts: [
+              "Vì sau khi Kế hoạch Na-va bị đập tan hoàn toàn tại Điện Biên Phủ, Pháp không còn khả năng tiếp tục chiến tranh và buộc phải kí Hiệp định Giơ-ne-vơ rút quân.",
+              "Vì Mỹ đã ngừng hoàn toàn mọi sự thoả thuận và viện trợ cho Pháp ngay từ tháng 7 – 1953.",
+              "Vì kế hoạch này chỉ dự kiến triển khai trong vòng 3 tháng rồi rút quân.",
+              "Vì Pháp đã giành được thắng lợi quyết định ở Tây Bắc và Thượng Lào."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Pháp – Mỹ dồn toàn lực cho Kế hoạch Na-va để kết thúc chiến tranh trong danh dự, nhưng bị đập tan tại Điện Biên Phủ nên Pháp buộc phải rút quân."
+          },
+          {
+            q: "So sánh Chiến dịch Biên giới thu – đông 1950 và Chiến dịch Điện Biên Phủ 1954 cho thấy điểm giống nhau nào sau đây?",
+            opts: [
+              "Đều là những chiến dịch tiến công lớn của bộ đội chủ lực Việt Nam nhằm đập tan kế hoạch quân sự mới của thực dân Pháp.",
+              "Đều diễn ra trong 56 ngày đêm với 3 đợt tiến công liên tiếp.",
+              "Đều trực tiếp buộc thực dân Pháp phải kí Hiệp định chấm dứt chiến tranh.",
+              "Đều là những chiến dịch phản công nhằm bảo vệ căn cứ địa Việt Bắc."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Biên giới 1950 đập tan Kế hoạch Rơ-ve; Điện Biên Phủ 1954 đập tan Kế hoạch Na-va — cả hai đều là chiến dịch tiến công lớn của bộ đội chủ lực."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc sơ đồ dữ kiện diễn biến Chiến dịch Điện Biên Phủ (1954) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“• Đợt 1 (13 – 3 đến 17 – 3 – 1954): Quân ta tấn công cụm cứ điểm Him Lam và đồi Độc Lập, bức hàng cứ điểm Bản Kéo. | • Đợt 2 (30 – 3 đến 26 – 4 – 1954): Quân ta tấn công các cứ điểm phía đông phân khu Trung tâm; tấn công và kiểm soát sân bay Mường Thanh, hạn chế việc tiếp viện của quân Pháp. | • Đợt 3 (1 – 5 đến 7 – 5 – 1954): Quân ta đồng loạt tấn công phân khu Trung tâm và phân khu Nam. Đến 17 giờ 30 ngày 7 – 5, tướng Đờ Ca-xtơ-ri cùng toàn bộ Bộ Tham mưu của Pháp đầu hàng.” (SGK Lịch sử 12, tr. 42)",
+            items: [
+              { text: "Chiến dịch Điện Biên Phủ diễn ra trong 56 ngày đêm từ ngày 13 – 3 đến ngày 7 – 5 – 1954.", ans: true, exp: "[Nhận biết] Đúng. Đây là mốc thời gian chính xác của chiến dịch." },
+              { text: "Trong đợt 1, quân ta tấn công cụm cứ điểm Him Lam, đồi Độc Lập và bức hàng cứ điểm Bản Kéo.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong đợt 1." },
+              { text: "Việc kiểm soát sân bay Mường Thanh trong đợt 2 đã góp phần hạn chế việc tiếp viện của quân Pháp.", ans: true, exp: "[Thông hiểu] Đúng. Mường Thanh là cầu hàng không huyết mạch của tập đoàn cứ điểm." },
+              { text: "Chiến thắng Điện Biên Phủ chỉ mới làm phá sản bước đầu Kế hoạch Na-va của thực dân Pháp.", ans: false, exp: "[Vận dụng] Sai. Tiến công Đông – Xuân 1953–1954 mới làm phá sản bước đầu; Điện Biên Phủ đã đập tan hoàn toàn Kế hoạch Na-va." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về kết quả giai đoạn 1953 – 1954 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Thắng lợi ở Điện Biên Phủ đã tạo cơ sở cho việc đàm phán và kí kết Hiệp định Giơ-ne-vơ về chấm dứt chiến tranh, lập lại hoà bình ở Đông Dương (21 – 7 – 1954). Pháp buộc phải rút quân về nước, Mỹ thất bại trong âm mưu kéo dài, mở rộng chiến tranh xâm lược Đông Dương. Miền Bắc được hoàn toàn giải phóng, chuyển sang thời kì cách mạng xã hội chủ nghĩa.” (SGK Lịch sử 12, tr. 42 – 43)",
+            items: [
+              { text: "Hiệp định Giơ-ne-vơ về chấm dứt chiến tranh, lập lại hoà bình ở Đông Dương được kí kết ngày 21 – 7 – 1954.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Sau Hiệp định Giơ-ne-vơ, miền Bắc Việt Nam được hoàn toàn giải phóng và chuyển sang thời kì cách mạng XHCN.", ans: true, exp: "[Nhận biết] Đúng. Miền Bắc trở thành hậu phương lớn cho sự nghiệp thống nhất đất nước." },
+              { text: "Thắng lợi Điện Biên Phủ đã tác động trực tiếp, tạo thế mạnh cho đoàn đại biểu Việt Nam trên bàn đàm phán Giơ-ne-vơ.", ans: true, exp: "[Thông hiểu] Đúng. Thắng lợi quân sự tạo cơ sở quyết định cho thắng lợi ngoại giao." },
+              { text: "Sau Hiệp định Giơ-ne-vơ năm 1954, Mỹ đã hoàn toàn từ bỏ mọi âm mưu can thiệp vào miền Nam Việt Nam.", ans: false, exp: "[Vận dụng] Sai. Mỹ thất bại âm mưu kéo dài chiến tranh của Pháp, nhưng sau đó Mỹ lại thay chân Pháp dựng chính quyền Ngô Đình Diệm ở miền Nam." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc4",
+        num: 4,
+        sheetLabel: "Mục 4 (Nguyên nhân & Ý nghĩa)",
+        mcq: [
+          {
+            q: "Nguyên nhân chủ quan hàng đầu quyết định thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) là gì?",
+            opts: [
+              "Sự lãnh đạo sáng suốt của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh với đường lối kháng chiến đúng đắn, sáng tạo.",
+              "Sự ủng hộ, giúp đỡ của Trung Quốc, Liên Xô và các nước dân chủ nhân dân.",
+              "Sự phối hợp chiến đấu của nhân dân Lào và Cam-pu-chia trong Liên minh nhân dân Việt – Miên – Lào.",
+              "Phong trào phản đối chiến tranh xâm lược của nhân dân Pháp và thế giới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sự lãnh đạo sáng suốt của Đảng, đứng đầu là Chủ tịch Hồ Chí Minh là nguyên nhân chủ quan quyết định. Mẹo loại trừ: 3 phương án còn lại là nguyên nhân khách quan."
+          },
+          {
+            q: "Trong cuộc kháng chiến chống thực dân Pháp, nhân dân ba nước Đông Dương đã đoàn kết chiến đấu chống kẻ thù chung trong tổ chức nào?",
+            opts: [
+              "Liên minh nhân dân Việt – Miên – Lào.",
+              "Hiệp hội các quốc gia Đông Nam Á (ASEAN).",
+              "Mặt trận Liên Việt.",
+              "Tổ chức Hiệp ước Vác-sa-va."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Nhân dân Việt Nam nhận được sự ủng hộ, phối hợp của nhân dân Lào và Cam-pu-chia trong Liên minh nhân dân Việt – Miên – Lào."
+          },
+          {
+            q: "Đối với dân tộc Việt Nam, thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) đã chấm dứt hoàn toàn điều gì?",
+            opts: [
+              "Cuộc chiến tranh xâm lược và ách thống trị của thực dân Pháp trên đất nước Việt Nam.",
+              "Chế độ quân chủ chuyên chế tồn tại hơn 1.000 năm.",
+              "Sự chia cắt tạm thời giữa hai miền Nam – Bắc Việt Nam.",
+              "Chủ nghĩa thực dân mới của đế quốc Mỹ ở miền Nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chấm dứt cuộc chiến tranh xâm lược và chấm dứt hoàn toàn ách thống trị của thực dân Pháp trên đất nước Việt Nam."
+          },
+          {
+            q: "Thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp (1945 – 1954) đã cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở những khu vực nào?",
+            opts: [
+              "Châu Á, châu Phi và khu vực Mỹ La-tinh.",
+              "Tây Âu, Bắc Mỹ và châu Đại Dương.",
+              "Đông Âu và Bắc Âu.",
+              "Chỉ riêng khu vực Đông Nam Á."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 44: Cổ vũ phong trào giải phóng dân tộc ở châu Á, châu Phi và khu vực Mỹ La-tinh."
+          },
+          {
+            q: "Trong Tư liệu 3 (Hồ Chí Minh Toàn tập, Tập 12, tr. 410), Chủ tịch Hồ Chí Minh đã khẳng định sự kiện lần đầu tiên trong lịch sử là gì?",
+            opts: [
+              "Một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh.",
+              "Một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, nắm chính quyền toàn quốc.",
+              "Một quốc gia Đông Nam Á trở thành nền kinh tế lớn thứ năm thế giới.",
+              "Một dân tộc đánh bại cuộc tập kích bằng máy bay B52."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bác Hồ khẳng định: 'Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh'."
+          },
+          {
+            q: "Yếu tố nào sau đây thuộc nhóm nguyên nhân chủ quan góp phần quan trọng vào thắng lợi của cuộc kháng chiến chống thực dân Pháp?",
+            opts: [
+              "Hệ thống chính quyền dân chủ nhân dân, mặt trận dân tộc thống nhất, lực lượng vũ trang và hậu phương rộng lớn, vững chắc.",
+              "Sự giúp đỡ của Trung Quốc, Liên Xô và các nước dân chủ nhân dân.",
+              "Sự phối hợp chiến đấu của nhân dân Lào và Cam-pu-chia.",
+              "Sự ủng hộ của nhân dân Pháp và các lực lượng yêu chuộng hoà bình trên thế giới."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chính quyền, mặt trận, LLVT và hậu phương vững chắc là nguyên nhân chủ quan; 3 phương án còn lại là khách quan."
+          },
+          {
+            q: "Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) đã đưa cách mạng Việt Nam chuyển sang thời kì mới như thế nào?",
+            opts: [
+              "Bảo vệ và phát triển thành quả Cách mạng tháng Tám; miền Bắc giải phóng tiến lên CNXH, tiếp tục nhiệm vụ giải phóng miền Nam, thống nhất đất nước.",
+              "Cả nước bước vào thời kì hoà bình, thống nhất, đi lên chủ nghĩa xã hội.",
+              "Chấm dứt hoàn toàn 30 năm chiến tranh cách mạng trên phạm vi cả nước.",
+              "Bắt đầu triển khai đường lối Đổi mới toàn diện đất nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Miền Bắc được giải phóng tiến lên CNXH; đồng thời tiếp tục nhiệm vụ giải phóng miền Nam, thống nhất đất nước."
+          },
+          {
+            q: "Hình ảnh dân công dùng xe đạp thồ phục vụ Chiến dịch Điện Biên Phủ (Hình 7 SGK trang 43) là minh chứng tiêu biểu cho nguyên nhân thắng lợi nào?",
+            opts: [
+              "Tinh thần yêu nước, đoàn kết, sáng tạo của toàn dân và sức mạnh hậu phương vững chắc.",
+              "Sự viện trợ phương tiện vận tải hiện đại từ các nước phương Tây.",
+              "Ưu thế tuyệt đối về cơ sở hạ tầng giao thông hiện đại của Việt Nam.",
+              "Kết quả của công cuộc cải tạo quan hệ sản xuất ở miền Bắc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Xe đạp thồ của dân công hoả tuyến là biểu tượng sáng ngời cho sức mạnh toàn dân và hậu phương vững chắc."
+          },
+          {
+            q: "Về phương diện quốc tế, thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam cùng Lào, Cam-pu-chia đã đạt được ý nghĩa lớn nào?",
+            opts: [
+              "Đập tan ách thống trị của thực dân Pháp trên toàn bán đảo Đông Dương, góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa đế quốc.",
+              "Chấm dứt hoàn toàn tình trạng Chiến tranh lạnh trên phạm vi toàn cầu.",
+              "Làm sụp đổ hoàn toàn chủ nghĩa thực dân mới trên thế giới.",
+              "Đưa đến sự thành lập của tổ chức Liên hợp quốc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đập tan ách thống trị của Pháp trên toàn Đông Dương, góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa đế quốc."
+          },
+          {
+            q: "Vì sao thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp lại cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở châu Á, châu Phi và Mỹ La-tinh?",
+            opts: [
+              "Vì đã chứng minh trong thực tiễn rằng một dân tộc thuộc địa nhỏ yếu có đường lối đúng đắn và đoàn kết hoàn toàn có thể đánh thắng một đế quốc thực dân hùng mạnh.",
+              "Vì Việt Nam đã trực tiếp cử quân đội sang giúp tất cả các nước châu Phi và Mỹ La-tinh giành độc lập.",
+              "Vì thắng lợi này đã khiến tất cả các nước đế quốc tự nguyện trao trả độc lập cho thuộc địa mà không cần đấu tranh.",
+              "Vì Việt Nam đã thay thế Pháp trở thành thành viên thường trực Hội đồng Bảo an Liên hợp quốc."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Thực tiễn chiến thắng của Việt Nam là nguồn cổ vũ tinh thần to lớn và bài học quý báu cho các dân tộc bị áp bức trên thế giới."
+          },
+          {
+            q: "Điểm giống nhau cơ bản về nguyên nhân thắng lợi giữa Cách mạng tháng Tám năm 1945 và cuộc kháng chiến chống thực dân Pháp (1945 – 1954) là gì?",
+            opts: [
+              "Đều do sự lãnh đạo sáng suốt của Đảng, Chủ tịch Hồ Chí Minh, truyền thống yêu nước, đoàn kết của toàn dân và có điều kiện quốc tế thuận lợi.",
+              "Đều có sự viện trợ kinh tế, quân sự trực tiếp của Trung Quốc và Liên Xô ngay từ đầu.",
+              "Đều kết thúc bằng việc kí kết một hiệp định quốc tế với thực dân Pháp.",
+              "Đều diễn ra trong bối cảnh phát xít Nhật vừa đầu hàng Đồng minh không điều kiện."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cả hai thắng lợi đều bắt nguồn từ nhân tố quyết định là sự lãnh đạo của Đảng, Chủ tịch Hồ Chí Minh, sức mạnh đoàn kết toàn dân và sự ủng hộ quốc tế."
+          },
+          {
+            q: "Bài học về xây dựng hậu phương vững chắc trong cuộc kháng chiến chống thực dân Pháp (1945 – 1954) có giá trị vận dụng như thế nào trong sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay?",
+            opts: [
+              "Cần kết hợp chặt chẽ phát triển kinh tế – xã hội, nâng cao đời sống nhân dân với củng cố quốc phòng – an ninh vững chắc.",
+              "Chỉ tập trung phát triển sản xuất nông nghiệp ở vùng rừng núi để phục vụ quốc phòng.",
+              "Tách rời nhiệm vụ phát triển kinh tế khỏi nhiệm vụ củng cố quốc phòng toàn dân.",
+              "Chỉ chú trọng xây dựng hậu phương khi đất nước xảy ra xung đột vũ trang."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Xây dựng đất nước vững mạnh, đời sống nhân dân nâng cao chính là xây dựng 'hậu phương' vững chắc để bảo vệ Tổ quốc trong thời bình."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới.” (Hồ Chí Minh: Toàn tập, Tập 12, NXB Chính trị quốc gia, 2011, tr. 410)",
+            items: [
+              { text: "Đoạn tư liệu khẳng định lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh.", ans: true, exp: "[Nhận biết] Đúng. Thông tin được nêu trực tiếp trong Tư liệu 3." },
+              { text: "Thắng lợi của nhân dân Việt Nam đồng thời là thắng lợi của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới.", ans: true, exp: "[Nhận biết] Đúng. Khẳng định tầm vóc quốc tế to lớn của thắng lợi." },
+              { text: "Thắng lợi này đã giáng đòn nặng nề vào tham vọng xâm lược của chủ nghĩa đế quốc và góp phần làm tan rã hệ thống thuộc địa.", ans: true, exp: "[Thông hiểu] Đúng. Đây là ý nghĩa quốc tế nổi bật của cuộc kháng chiến chống Pháp." },
+              { text: "Đoạn tư liệu trên được Chủ tịch Hồ Chí Minh viết để đánh giá về thắng lợi của cuộc kháng chiến chống Mỹ năm 1975.", ans: false, exp: "[Vận dụng] Sai. Tư liệu này đánh giá về thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954)." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin tổng hợp về nguyên nhân thắng lợi và ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp (1945 – 1954), chọn Đúng hoặc Sai:",
+            quote: "“Cuộc kháng chiến chống thực dân Pháp giành thắng lợi nhờ sự lãnh đạo sáng suốt của Đảng, Chủ tịch Hồ Chí Minh; tinh thần yêu nước, đoàn kết của toàn dân; chính quyền, mặt trận, LLVT và hậu phương vững chắc; sự phối hợp trong Liên minh nhân dân Việt – Miên – Lào và sự ủng hộ của Trung Quốc, Liên Xô, nhân dân Pháp cùng lực lượng yêu chuộng hoà bình thế giới.”",
+            items: [
+              { text: "Sự lãnh đạo sáng suốt của Đảng và Chủ tịch Hồ Chí Minh là nguyên nhân chủ quan quyết định thắng lợi.", ans: true, exp: "[Nhận biết] Đúng. Đường lối kháng chiến đúng đắn, sáng tạo là nhân tố hàng đầu." },
+              { text: "Sự ủng hộ của nhân dân Pháp và các lực lượng yêu chuộng hoà bình trên thế giới là một nguyên nhân khách quan quan trọng.", ans: true, exp: "[Nhận biết] Đúng. Thuộc nhóm nguyên nhân khách quan." },
+              { text: "Thắng lợi của cuộc kháng chiến chống Pháp đã bảo vệ và phát triển thành quả của Cách mạng tháng Tám năm 1945.", ans: true, exp: "[Thông hiểu] Đúng. Đưa miền Bắc tiến lên CNXH, tiếp tục giải phóng miền Nam." },
+              { text: "Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 – 1954) đã hoàn thành việc thống nhất đất nước trên phạm vi cả nước.", ans: false, exp: "[Vận dụng] Sai. Năm 1954 mới giải phóng hoàn toàn miền Bắc; đến năm 1975 mới giải phóng hoàn toàn miền Nam, thống nhất đất nước." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 40 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      QUIZ_DATA.forEach(sec => {
+        const saved = localStorage.getItem(`su12_bai7_score_${sec.id}`);
+        const progEl = document.getElementById(`prog-${sec.id}`);
+        const scoreEl = document.getElementById(`score-${sec.id}`);
+        if (saved !== null) {
+          progEl.classList.add("done");
+          scoreEl.textContent = `${saved} / 10 đ`;
+        }
+      });
+      const savedExam = localStorage.getItem("su12_bai7_score_exam");
+      if (savedExam !== null) {
+        document.getElementById("prog-exam").classList.add("done");
+        document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (Fisher-Yates) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (12 TN = 6,0đ + 2 Đ/S = 4,0đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 12 câu * 0.5 = 6.0đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      localStorage.setItem(`su12_bai7_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (40 PHÚT • 24 TN + 4 Đ/S) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 40 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 40 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 6 câu từ mỗi mục × 4 mục = 24 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 6).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Rút ngẫu nhiên 1 câu Đúng/Sai từ mỗi mục × 4 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffledTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shuffledTf[0]));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 40 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 24 câu * 0.25 = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      localStorage.setItem("su12_bai7_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      const elapsed = 40 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 7 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng và Đúng/Sai để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các bảng so sánh rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 7: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (40p)",
+        section: "Kiểm tra chung (40p)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (40 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

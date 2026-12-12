@@ -1,0 +1,2901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới (1986 – nay) – Lịch sử 12</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH & THÔNG BÁO NỔI (TOAST)
+    ========================================================== */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.22rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 5 phần (4 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #991b1b 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #1e3a8a;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .info-pill-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.93rem;
+    }
+
+    .keyword-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--green);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #fecaca;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#muc4" class="btn-nav">Mục 4</a>
+        <a href="#tongket" class="btn-nav">Tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 40:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 4 (TRANG 65 – 72)</div>
+      <h1>BÀI 11: THÀNH TỰU CƠ BẢN VÀ BÀI HỌC CỦA CÔNG CUỘC ĐỔI MỚI Ở VIỆT NAM TỪ NĂM 1986 ĐẾN NAY</h1>
+      <p>Tóm tắt 4 mục lý thuyết bám sát SGK trang 65–72 kèm 5 sơ đồ &amp; biểu đồ SVG phóng to, 48 câu trắc nghiệm + 8 câu Đúng/Sai chuẩn đề tốt nghiệp THPT 2024–2025 và Bài kiểm tra chung 40 phút.</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 5 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Kinh tế &amp; Chính trị, AN–QP</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Văn hoá – Xã hội</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Hội nhập quốc tế</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#muc4" class="prog-item" id="prog-muc4">
+          <span><strong>Mục 4:</strong> 4 Bài học kinh nghiệm</span>
+          <span class="prog-score" id="score-muc4">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (24 TN + 4 Đ/S • 40')</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ 0: TỔNG QUAN TOÀN BÀI -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Thành tựu cơ bản &amp; 4 Bài học của công cuộc Đổi mới (1986 – nay)</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 11: Thành tựu cơ bản và Bài học của công cuộc Đổi mới (1986 – nay)')">
+          <rect x="0" y="0" width="820" height="265" rx="12" fill="#fffaf5"/>
+          <rect x="135" y="14" width="550" height="44" rx="10" fill="#991b1b"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">CÔNG CUỘC ĐỔI MỚI Ở VIỆT NAM (1986 – NAY): THÀNH TỰU &amp; BÀI HỌC</text>
+
+          <line x1="250" y1="58" x2="112" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+          <line x1="360" y1="58" x2="310" y2="92" stroke="#b45309" stroke-width="2.5"/>
+          <line x1="460" y1="58" x2="510" y2="92" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="570" y1="58" x2="708" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+
+          <rect x="18" y="92" width="188" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="112" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">1. KINH TẾ &amp; CT–AN</text>
+          <text x="30" y="140" font-size="11.5" fill="#1f2937">• GDP 8 → 409 tỉ USD</text>
+          <text x="30" y="160" font-size="11.5" fill="#1f2937">• Tăng trưởng &gt;6%/năm</text>
+          <text x="30" y="180" font-size="11.5" fill="#1f2937">• 500kV, cao tốc HN–HP</text>
+          <text x="30" y="204" font-size="11.5" font-weight="bold" fill="#991b1b">• Nhà nước PQ XHCN</text>
+          <text x="30" y="224" font-size="11.5" fill="#1f2937">• Bảo vệ vững Tổ quốc</text>
+
+          <rect x="216" y="92" width="188" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="310" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">2. VĂN HOÁ – XÃ HỘI</text>
+          <text x="228" y="140" font-size="11.5" fill="#1f2937">• Thoát kém phát triển</text>
+          <text x="228" y="160" font-size="11.5" font-weight="bold" fill="#b45309">• Thu nhập: 250→4.109$</text>
+          <text x="228" y="180" font-size="11.5" fill="#1f2937">• Hoàn tất MDGs (2015)</text>
+          <text x="228" y="204" font-size="11.5" fill="#1f2937">• HDI, tuổi thọ tăng</text>
+          <text x="228" y="224" font-size="11.5" fill="#1f2937">• Di sản chuẩn quốc tế</text>
+
+          <rect x="416" y="92" width="188" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+          <text x="510" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">3. HỘI NHẬP QUỐC TẾ</text>
+          <text x="428" y="140" font-size="11.5" font-weight="bold" fill="#15803d">• Ngoại giao 189/193 QG</text>
+          <text x="428" y="160" font-size="11.5" fill="#1f2937">• 247 đảng / 111 nước</text>
+          <text x="428" y="180" font-size="11.5" fill="#1f2937">• FDI &amp; xuất khẩu tăng</text>
+          <text x="428" y="204" font-size="11.5" fill="#1f2937">• Quốc phòng &gt;100 QG</text>
+          <text x="428" y="224" font-size="11.5" fill="#1f2937">• VH, GD, KHCN, Y tế</text>
+
+          <rect x="614" y="92" width="188" height="156" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="708" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">4. 4 BÀI HỌC ĐỔI MỚI</text>
+          <text x="626" y="140" font-size="11.5" fill="#1f2937">1. Kiên trì ĐLDT &amp; CNXH</text>
+          <text x="626" y="164" font-size="11.5" fill="#1f2937">2. Toàn diện, đồng bộ</text>
+          <text x="626" y="188" font-size="11.5" font-weight="bold" fill="#1d4ed8">3. Vì dân (“dân là gốc”)</text>
+          <text x="626" y="212" font-size="11.5" fill="#1f2937">4. Nội lực + Ngoại lực,</text>
+          <text x="626" y="230" font-size="11.5" fill="#1f2937">   Dân tộc + Thời đại</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> 4 mảng thành tựu lớn (<strong>Kinh tế – Chính trị/ANQP – Văn hoá/XH – Hội nhập QT</strong>) + <strong>4 Bài học kinh nghiệm</strong>.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 11: Thành tựu cơ bản và Bài học của công cuộc Đổi mới (1986 – nay)')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: THÀNH TỰU VỀ KINH TẾ & CHÍNH TRỊ, AN NINH – QUỐC PHÒNG
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Thành tựu về Kinh tế và Chính trị, An ninh – Quốc phòng</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 65 – 68)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Thành tựu về Kinh tế:</strong> Đưa Việt Nam ra khỏi khủng hoảng KT–XH; chuyển từ mô hình tập trung, bao cấp sang mô hình <strong>kinh tế thị trường xã hội chủ nghĩa</strong>.
+              <br/>• <em>Tốc độ tăng trưởng &amp; quy mô GDP:</em> Khá cao, tương đối bền vững, đạt <strong>trên 6%/năm</strong> từ 1986 đến nay (riêng 2020, 2021 chịu ảnh hưởng COVID-19 đạt <strong>2,91%</strong> và <strong>2,59%</strong> – vẫn tăng trưởng dương, thuộc nhóm cao nhất khu vực và thế giới). Năm <strong>2022</strong> tăng <strong>8,02%</strong>; quy mô GDP mở rộng mạnh từ <strong>8 tỉ USD (1986)</strong> lên <strong>409 tỉ USD (2022)</strong>.
+              <br/>• <em>Cơ cấu kinh tế theo ngành &amp; thành phần:</em> Chuyển dịch mạnh theo hướng CNH, HĐH: Công nghiệp – xây dựng tăng từ <strong>28,88% (1986)</strong> lên <strong>38,26% (2022)</strong>; Dịch vụ tăng từ <strong>33,06%</strong> lên <strong>41,33%</strong>; Nông – lâm – thuỷ sản giảm từ <strong>38,06%</strong> xuống <strong>11,88%</strong>. Cơ cấu thành phần kinh tế đa dạng hoá.
+              <br/>• <em>Cơ sở hạ tầng &amp; Hội nhập kinh tế:</em> Hạ tầng hiện đại (tuyến cao tốc Hà Nội – Hải Phòng chuẩn quốc tế đầu tiên; đường dây điện <strong>500 kV Bắc – Nam mạch 1</strong> xây dựng 1992–1993 dài <strong>1 487 km</strong>). Thị trường xuất, nhập khẩu mở rộng, vốn đầu tư nước ngoài tăng nhanh.
+            </li>
+            <li><strong>b) Thành tựu về Chính trị, An ninh – Quốc phòng (4 nội dung):</strong>
+              <br/>① Xây dựng <strong>Nhà nước pháp quyền XHCN</strong> vững mạnh.
+              <br/>② Tổ chức bộ máy của hệ thống chính trị <strong>tinh gọn, hoạt động hiệu quả</strong>.
+              <br/>③ Bảo vệ vững chắc <strong>độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ</strong> của Tổ quốc.
+              <br/>④ Củng cố, tăng cường <strong>thế trận quốc phòng toàn dân</strong> gắn với <strong>thế trận an ninh nhân dân</strong>.
+              <br/>→ Góp phần giữ vững ổn định chính trị và môi trường hoà bình cho công cuộc xây dựng, Đổi mới.
+            </li>
+          </ul>
+
+          <div class="info-pill-box">
+            <strong>💡 Em có biết (SGK tr. 65 &amp; 67):</strong> Ngày <strong>1 – 4 – 1989</strong>, chế độ <strong>tem phiếu</strong> hoàn toàn được bãi bỏ ở Việt Nam (chấm dứt phân phối hàng thiết yếu thời bao cấp). Công trình đường dây <strong>500 kV Bắc – Nam (mạch 1)</strong> hoàn thành trong 2 năm (1992 – 1993), dài 1 487 km, lần đầu tạo trục xương sống điện lực xuyên suốt Bắc – Nam.
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Bãi bỏ tem phiếu (1-4-1989) • GDP: <strong>8 tỉ USD (1986) → 409 tỉ USD (2022)</strong> • Tăng trưởng &gt;6%/năm (2022: 8,02%) • Nông nghiệp giảm 38,06% → 11,88% • Đường dây 500kV (1992–1993) • Nhà nước pháp quyền XHCN • Bộ máy tinh gọn • Quốc phòng toàn dân + An ninh nhân dân.
+          </div>
+        </div>
+
+        <!-- Bảng số liệu chuyển dịch cơ cấu GDP 1986 vs 2022 -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 40%;">Khu vực kinh tế (Cơ cấu GDP theo ngành)</th>
+                <th style="width: 22%;">Năm 1986</th>
+                <th style="width: 22%;">Năm 2022</th>
+                <th style="width: 16%;">Xu hướng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nông nghiệp, lâm nghiệp và thuỷ sản</strong></td>
+                <td>38,06%</td>
+                <td><strong>11,88%</strong></td>
+                <td style="color: #b91c1c; font-weight: 700;">Giảm mạnh</td>
+              </tr>
+              <tr>
+                <td><strong>Công nghiệp và xây dựng</strong></td>
+                <td>28,88%</td>
+                <td><strong>38,26%</strong></td>
+                <td style="color: #15803d; font-weight: 700;">Tăng nhanh</td>
+              </tr>
+              <tr>
+                <td><strong>Dịch vụ</strong></td>
+                <td>33,06%</td>
+                <td><strong>41,33%</strong></td>
+                <td style="color: #15803d; font-weight: 700;">Tăng cao</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ/Biểu đồ SVG Mục 1 -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Biểu đồ quy mô GDP Việt Nam (1986 – 2022) & 4 Thành tựu Chính trị, AN–QP')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="40" rx="10" fill="#b91c1c"/>
+            <text x="410" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">TĂNG TRƯỞNG GDP (1986 – 2022) &amp; CHÍNH TRỊ, AN NINH – QUỐC PHÒNG</text>
+
+            <!-- Biểu đồ cột GDP bên trái -->
+            <rect x="16" y="66" width="464" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="248" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">QUY MÔ GDP VIỆT NAM (TỈ USD) • NGUỒN: TTXVN</text>
+
+            <!-- Đường nền biểu đồ -->
+            <line x1="40" y1="230" x2="462" y2="230" stroke="#64748b" stroke-width="1.5"/>
+
+            <!-- 9 cột GDP: 8, 6.472, 24.66, 31.17, 57.63, 147.2, 239.3, 366.1, 409 (max height 120px) -->
+            <rect x="46" y="227" width="32" height="3" rx="2" fill="#3b82f6"/>
+            <text x="62" y="222" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">8</text>
+            <text x="62" y="246" text-anchor="middle" font-size="10" fill="#334155">1986</text>
+
+            <rect x="92" y="228" width="32" height="2" rx="2" fill="#3b82f6"/>
+            <text x="108" y="222" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">6,47</text>
+            <text x="108" y="246" text-anchor="middle" font-size="10" fill="#334155">1990</text>
+
+            <rect x="138" y="222" width="32" height="8" rx="2" fill="#3b82f6"/>
+            <text x="154" y="217" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">24,7</text>
+            <text x="154" y="246" text-anchor="middle" font-size="10" fill="#334155">1995</text>
+
+            <rect x="184" y="220" width="32" height="10" rx="2" fill="#3b82f6"/>
+            <text x="200" y="215" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">31,2</text>
+            <text x="200" y="246" text-anchor="middle" font-size="10" fill="#334155">2000</text>
+
+            <rect x="230" y="213" width="32" height="17" rx="2" fill="#2563eb"/>
+            <text x="246" y="208" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">57,6</text>
+            <text x="246" y="246" text-anchor="middle" font-size="10" fill="#334155">2005</text>
+
+            <rect x="276" y="186" width="32" height="44" rx="2" fill="#2563eb"/>
+            <text x="292" y="180" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">147,2</text>
+            <text x="292" y="246" text-anchor="middle" font-size="10" fill="#334155">2010</text>
+
+            <rect x="322" y="159" width="32" height="71" rx="2" fill="#1d4ed8"/>
+            <text x="338" y="153" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">239,3</text>
+            <text x="338" y="246" text-anchor="middle" font-size="10" fill="#334155">2015</text>
+
+            <rect x="368" y="122" width="32" height="108" rx="2" fill="#1e40af"/>
+            <text x="384" y="116" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">366,1</text>
+            <text x="384" y="246" text-anchor="middle" font-size="10" fill="#334155">2020</text>
+
+            <rect x="414" y="109" width="34" height="121" rx="3" fill="#b91c1c"/>
+            <text x="431" y="103" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">409</text>
+            <text x="431" y="246" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">2022</text>
+
+            <!-- 4 thành tựu Chính trị, AN–QP bên phải -->
+            <rect x="496" y="66" width="308" height="196" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+            <text x="650" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">CHÍNH TRỊ, AN NINH – QUỐC PHÒNG</text>
+
+            <rect x="510" y="100" width="280" height="32" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+            <text x="520" y="120" font-size="11.5" fill="#1f2937">1. Nhà nước pháp quyền XHCN vững mạnh.</text>
+
+            <rect x="510" y="139" width="280" height="32" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+            <text x="520" y="159" font-size="11.5" fill="#1f2937">2. Bộ máy hệ thống CT tinh gọn, hiệu quả.</text>
+
+            <rect x="510" y="178" width="280" height="32" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+            <text x="520" y="198" font-size="11.5" fill="#1f2937">3. Bảo vệ vững chắc độc lập, chủ quyền.</text>
+
+            <rect x="510" y="217" width="280" height="34" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+            <text x="520" y="238" font-size="11.5" fill="#1f2937">4. Củng cố QPTD gắn với AN nhân dân.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ quy mô GDP (Tư liệu 1) và 4 thành tựu Chính trị, AN–QP (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Biểu đồ quy mô GDP Việt Nam (1986 – 2022) & 4 Thành tựu Chính trị, AN–QP')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: THÀNH TỰU VỀ VĂN HOÁ – XÃ HỘI
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner amber">
+        <span>2. Thành tựu về Văn hoá – Xã hội</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 68 – 69)</h3>
+          <ul class="theory-list">
+            <li><strong>Xoá đói, giảm nghèo &amp; nâng cao đời sống:</strong> Thực hiện thành công công cuộc xoá đói, giảm nghèo; đất nước đã <strong>bước ra khỏi tình trạng kém phát triển</strong>. Đời sống vật chất, tinh thần của nhân dân không ngừng nâng cao; xây dựng Nông thôn mới đạt nhiều kết quả.</li>
+            <li><strong>Thu nhập bình quân đầu người (Tư liệu 2):</strong> Tăng vọt liên tục từ <strong>250 USD (1995)</strong> → 380 USD (2000) → 630 USD (2005) → 1 360 USD (2010) → 2 460 USD (2015) → 2 650 USD (2020) → <strong>4 109 USD (2022)</strong>. Tỉ lệ hộ thu nhập trung bình và cao tăng, tỉ lệ hộ nghèo giảm.</li>
+            <li><strong>Chỉ số phát triển con người &amp; Y tế:</strong> Khả năng tiếp cận hạ tầng cơ sở, thông tin – truyền thông cải thiện đáng kể; chỉ số <strong>HDI tăng</strong> qua các năm. Y tế tiến bộ vượt bậc: tỉ lệ tử vong ở trẻ sơ sinh giảm, <strong>tuổi thọ trung bình tăng</strong>, chỉ số chăm sóc sức khoẻ toàn dân <strong>cao hơn mức trung bình khu vực và thế giới</strong>.</li>
+            <li><strong>Giáo dục, Khoa học – Công nghệ &amp; Văn hoá:</strong> Giáo dục mở rộng quy mô, đa dạng hoá loại hình trường lớp ở các bậc học. Đội ngũ cán bộ KH–CN tiếp thu, làm chủ, ứng dụng hiệu quả công nghệ tiên tiến. Văn hoá truyền thống được bảo tồn, phát huy; các giá trị <strong>văn hoá vật thể và phi vật thể</strong> được xác định, đánh giá theo <strong>chuẩn quốc tế</strong>.</li>
+          </ul>
+
+          <div class="info-pill-box">
+            <strong>💡 Em có biết (SGK tr. 68):</strong> Đến năm <strong>2015</strong>, Việt Nam đã hoàn tất việc thực hiện các <strong>Mục tiêu Thiên niên kỉ (MDGs)</strong> của Liên hợp quốc như: xoá đói, giảm nghèo, đạt phổ cập giáo dục tiểu học, thúc đẩy bình đẳng giới và đạt nhiều tiến bộ trong chỉ tiêu về y tế.
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Hoàn tất <strong>MDGs (2015)</strong> • Bước ra khỏi tình trạng kém phát triển • Thu nhập bình quân: <strong>250 USD (1995) → 4 109 USD (2022)</strong> • HDI &amp; tuổi thọ tăng • Chăm sóc sức khoẻ cao hơn TB khu vực &amp; thế giới • Văn hoá vật thể, phi vật thể đạt chuẩn quốc tế.
+          </div>
+        </div>
+
+        <!-- Biểu đồ SVG Mục 2 (Tư liệu 2 + Thành tựu VH–XH) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Biểu đồ thu nhập bình quân đầu người (1995 – 2022) & Thành tựu Văn hoá – Xã hội')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <rect x="135" y="12" width="550" height="40" rx="10" fill="#b45309"/>
+            <text x="410" y="37" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">THU NHẬP BÌNH QUÂN ĐẦU NGƯỜI (1995 – 2022) &amp; VĂN HOÁ – XÃ HỘI</text>
+
+            <!-- Biểu đồ cột Thu nhập bình quân bên trái -->
+            <rect x="16" y="66" width="444" height="196" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+            <text x="238" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">THU NHẬP BÌNH QUÂN ĐẦU NGƯỜI (USD) • NIÊN GIÁM THỐNG KÊ</text>
+            <line x1="38" y1="230" x2="442" y2="230" stroke="#78350f" stroke-width="1.5"/>
+
+            <!-- 7 cột: 250, 380, 630, 1360, 2460, 2650, 4109 (max 122px) -->
+            <rect x="48" y="222" width="38" height="8" rx="2" fill="#f59e0b"/>
+            <text x="67" y="217" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">250</text>
+            <text x="67" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">1995</text>
+
+            <rect x="104" y="218" width="38" height="12" rx="2" fill="#f59e0b"/>
+            <text x="123" y="213" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">380</text>
+            <text x="123" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">2000</text>
+
+            <rect x="160" y="211" width="38" height="19" rx="2" fill="#ea580c"/>
+            <text x="179" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">630</text>
+            <text x="179" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">2005</text>
+
+            <rect x="216" y="189" width="38" height="41" rx="2" fill="#ea580c"/>
+            <text x="235" y="183" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">1.360</text>
+            <text x="235" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">2010</text>
+
+            <rect x="272" y="157" width="38" height="73" rx="2" fill="#d97706"/>
+            <text x="291" y="151" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">2.460</text>
+            <text x="291" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">2015</text>
+
+            <rect x="328" y="151" width="38" height="79" rx="2" fill="#c2410c"/>
+            <text x="347" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">2.650</text>
+            <text x="347" y="246" text-anchor="middle" font-size="10.5" fill="#451a03">2020</text>
+
+            <rect x="384" y="108" width="40" height="122" rx="3" fill="#b91c1c"/>
+            <text x="404" y="102" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">4.109</text>
+            <text x="404" y="246" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">2022</text>
+
+            <!-- 4 nhóm thành tựu VH-XH bên phải -->
+            <rect x="476" y="66" width="328" height="196" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8"/>
+            <text x="640" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">ĐIỂM SÁNG VĂN HOÁ – XÃ HỘI</text>
+
+            <text x="492" y="114" font-size="11.5" font-weight="bold" fill="#15803d">• Xoá đói giảm nghèo &amp; MDGs (2015):</text>
+            <text x="502" y="132" font-size="11.5" fill="#1f2937">Thoát tình trạng kém phát triển; Nông thôn mới.</text>
+
+            <text x="492" y="156" font-size="11.5" font-weight="bold" fill="#15803d">• Con người &amp; Y tế:</text>
+            <text x="502" y="174" font-size="11.5" fill="#1f2937">HDI, tuổi thọ tăng; y tế cao hơn TB khu vực &amp; TG.</text>
+
+            <text x="492" y="198" font-size="11.5" font-weight="bold" fill="#15803d">• Giáo dục &amp; KH–CN:</text>
+            <text x="502" y="216" font-size="11.5" fill="#1f2937">Đa dạng trường lớp; làm chủ công nghệ hiện đại.</text>
+
+            <text x="492" y="240" font-size="11.5" font-weight="bold" fill="#15803d">• Văn hoá:</text>
+            <text x="560" y="240" font-size="11.5" fill="#1f2937">Di sản vật thể, phi vật thể chuẩn quốc tế.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Biểu đồ thu nhập bình quân đầu người (Tư liệu 2) và thành tựu Văn hoá – Xã hội (bấm để phóng to).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Biểu đồ thu nhập bình quân đầu người (1995 – 2022) & Thành tựu Văn hoá – Xã hội')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: THÀNH TỰU VỀ HỘI NHẬP QUỐC TẾ
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Thành tựu về Hội nhập quốc tế</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 69 – 71)</h3>
+          <ul class="theory-list">
+            <li><strong>Hội nhập về chính trị:</strong> Từ một quốc gia bị bao vây, cấm vận, Việt Nam đã thiết lập quan hệ ngoại giao với <strong>189/193</strong> quốc gia và vùng lãnh thổ; xây dựng các quan hệ <strong>đối tác chiến lược, đối tác toàn diện</strong> với nhiều nước; thiết lập quan hệ với <strong>247 chính đảng</strong> ở <strong>111 quốc gia</strong>; có quan hệ với Quốc hội và Nghị viện của <strong>hơn 140 nước</strong>; tích cực xây dựng, định hình các thể chế đa phương.</li>
+            <li><strong>Hội nhập về kinh tế:</strong> Diễn ra sâu rộng trên nhiều cấp độ, đa dạng về hình thức, đóng góp tích cực vào tăng trưởng, chuyển dịch cơ cấu kinh tế, đặc biệt là mở rộng đầu tư nước ngoài và tăng trưởng xuất khẩu.</li>
+            <li><strong>Hội nhập về an ninh – quốc phòng:</strong>
+              <br/>• <em>Song phương:</em> Tính đến năm 2022, có quan hệ quốc phòng với <strong>hơn 100 quốc gia</strong>, cử <strong>33 Cơ quan Tuỳ viên Quốc phòng</strong> thường trú tại các nước và Liên hợp quốc; <strong>52 quốc gia</strong> đặt Cơ quan Tuỳ viên Quốc phòng, Tuỳ viên Quân sự tại Việt Nam.
+              <br/>• <em>Đa phương:</em> Chủ động tham gia, đề xuất sáng kiến tại các diễn đàn hợp tác quốc phòng đa phương; đạt kết quả quan trọng trong <strong>gìn giữ hoà bình</strong> và <strong>hợp tác khắc phục hậu quả chiến tranh</strong>.
+            </li>
+            <li><strong>Hội nhập về văn hoá và các lĩnh vực khác:</strong>
+              <br/>• <em>Văn hoá &amp; Giáo dục:</em> Đẩy mạnh giao lưu văn hoá, thông tin đối ngoại (VD: biểu diễn Dân ca Quan họ tại Cộng hoà Séc 2019); thành viên tích cực các tổ chức giáo dục quốc tế.
+              <br/>• <em>Khoa học – công nghệ:</em> Là thành viên của <strong>gần 100 tổ chức quốc tế</strong> về KH–CN; hợp tác với <strong>hơn 90 quốc gia</strong>, vùng lãnh thổ, tổ chức quốc tế; kí kết <strong>hơn 80 điều ước, thoả thuận</strong> cấp chính phủ, cấp bộ.
+              <br/>• <em>Y tế &amp; Bảo vệ môi trường:</em> Tiếp nhận chuyển giao kĩ thuật, làm chủ kĩ thuật cao y tế chuyên sâu tương đương khu vực và thế giới; hợp tác sâu về kiểm soát ô nhiễm, xử lí hoá chất tồn lưu, bảo tồn đa dạng sinh học, ứng phó biến đổi khí hậu.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> Ngoại giao <strong>189/193 QG</strong> • <strong>247 chính đảng / 111 QG</strong> • Nghị viện <strong>&gt;140 nước</strong> • Quốc phòng <strong>&gt;100 QG</strong> (33 tuỳ viên VN, 52 nước tại VN) • Gìn giữ hoà bình • KH–CN: <strong>~100 tổ chức, &gt;90 QG, &gt;80 điều ước</strong> • Y tế chuyên sâu &amp; Môi trường.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 3 -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Thành tựu Hội nhập quốc tế toàn diện của Việt Nam thời kì Đổi mới')">
+            <rect x="0" y="0" width="820" height="270" rx="12" fill="#ffffff"/>
+            <rect x="145" y="14" width="530" height="44" rx="10" fill="#15803d"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">TỪ BỊ BAO VÂY, CẤM VẬN → HỘI NHẬP QUỐC TẾ TOÀN DIỆN</text>
+
+            <line x1="250" y1="58" x2="112" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="360" y1="58" x2="310" y2="92" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="460" y1="58" x2="510" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="570" y1="58" x2="708" y2="92" stroke="#15803d" stroke-width="2.5"/>
+
+            <rect x="18" y="92" width="188" height="162" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="112" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">1. CHÍNH TRỊ</text>
+            <text x="28" y="142" font-size="11.5" font-weight="bold" fill="#991b1b">• 189/193 QG &amp; vùng LT</text>
+            <text x="28" y="166" font-size="11.5" fill="#1f2937">• Đối tác chiến lược,</text>
+            <text x="28" y="182" font-size="11.5" fill="#1f2937">  đối tác toàn diện</text>
+            <text x="28" y="206" font-size="11.5" fill="#1f2937">• 247 đảng (111 nước)</text>
+            <text x="28" y="230" font-size="11.5" fill="#1f2937">• Nghị viện &gt;140 nước</text>
+
+            <rect x="216" y="92" width="188" height="162" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="310" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">2. KINH TẾ</text>
+            <text x="226" y="144" font-size="11.5" fill="#1f2937">• Sâu rộng, nhiều cấp độ</text>
+            <text x="226" y="168" font-size="11.5" fill="#1f2937">• Đa dạng hình thức</text>
+            <text x="226" y="192" font-size="11.5" font-weight="bold" fill="#b45309">• Mở rộng vốn đầu tư</text>
+            <text x="226" y="210" font-size="11.5" font-weight="bold" fill="#b45309">  nước ngoài (FDI)</text>
+            <text x="226" y="234" font-size="11.5" fill="#1f2937">• Tăng trưởng xuất khẩu</text>
+
+            <rect x="416" y="92" width="188" height="162" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="510" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">3. AN NINH – QP</text>
+            <text x="426" y="142" font-size="11.5" font-weight="bold" fill="#1e40af">• Quan hệ QP &gt;100 QG</text>
+            <text x="426" y="164" font-size="11.5" fill="#1f2937">• 33 cơ quan tuỳ viên VN</text>
+            <text x="426" y="186" font-size="11.5" fill="#1f2937">• 52 nước đặt tại VN</text>
+            <text x="426" y="210" font-size="11.5" fill="#1f2937">• Gìn giữ hoà bình LHQ</text>
+            <text x="426" y="232" font-size="11.5" fill="#1f2937">• Khắc phục HQ chiến tranh</text>
+
+            <rect x="614" y="92" width="188" height="162" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="708" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">4. VH, KHCN, Y TẾ, MT</text>
+            <text x="624" y="142" font-size="11.5" fill="#1f2937">• Giao lưu VH, giáo dục</text>
+            <text x="624" y="164" font-size="11.5" font-weight="bold" fill="#15803d">• KHCN: ~100 TC, &gt;90 QG</text>
+            <text x="624" y="186" font-size="11.5" fill="#1f2937">  &amp; &gt;80 điều ước quốc tế</text>
+            <text x="624" y="210" font-size="11.5" fill="#1f2937">• Y tế kĩ thuật chuyên sâu</text>
+            <text x="624" y="232" font-size="11.5" fill="#1f2937">• Xử lí ô nhiễm, BĐKH</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Thành tựu Hội nhập quốc tế toàn diện của Việt Nam thời kì Đổi mới')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 4: BÀI HỌC KINH NGHIỆM CỦA CÔNG CUỘC ĐỔI MỚI
+    ========================================================== -->
+    <section class="section-wrap" id="muc4">
+      <div class="section-banner blue">
+        <span>4. Bài học kinh nghiệm của công cuộc Đổi mới từ năm 1986 đến nay</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 4 bài học kinh nghiệm cơ bản (SGK trang 71 – 72)</h3>
+          <ul class="theory-list">
+            <li><strong>Thứ nhất – Kiên trì mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác – Lê-nin và tư tưởng Hồ Chí Minh:</strong> Độc lập dân tộc gắn liền với CNXH là mục tiêu xuyên suốt, chủ đạo và mãi là <strong>“sợi chỉ đỏ dẫn đường”</strong> cho sự nghiệp đổi mới toàn diện đất nước.</li>
+            <li><strong>Thứ hai – Đổi mới toàn diện, đồng bộ, có bước đi, hình thức và cách làm phù hợp:</strong> Luôn tôn trọng quy luật khách quan, xuất phát từ thực tiễn, bám sát và coi trọng tổng kết thực tiễn; giải quyết kịp thời, hiệu quả những vấn đề thực tiễn đặt ra.</li>
+            <li><strong>Thứ ba – Đổi mới phải vì lợi ích của nhân dân, phát huy vai trò chủ động, sáng tạo của nhân dân:</strong> Quán triệt sâu sắc và thực hiện nghiêm túc quan điểm <strong>“dân là gốc”</strong>; tôn trọng, phát huy quyền làm chủ của nhân dân, kiên trì nguyên tắc <strong>“dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng”</strong>.</li>
+            <li><strong>Thứ tư – Kết hợp sức mạnh nội lực và ngoại lực, sức mạnh dân tộc với thời đại trong điều kiện mới:</strong> Tạo sức mạnh tổng hợp để phát triển đất nước nhanh và bền vững; kết hợp thành tựu nội lực với các yếu tố thuận lợi của thời đại (xu thế toàn cầu hoá, cuộc cách mạng khoa học – công nghệ...).</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 4 (4 bài học):</strong> ① Kiên trì ĐLDT &amp; CNXH (<strong>“sợi chỉ đỏ”</strong>) • ② Toàn diện, đồng bộ, tôn trọng quy luật khách quan &amp; thực tiễn • ③ Vì nhân dân (<strong>“dân là gốc”</strong>, 6 chữ dân: <em>biết – bàn – làm – kiểm tra – giám sát – thụ hưởng</em>) • ④ Kết hợp nội lực + ngoại lực, dân tộc + thời đại.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 4 -->
+        <div class="diagram-box">
+          <svg id="svg-muc4" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 4 Bài học kinh nghiệm của công cuộc Đổi mới (1986 – nay)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="160" y="14" width="500" height="44" rx="10" fill="#1d4ed8"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">4 BÀI HỌC KINH NGHIỆM CỦA CÔNG CUỘC ĐỔI MỚI (1986 – NAY)</text>
+
+            <line x1="250" y1="58" x2="112" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="360" y1="58" x2="310" y2="92" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="460" y1="58" x2="510" y2="92" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="570" y1="58" x2="708" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="18" y="92" width="188" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="112" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">BÀI HỌC 1</text>
+            <text x="28" y="140" font-size="11.5" font-weight="bold" fill="#991b1b">Kiên trì ĐLDT &amp; CNXH</text>
+            <text x="28" y="164" font-size="11.5" fill="#1f2937">• Nền tảng Mác – Lê-nin</text>
+            <text x="28" y="182" font-size="11.5" fill="#1f2937">  &amp; tư tưởng HCM.</text>
+            <text x="28" y="208" font-size="11.5" font-weight="bold" fill="#991b1b">→ “Sợi chỉ đỏ dẫn</text>
+            <text x="28" y="226" font-size="11.5" font-weight="bold" fill="#991b1b">   đường” Đổi mới.</text>
+
+            <rect x="216" y="92" width="188" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="310" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">BÀI HỌC 2</text>
+            <text x="226" y="140" font-size="11.5" font-weight="bold" fill="#b45309">Toàn diện, đồng bộ</text>
+            <text x="226" y="164" font-size="11.5" fill="#1f2937">• Bước đi, hình thức,</text>
+            <text x="226" y="182" font-size="11.5" fill="#1f2937">  cách làm phù hợp.</text>
+            <text x="226" y="208" font-size="11.5" fill="#1f2937">• Tôn trọng quy luật</text>
+            <text x="226" y="226" font-size="11.5" fill="#1f2937">  khách quan, thực tiễn.</text>
+
+            <rect x="416" y="92" width="188" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="510" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">BÀI HỌC 3</text>
+            <text x="426" y="140" font-size="11.5" font-weight="bold" fill="#15803d">Vì lợi ích nhân dân</text>
+            <text x="426" y="164" font-size="11.5" font-weight="bold" fill="#15803d">• Quan điểm “dân là gốc”</text>
+            <text x="426" y="188" font-size="11" fill="#1f2937">• Dân biết, dân bàn,</text>
+            <text x="426" y="206" font-size="11" fill="#1f2937">  dân làm, dân kiểm tra,</text>
+            <text x="426" y="224" font-size="11" fill="#1f2937">  giám sát, thụ hưởng.</text>
+
+            <rect x="614" y="92" width="188" height="156" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="708" y="116" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">BÀI HỌC 4</text>
+            <text x="624" y="140" font-size="11.5" font-weight="bold" fill="#1e40af">Nội lực + Ngoại lực</text>
+            <text x="624" y="164" font-size="11.5" fill="#1f2937">• Sức mạnh dân tộc +</text>
+            <text x="624" y="182" font-size="11.5" fill="#1f2937">  sức mạnh thời đại.</text>
+            <text x="624" y="208" font-size="11.5" fill="#1f2937">• Tận dụng toàn cầu hoá,</text>
+            <text x="624" y="226" font-size="11.5" fill="#1f2937">  cách mạng KH – CN.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 4 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 4 Bài học kinh nghiệm của công cuộc Đổi mới (1986 – nay)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 11 (Ôn tập nhanh)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Lĩnh vực</th>
+              <th style="width: 74%;">Thành tựu nổi bật (1986 – nay)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kinh tế</strong></td>
+              <td>Chuyển sang kinh tế thị trường XHCN; bãi bỏ tem phiếu (1-4-1989); GDP tăng trưởng &gt;6%/năm (2022 đạt 8,02%, quy mô 409 tỉ USD); cơ cấu chuyển dịch mạnh sang CN–XD (38,26%) &amp; Dịch vụ (41,33%), nông nghiệp giảm còn 11,88%; hạ tầng hiện đại (500kV Bắc–Nam, cao tốc HN–HP); FDI &amp; xuất khẩu tăng mạnh.</td>
+            </tr>
+            <tr>
+              <td><strong>Chính trị, An ninh – Quốc phòng</strong></td>
+              <td>Xây dựng Nhà nước pháp quyền XHCN vững mạnh; bộ máy tinh gọn, hiệu quả; bảo vệ vững chắc độc lập, chủ quyền, toàn vẹn lãnh thổ; củng cố thế trận quốc phòng toàn dân gắn với an ninh nhân dân.</td>
+            </tr>
+            <tr>
+              <td><strong>Văn hoá – Xã hội</strong></td>
+              <td>Xoá đói giảm nghèo thành công, thoát tình trạng kém phát triển; hoàn tất MDGs (2015); thu nhập bình quân tăng từ 250 USD (1995) lên 4 109 USD (2022); HDI &amp; tuổi thọ tăng; y tế cao hơn TB khu vực &amp; thế giới; giáo dục, KH–CN phát triển; di sản văn hoá vật thể, phi vật thể đạt chuẩn quốc tế.</td>
+            </tr>
+            <tr>
+              <td><strong>Hội nhập quốc tế</strong></td>
+              <td>Ngoại giao với 189/193 QG &amp; vùng lãnh thổ, 247 chính đảng (111 QG), Nghị viện &gt;140 nước; hội nhập kinh tế sâu rộng; quan hệ quốc phòng &gt;100 QG (33 tuỳ viên VN, 52 nước tại VN), tham gia gìn giữ hoà bình; hợp tác sâu về văn hoá, giáo dục, KH–CN (~100 tổ chức), y tế chuyên sâu, môi trường.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 11 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 40:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Lịch sử (28 câu = 10,0 điểm • Thời gian: 40 phút):</strong><br/>
+          • <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu/mục × 4 mục = 24 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục × 4 mục = 4 câu</strong>, chấm chính xác quy tắc Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 40 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">⏱️ Bắt đầu làm bài kiểm tra (40 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 11 – Lịch sử 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT 2024 – 2025
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Sử 12 - Bài 11";
+    const LESSON_NAME = "Sử 12 - Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới (1986 – nay)";
+
+    // =========================================================================
+    // NGÂN HÀNG 48 CÂU TN + 8 CÂU ĐÚNG/SAI (32 Ý) CHUẨN ĐỀ THPT 2024 – 2025
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Kinh tế & CT-ANQP)",
+        mcq: [
+          {
+            q: "Sự kiện nào diễn ra vào ngày 1 – 4 – 1989 đánh dấu bước chuyển lớn từ thời kì bao cấp sang cơ chế thị trường ở Việt Nam?",
+            opts: [
+              "Chế độ tem phiếu hoàn toàn được bãi bỏ ở Việt Nam.",
+              "Công trình đường dây điện 500 kV Bắc – Nam (mạch 1) chính thức đóng điện.",
+              "Tuyến cao tốc Hà Nội – Hải Phòng chuẩn quốc tế được khánh thành.",
+              "Việt Nam hoàn tất việc thực hiện các Mục tiêu Thiên niên kỉ (MDGs)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục 'Em có biết?' SGK trang 65: Ngày 1 – 4 – 1989, chế độ tem phiếu hoàn toàn được bãi bỏ ở Việt Nam."
+          },
+          {
+            q: "Theo Biểu đồ tốc độ tăng trưởng GDP của Việt Nam (1986 – 2022), quy mô GDP của Việt Nam năm 2022 đạt mức bao nhiêu?",
+            opts: [
+              "409 tỉ USD (tăng 8,02% so với năm trước).",
+              "366,1 tỉ USD (tăng 2,91% so với năm trước).",
+              "239,3 tỉ USD (tăng 6,68% so với năm trước).",
+              "147,2 tỉ USD (tăng 6,78% so với năm trước)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tư liệu 1 SGK trang 66: Năm 2022, GDP Việt Nam đạt 409 tỉ USD, tốc độ tăng trưởng đạt 8,02%. Mẹo loại trừ: 366,1 tỉ USD là năm 2020; 239,3 tỉ USD là năm 2015."
+          },
+          {
+            q: "Công trình đường dây 500 kV Bắc – Nam (mạch 1) được thiết kế và xây dựng trong hai năm 1992 – 1993 có tổng chiều dài bao nhiêu km?",
+            opts: [
+              "1 487 km.",
+              "1 000 km.",
+              "2 460 km.",
+              "4 109 km."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục 'Em có biết?' SGK trang 67: Công trình đường dây 500 kV Bắc – Nam (mạch 1) có tổng chiều dài 1 487 km."
+          },
+          {
+            q: "Trong cơ cấu GDP phân theo khu vực kinh tế của Việt Nam từ năm 1986 đến năm 2022, tỉ trọng ngành nông nghiệp, lâm nghiệp và thuỷ sản đã thay đổi như thế nào?",
+            opts: [
+              "Giảm mạnh từ 38,06% (1986) xuống còn 11,88% (2022).",
+              "Tăng mạnh từ 11,88% (1986) lên 38,06% (2022).",
+              "Tăng từ 28,88% (1986) lên 38,26% (2022).",
+              "Giữ nguyên ổn định ở mức trên 33% trong suốt thời kì Đổi mới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tỉ trọng nông – lâm – thuỷ sản giảm từ 38,06% (1986) xuống 11,88% (2022); trong khi công nghiệp – xây dựng tăng lên 38,26% và dịch vụ tăng lên 41,33%."
+          },
+          {
+            q: "Nội dung nào sau đây là một trong bốn thành tựu nổi bật về chính trị, an ninh – quốc phòng của Việt Nam thời kì Đổi mới?",
+            opts: [
+              "Xây dựng Nhà nước pháp quyền xã hội chủ nghĩa vững mạnh; tổ chức bộ máy hệ thống chính trị tinh gọn, hiệu quả.",
+              "Xoá bỏ hoàn toàn vai trò điều tiết của Nhà nước đối với các thành phần kinh tế.",
+              "Thành lập liên minh quân sự thường trực với các cường quốc ngoài khu vực.",
+              "Chuyển hoàn toàn nền kinh tế sang mô hình bao cấp tập trung để giữ ổn định."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hình 5 SGK trang 68 nêu 4 thành tựu: Nhà nước pháp quyền XHCN vững mạnh; bộ máy tinh gọn hiệu quả; bảo vệ vững chắc Tổ quốc; củng cố thế trận QPTD gắn với ANND."
+          },
+          {
+            q: "Trong giai đoạn 2020 – 2021, dù chịu ảnh hưởng nặng nề của đại dịch COVID-19, điểm tích cực nổi bật trong tăng trưởng kinh tế Việt Nam là gì?",
+            opts: [
+              "Vẫn duy trì mức tăng trưởng GDP dương (2,91% năm 2020 và 2,59% năm 2021), thuộc nhóm tăng trưởng cao nhất khu vực và thế giới.",
+              "Đạt tốc độ tăng trưởng cao nhất kể từ năm 1986 với mức trên 9,5%/năm.",
+              "Tỉ trọng ngành nông nghiệp tăng vọt trở lại chiếm hơn 40% cơ cấu GDP.",
+              "Tạm ngừng toàn bộ hoạt động xuất, nhập khẩu hàng hoá với bên ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Dù COVID-19 tác động nặng nề, Việt Nam vẫn tăng trưởng dương (2,91% và 2,59%), khẳng định sức chống chịu tốt của nền kinh tế."
+          },
+          {
+            q: "Sự chuyển dịch cơ cấu GDP theo ngành của Việt Nam giai đoạn 1986 – 2022 (công nghiệp – xây dựng đạt 38,26%, dịch vụ đạt 41,33%, nông nghiệp còn 11,88%) phản ánh điều gì?",
+            opts: [
+              "Nền kinh tế Việt Nam chuyển dịch mạnh mẽ, tích cực theo hướng công nghiệp hoá, hiện đại hoá.",
+              "Sản xuất nông nghiệp của Việt Nam bị suy thoái nghiêm trọng và không còn vai trò gì.",
+              "Nền kinh tế Việt Nam vẫn phụ thuộc chủ yếu vào sản xuất nông nghiệp truyền thống.",
+              "Các thành phần kinh tế ngoài nhà nước chưa đóng góp vào tăng trưởng GDP."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tỉ trọng công nghiệp và dịch vụ tăng cao, nông nghiệp giảm tỉ trọng là biểu hiện kinh điển của quá trình công nghiệp hoá, hiện đại hoá."
+          },
+          {
+            q: "Những thành tựu trên lĩnh vực chính trị, an ninh – quốc phòng trong thời kì Đổi mới đã mang lại ý nghĩa trực tiếp nào cho đất nước?",
+            opts: [
+              "Giữ vững sự ổn định chính trị và môi trường hoà bình cho công cuộc xây dựng, Đổi mới của Việt Nam.",
+              "Chấm dứt hoàn toàn sự cần thiết phải mở rộng hội nhập kinh tế quốc tế.",
+              "Đưa quy mô GDP của Việt Nam đứng thứ nhất khu vực Đông Nam Á.",
+              "Thay thế hoàn toàn vai trò của lực lượng vũ trang bằng đấu tranh ngoại giao."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 68 khẳng định: Các thành tựu chính trị, AN–QP góp phần giữ vững ổn định chính trị và môi trường hoà bình cho công cuộc Đổi mới."
+          },
+          {
+            q: "Việc Việt Nam xây dựng tuyến cao tốc Hà Nội – Hải Phòng (chuẩn quốc tế đầu tiên) và đường dây 500 kV Bắc – Nam là minh chứng tiêu biểu cho thành tựu kinh tế nào?",
+            opts: [
+              "Hệ thống cơ sở hạ tầng phục vụ phát triển kinh tế và đời sống nhân dân ngày càng cải thiện, hiện đại.",
+              "Sự chuyển dịch cơ cấu kinh tế theo thành phần từ đơn nhất sang đa dạng.",
+              "Thành tựu trong việc hoàn tất các Mục tiêu Thiên niên kỉ (MDGs) năm 2015.",
+              "Kết quả của công cuộc cải cách ruộng đất và hợp tác hoá nông nghiệp."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Cao tốc Hà Nội – Hải Phòng và đường dây 500 kV Bắc – Nam là hai ví dụ tiêu biểu về phát triển cơ sở hạ tầng hiện đại (SGK tr. 67)."
+          },
+          {
+            q: "Vì sao việc xoá bỏ chế độ tem phiếu (1 – 4 – 1989) và chuyển sang mô hình kinh tế thị trường XHCN lại tạo động lực mạnh mẽ cho tăng trưởng GDP của Việt Nam?",
+            opts: [
+              "Giải phóng sức sản xuất, đa dạng hoá các thành phần kinh tế, khuyến khích lưu thông hàng hoá và chủ động hội nhập kinh tế quốc tế.",
+              "Xác lập lại sự bao cấp toàn diện của Nhà nước đối với giá cả và phân phối lương thực.",
+              "Hạn chế các doanh nghiệp tư nhân và vốn đầu tư nước ngoài tham gia thị trường.",
+              "Chỉ tập trung phát triển ngành công nghiệp nặng theo chỉ tiêu pháp lệnh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Xoá bỏ bao cấp và chuyển sang kinh tế thị trường đã giải phóng mọi nguồn lực xã hội, tạo bước nhảy vọt về quy mô và tốc độ tăng trưởng."
+          },
+          {
+            q: "Quan sát quy mô GDP Việt Nam từ năm 1986 (8 tỉ USD) đến năm 2022 (409 tỉ USD), có thể rút ra nhận xét khái quát nào sau đây?",
+            opts: [
+              "Quy mô nền kinh tế Việt Nam mở rộng vượt bậc (tăng hơn 50 lần sau hơn 35 năm Đổi mới), chứng minh tính đúng đắn của đường lối Đổi mới.",
+              "Quy mô GDP của Việt Nam chỉ bắt đầu tăng lên kể từ sau năm 2015.",
+              "Tốc độ tăng trưởng GDP của Việt Nam năm nào cũng tăng đều đặn mà không chịu tác động của dịch bệnh hay khủng hoảng.",
+              "Kinh tế Việt Nam tăng trưởng mạnh nhưng cơ cấu ngành kinh tế không có sự thay đổi."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] 409 / 8 ≈ 51 lần; sự mở rộng vượt bậc của quy mô nền kinh tế là minh chứng thuyết phục nhất cho thành công của công cuộc Đổi mới."
+          },
+          {
+            q: "Mối quan hệ giữa thành tựu về kinh tế với thành tựu về chính trị, an ninh – quốc phòng ở Việt Nam từ năm 1986 đến nay là gì?",
+            opts: [
+              "Tác động hỗ trợ lẫn nhau: ổn định chính trị – quốc phòng tạo môi trường hoà bình phát triển kinh tế; kinh tế vững mạnh tăng tiềm lực củng cố quốc phòng – an ninh.",
+              "Hoạt động tách biệt hoàn toàn, thành tựu kinh tế không ảnh hưởng đến năng lực bảo vệ Tổ quốc.",
+              "Chỉ cần phát triển kinh tế tăng trưởng cao, không cần xây dựng Nhà nước pháp quyền hay thế trận quốc phòng.",
+              "Ưu tiên củng cố quốc phòng trước năm 2000 rồi mới bắt đầu phát triển kinh tế thị trường."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Ổn định chính trị – an ninh là nền tảng để kinh tế bứt phá; ngược lại, tiềm lực kinh tế lớn mạnh giúp hiện đại hoá quốc phòng, bảo vệ Tổ quốc."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc bảng số liệu trích từ Tư liệu 1 (Biểu đồ tốc độ tăng trưởng GDP của Việt Nam 1986 – 2022, TTXVN) và chọn Đúng hoặc Sai:",
+            quote: "“Quy mô GDP (tỉ USD): Năm 1986: 8; Năm 1995: 24,66; Năm 2005: 57,63; Năm 2010: 147,2; Năm 2015: 239,3; Năm 2020: 366,1; Năm 2022: 409. | Tốc độ tăng trưởng GDP (%): Năm 1986: 2,79%; Năm 1995: 9,54%; Năm 2015: 6,68%; Năm 2020: 2,91%; Năm 2022: 8,02%.” (SGK Lịch sử 12, tr. 66)",
+            items: [
+              { text: "Từ năm 1986 đến năm 2022, quy mô GDP của Việt Nam tăng từ 8 tỉ USD lên 409 tỉ USD.", ans: true, exp: "[Nhận biết] Đúng. Số liệu được nêu trực tiếp trong bảng trích từ Tư liệu 1." },
+              { text: "Năm 2020, tốc độ tăng trưởng GDP của Việt Nam giảm xuống còn 2,91% do ảnh hưởng nặng nề của đại dịch COVID-19.", ans: true, exp: "[Nhận biết] Đúng. Tuy giảm nhưng Việt Nam vẫn đạt mức tăng trưởng dương." },
+              { text: "Mức tăng trưởng GDP 8,02% năm 2022 cho thấy sự phục hồi và bứt phá mạnh mẽ của nền kinh tế Việt Nam sau đại dịch COVID-19.", ans: true, exp: "[Thông hiểu] Đúng. Từ 2,91% (2020) và 2,59% (2021), kinh tế đã bật tăng trở lại 8,02% năm 2022." },
+              { text: "Số liệu trên chứng tỏ tốc độ tăng trưởng GDP của Việt Nam luôn ổn định trên 8% ở tất cả các năm trong giai đoạn 1986 – 2022.", ans: false, exp: "[Vận dụng] Sai. Tốc độ tăng trưởng có sự biến động qua từng thời kì (trung bình trên 6%/năm; riêng 1986 là 2,79%, 2020 là 2,91%)." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin về chuyển dịch cơ cấu kinh tế và thành tựu chính trị, an ninh – quốc phòng sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Tỉ trọng ngành công nghiệp và xây dựng, dịch vụ trong cơ cấu GDP năm 1986 lần lượt là 28,88% và 33,06%; đến năm 2022 đã tăng lên 38,26% và 41,33%. Tỉ trọng ngành nông nghiệp, lâm nghiệp và thuỷ sản từ 38,06% năm 1986 giảm xuống còn 11,88% năm 2022... Cùng với đổi mới kinh tế, Việt Nam xây dựng Nhà nước pháp quyền XHCN vững mạnh, bộ máy tinh gọn hiệu quả, củng cố thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân.” (SGK Lịch sử 12, tr. 66 – 68)",
+            items: [
+              { text: "Đến năm 2022, ngành dịch vụ chiếm tỉ trọng cao nhất (41,33%) trong cơ cấu GDP theo ngành của Việt Nam.", ans: true, exp: "[Nhận biết] Đúng. Dịch vụ (41,33%) > Công nghiệp – xây dựng (38,26%) > Nông – lâm – thuỷ sản (11,88%)." },
+              { text: "Trong thời kì Đổi mới, tổ chức bộ máy của hệ thống chính trị Việt Nam hướng tới tinh gọn, hoạt động hiệu quả.", ans: true, exp: "[Nhận biết] Đúng. Đây là một trong 4 thành tựu chính trị – ANQP nổi bật." },
+              { text: "Việc giảm tỉ trọng nông nghiệp từ 38,06% xuống 11,88% phản ánh đúng quy luật chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hoá, hiện đại hoá.", ans: true, exp: "[Thông hiểu] Đúng. Giảm tỉ trọng nông nghiệp, tăng tỉ trọng công nghiệp và dịch vụ là đặc trưng của CNH, HĐH." },
+              { text: "Thành tựu chính trị, an ninh – quốc phòng chỉ có tác dụng giữ gìn trật tự xã hội, không liên quan đến môi trường đầu tư và tăng trưởng kinh tế.", ans: false, exp: "[Vận dụng] Sai. Ổn định chính trị và môi trường hoà bình là điều kiện tiên quyết thu hút đầu tư nước ngoài và phát triển kinh tế bền vững." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Văn hoá - Xã hội)",
+        mcq: [
+          {
+            q: "Đến năm 2015, Việt Nam đã hoàn tất việc thực hiện chương trình toàn cầu quan trọng nào của Liên hợp quốc?",
+            opts: [
+              "Các Mục tiêu Thiên niên kỉ (MDGs).",
+              "Chương trình nghị sự 2030 vì sự phát triển bền vững (SDGs).",
+              "Kế hoạch Tổng thể Cộng đồng Văn hoá – Xã hội ASEAN.",
+              "Hiệp ước cấm phổ biến vũ khí hạt nhân."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục 'Em có biết?' SGK trang 68: Đến năm 2015, Việt Nam đã hoàn tất việc thực hiện các Mục tiêu Thiên niên kỉ (MDGs) của Liên hợp quốc."
+          },
+          {
+            q: "Theo Biểu đồ thu nhập bình quân đầu người của Việt Nam (Tư liệu 2, trang 69), thu nhập bình quân đầu người năm 2022 đạt mức bao nhiêu?",
+            opts: [
+              "4 109 USD.",
+              "2 650 USD.",
+              "2 460 USD.",
+              "1 360 USD."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tư liệu 2: Thu nhập bình quân đầu người tăng từ 250 USD (1995) lên 4 109 USD (2022). Mẹo loại trừ: 2 650 USD là năm 2020; 2 460 USD là năm 2015."
+          },
+          {
+            q: "Trong công cuộc xoá đói, giảm nghèo thời kì Đổi mới, Việt Nam đã đạt được bước chuyển lớn nào về vị thế phát triển?",
+            opts: [
+              "Đất nước đã bước ra khỏi tình trạng kém phát triển.",
+              "Đất nước đã trở thành nước phát triển có thu nhập cao nhất thế giới.",
+              "Xoá bỏ hoàn toàn sự chênh lệch thu nhập giữa thành thị và nông thôn.",
+              "Hoàn thành phổ cập giáo dục đại học cho toàn dân."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 68: Công cuộc xoá đói, giảm nghèo thực hiện thành công, đất nước đã bước ra khỏi tình trạng kém phát triển."
+          },
+          {
+            q: "Về lĩnh vực y tế trong thời kì Đổi mới, chỉ số chăm sóc sức khoẻ toàn dân của Việt Nam hiện nay đạt mức như thế nào?",
+            opts: [
+              "Cao hơn mức trung bình khu vực và trung bình thế giới.",
+              "Bằng mức trung bình của các nước đang phát triển châu Phi.",
+              "Thấp hơn mức trung bình khu vực nhưng cao hơn thế giới.",
+              "Chưa có sự thay đổi đáng kể so với trước năm 1986."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 69: Tỉ lệ tử vong trẻ sơ sinh giảm, tuổi thọ trung bình tăng, chỉ số chăm sóc sức khoẻ toàn dân cao hơn mức trung bình khu vực và thế giới."
+          },
+          {
+            q: "Trong thời kì Đổi mới, chỉ số phát triển con người (HDI) của Việt Nam có xu hướng biến chuyển như thế nào?",
+            opts: [
+              "Tăng lên qua các năm.",
+              "Giảm dần do tốc độ đô thị hoá nhanh.",
+              "Không thay đổi kể từ năm 1995.",
+              "Chỉ tăng trong giai đoạn 1986 – 1995."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 69: Khả năng tiếp cận hạ tầng cơ sở, thông tin – truyền thông cải thiện đáng kể; chỉ số phát triển con người (HDI) tăng lên qua các năm."
+          },
+          {
+            q: "Những thành tựu nổi bật nào sau đây thuộc lĩnh vực giáo dục và khoa học – công nghệ của Việt Nam thời kì Đổi mới?",
+            opts: [
+              "Giáo dục phát triển về quy mô, đa dạng hoá loại hình trường lớp; đội ngũ cán bộ KH–CN tiếp thu, làm chủ và ứng dụng công nghệ hiện đại.",
+              "Chỉ duy trì duy nhất loại hình trường công lập ở bậc phổ thông.",
+              "Hạn chế tiếp nhận chuyển giao công nghệ tiên tiến từ bên ngoài.",
+              "Chấm dứt hoàn toàn việc đào tạo nghề để tập trung đào tạo đại học."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Sự nghiệp giáo dục mở rộng quy mô, đa dạng hoá loại hình trường lớp; đội ngũ KH–CN làm chủ và ứng dụng hiệu quả công nghệ tiên tiến."
+          },
+          {
+            q: "Thành tựu nổi bật của Việt Nam trên lĩnh vực văn hoá trong thời kì Đổi mới được thể hiện như thế nào?",
+            opts: [
+              "Văn hoá truyền thống được bảo tồn, phát huy; các giá trị văn hoá vật thể và phi vật thể được xác định, đánh giá theo chuẩn quốc tế.",
+              "Thay thế các giá trị văn hoá truyền thống bằng văn hoá hiện đại phương Tây.",
+              "Chỉ chú trọng bảo tồn di sản vật thể mà chưa quan tâm di sản phi vật thể.",
+              "Đóng cửa giao lưu văn hoá quốc tế để giữ nguyên bản sắc dân tộc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nhiều di sản văn hoá vật thể và phi vật thể của Việt Nam được UNESCO công nhận và đánh giá theo chuẩn quốc tế."
+          },
+          {
+            q: "Chương trình xây dựng Nông thôn mới (như ở huyện Đông Hưng, Thái Bình – Hình 6 SGK) là biểu hiện sinh động của thành tựu nào?",
+            opts: [
+              "Đời sống vật chất, tinh thần nhân dân được cải thiện; khả năng tiếp cận hạ tầng cơ sở ở nông thôn nâng cao rõ rệt.",
+              "Sự thu hẹp hoàn toàn không gian cư trú ở khu vực nông thôn.",
+              "Quá trình thực hiện chế độ phân phối lương thực bằng tem phiếu.",
+              "Sự chuyển dịch toàn bộ người nông dân ra làm việc ở nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Xây dựng Nông thôn mới làm thay đổi diện mạo nông thôn, nâng cao hạ tầng cơ sở và chất lượng sống của người dân."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG thuộc nhóm các Mục tiêu Thiên niên kỉ (MDGs) mà Việt Nam đã hoàn tất vào năm 2015 (theo mục 'Em có biết?' SGK tr. 68)?",
+            opts: [
+              "Hoàn thành xây dựng tuyến đường sắt cao tốc Bắc – Nam.",
+              "Xoá đói, giảm nghèo.",
+              "Đạt phổ cập giáo dục tiểu học và thúc đẩy bình đẳng giới.",
+              "Đạt nhiều tiến bộ trong các chỉ tiêu về y tế."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] 3 phương án kia đều nằm trong thành tựu MDGs (2015) nêu tại mục 'Em có biết?' SGK trang 68."
+          },
+          {
+            q: "So sánh thu nhập bình quân đầu người của Việt Nam năm 1995 (250 USD) với năm 2022 (4 109 USD) cho thấy thành quả nổi bật nào của công cuộc Đổi mới?",
+            opts: [
+              "Thu nhập bình quân đầu người tăng hơn 16 lần sau 27 năm, góp phần làm tăng tỉ lệ hộ thu nhập trung bình, cao và giảm mạnh tỉ lệ hộ nghèo.",
+              "Mức sống của người dân chỉ được cải thiện chủ yếu trong giai đoạn 1995 – 2000.",
+              "Đại dịch COVID-19 năm 2020 đã làm thu nhập bình quân đầu người giảm xuống dưới mức năm 2015.",
+              "Thu nhập tăng nhưng không tác động đến tuổi thọ trung bình hay chỉ số HDI."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] 4 109 / 250 ≈ 16,4 lần (và năm 2020 vẫn đạt 2 650 USD > 2 460 USD năm 2015) — minh chứng sinh động cho việc tăng trưởng kinh tế gắn với nâng cao đời sống nhân dân."
+          },
+          {
+            q: "Việc Việt Nam vừa tăng trưởng kinh tế cao vừa hoàn tất sớm các Mục tiêu Thiên niên kỉ (MDGs) và nâng cao chỉ số HDI thể hiện bản chất ưu việt nào của mô hình phát triển ở Việt Nam?",
+            opts: [
+              "Gắn kết chặt chẽ tăng trưởng kinh tế với tiến bộ, công bằng xã hội và phát triển con người toàn diện.",
+              "Ưu tiên giải quyết các vấn đề xã hội trước rồi mới bắt đầu phát triển kinh tế thị trường.",
+              "Chỉ dựa vào nguồn viện trợ nhân đạo của Liên hợp quốc để xoá đói giảm nghèo.",
+              "Chấp nhận suy giảm văn hoá truyền thống để đổi lấy tăng trưởng thu nhập."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Thành tựu văn hoá – xã hội chứng minh Đổi mới ở Việt Nam luôn lấy con người làm trung tâm, gắn tăng trưởng kinh tế với tiến bộ và công bằng xã hội."
+          },
+          {
+            q: "Thành tựu bảo tồn, phát huy văn hoá truyền thống và được quốc tế công nhận các di sản vật thể, phi vật thể mang lại lợi ích kép nào cho Việt Nam hiện nay?",
+            opts: [
+              "Vừa giữ gìn bản sắc dân tộc, tạo sức mạnh nội sinh, vừa quảng bá hình ảnh đất nước, thúc đẩy phát triển kinh tế – du lịch và ngoại giao văn hoá.",
+              "Chỉ có giá trị lưu giữ trong bảo tàng, không đóng góp cho phát triển kinh tế.",
+              "Thay thế hoàn toàn vai trò của khoa học – công nghệ trong thời kì hiện đại hoá.",
+              "Làm giảm bớt nhu cầu giao lưu văn hoá với các nước trong khu vực ASEAN."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Di sản văn hoá chuẩn quốc tế vừa củng cố bản sắc, vừa trở thành nguồn lực mềm cho phát triển du lịch và nâng cao vị thế quốc gia."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc bảng số liệu trích từ Tư liệu 2 (Biểu đồ thu nhập bình quân đầu người của Việt Nam 1995 – 2022, Niên giám thống kê) và chọn Đúng hoặc Sai:",
+            quote: "“Thu nhập bình quân đầu người của Việt Nam (USD): Năm 1995: 250; Năm 2000: 380; Năm 2005: 630; Năm 2010: 1 360; Năm 2015: 2 460; Năm 2020: 2 650; Năm 2022: 4 109.” (SGK Lịch sử 12, tr. 69)",
+            items: [
+              { text: "Năm 1995, thu nhập bình quân đầu người của Việt Nam là 250 USD và đến năm 2022 đạt 4 109 USD.", ans: true, exp: "[Nhận biết] Đúng. Số liệu chính xác theo Tư liệu 2." },
+              { text: "Giai đoạn 2005 – 2010, thu nhập bình quân đầu người của Việt Nam đã tăng hơn gấp đôi (từ 630 USD lên 1 360 USD).", ans: true, exp: "[Nhận biết] Đúng. 1 360 > 630 × 2 = 1 260." },
+              { text: "Sự gia tăng liên tục của thu nhập bình quân đầu người phản ánh thành công của công cuộc Đổi mới trong việc cải thiện đời sống vật chất của nhân dân.", ans: true, exp: "[Thông hiểu] Đúng. Thu nhập tăng đi liền với tỉ lệ hộ nghèo giảm mạnh." },
+              { text: "Bảng số liệu trên cho thấy trong giai đoạn 2015 – 2020, thu nhập bình quân đầu người của Việt Nam bị sụt giảm so với năm 2015.", ans: false, exp: "[Vận dụng] Sai. Năm 2020 đạt 2 650 USD, vẫn tăng thêm 190 USD so với mức 2 460 USD của năm 2015." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về thành tựu văn hoá – xã hội thời kì Đổi mới sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Đến 2015, Việt Nam đã hoàn tất việc thực hiện các Mục tiêu Thiên niên kỉ (MDGs) của Liên hợp quốc như: xoá đói, giảm nghèo, đạt phổ cập giáo dục tiểu học, thúc đẩy bình đẳng giới và đạt nhiều tiến bộ trong chỉ tiêu về y tế... Chỉ số phát triển con người (HDI) tăng lên qua các năm. Tỉ lệ tử vong ở trẻ sơ sinh giảm, tuổi thọ trung bình tăng. Chỉ số chăm sóc sức khoẻ toàn dân cao hơn mức trung bình khu vực và trung bình thế giới.” (SGK Lịch sử 12, tr. 68 – 69)",
+            items: [
+              { text: "Việt Nam đã hoàn tất việc thực hiện các Mục tiêu Thiên niên kỉ (MDGs) của Liên hợp quốc vào năm 2015.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Trong thời kì Đổi mới, tuổi thọ trung bình của người dân Việt Nam tăng và tỉ lệ tử vong ở trẻ sơ sinh giảm.", ans: true, exp: "[Nhận biết] Đúng. Đây là tiến bộ rõ nét về y tế và mức sống." },
+              { text: "Chỉ số chăm sóc sức khoẻ toàn dân của Việt Nam cao hơn mức trung bình khu vực và thế giới cho thấy sự quan tâm lớn của Nhà nước đối với an sinh xã hội.", ans: true, exp: "[Thông hiểu] Đúng. An sinh xã hội và y tế luôn được đầu tư song song với phát triển kinh tế." },
+              { text: "Thành tựu hoàn tất MDGs (2015) đồng nghĩa với việc Việt Nam đã hoàn thành xong toàn bộ Chương trình nghị sự 2030 vì sự phát triển bền vững.", ans: false, exp: "[Vận dụng] Sai. MDGs là giai đoạn 2000 – 2015; còn Chương trình nghị sự 2030 (17 mục tiêu SDGs) được LHQ thông qua năm 2015 để thực hiện đến năm 2030." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Hội nhập quốc tế)",
+        mcq: [
+          {
+            q: "Theo Hình 7 (SGK trang 70), từ một quốc gia bị bao vây, cấm vận, Việt Nam trong thời kì Đổi mới đã thiết lập quan hệ ngoại giao với bao nhiêu quốc gia và vùng lãnh thổ?",
+            opts: [
+              "189/193 quốc gia và vùng lãnh thổ trên thế giới.",
+              "111/193 quốc gia và vùng lãnh thổ trên thế giới.",
+              "140/193 quốc gia và vùng lãnh thổ trên thế giới.",
+              "100/193 quốc gia và vùng lãnh thổ trên thế giới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hình 7 SGK trang 70: Thiết lập quan hệ ngoại giao với 189/193 quốc gia và vùng lãnh thổ; quan hệ với 247 chính đảng ở 111 nước; Quốc hội/Nghị viện hơn 140 nước."
+          },
+          {
+            q: "Tính đến năm 2022, về đối ngoại quốc phòng song phương, Việt Nam đã có quan hệ quốc phòng với bao nhiêu quốc gia?",
+            opts: [
+              "Hơn 100 quốc gia.",
+              "33 quốc gia.",
+              "52 quốc gia.",
+              "90 quốc gia."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mục 'Em có biết?' SGK trang 70: Quan hệ quốc phòng với hơn 100 quốc gia; cử 33 Cơ quan Tuỳ viên Quốc phòng thường trú; 52 quốc gia đặt Cơ quan Tuỳ viên tại Việt Nam."
+          },
+          {
+            q: "Trong lĩnh vực khoa học – công nghệ, hiện nay Việt Nam là thành viên của khoảng bao nhiêu tổ chức quốc tế và có quan hệ hợp tác với bao nhiêu quốc gia, vùng lãnh thổ, tổ chức quốc tế?",
+            opts: [
+              "Gần 100 tổ chức quốc tế và hợp tác với hơn 90 quốc gia, vùng lãnh thổ và tổ chức quốc tế.",
+              "Gần 50 tổ chức quốc tế và hợp tác với hơn 30 quốc gia.",
+              "Gần 247 tổ chức quốc tế và hợp tác với 111 quốc gia.",
+              "Gần 189 tổ chức quốc tế và hợp tác với hơn 140 quốc gia."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 71: Thành viên gần 100 tổ chức quốc tế về KH–CN; hợp tác với hơn 90 quốc gia, vùng lãnh thổ, tổ chức quốc tế; hơn 80 điều ước, thoả thuận."
+          },
+          {
+            q: "Trên bình diện đa phương về an ninh – quốc phòng, Việt Nam đã đạt được nhiều kết quả quan trọng trong hai lĩnh vực nổi bật nào sau đây?",
+            opts: [
+              "Gìn giữ hoà bình và hợp tác khắc phục hậu quả chiến tranh.",
+              "Thành lập căn cứ quân sự ở nước ngoài và sản xuất vũ khí hạt nhân.",
+              "Tham gia các liên minh quân sự đối đầu và chạy đua vũ trang.",
+              "Phân chia phạm vi ảnh hưởng quân sự ở khu vực châu Á."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 70: Trong lĩnh vực gìn giữ hoà bình và hợp tác khắc phục hậu quả chiến tranh, Việt Nam đạt nhiều kết quả quan trọng."
+          },
+          {
+            q: "Trong hội nhập về chính trị, Việt Nam đã thiết lập quan hệ với bao nhiêu chính đảng và Quốc hội/Nghị viện của bao nhiêu nước?",
+            opts: [
+              "247 chính đảng ở 111 quốc gia và Quốc hội/Nghị viện của hơn 140 nước.",
+              "140 chính đảng ở 100 quốc gia và Quốc hội/Nghị viện của 189 nước.",
+              "80 chính đảng ở 90 quốc gia và Quốc hội/Nghị viện của 52 nước.",
+              "33 chính đảng ở 52 quốc gia và Quốc hội/Nghị viện của 100 nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hình 7 SGK trang 70: 247 chính đảng ở 111 quốc gia; Quốc hội và Nghị viện của hơn 140 nước."
+          },
+          {
+            q: "Hội nhập kinh tế quốc tế sâu rộng trong thời kì Đổi mới đã mang lại đóng góp trực tiếp nào cho nền kinh tế Việt Nam?",
+            opts: [
+              "Đóng góp tích cực vào tăng trưởng, chuyển dịch cơ cấu kinh tế, đặc biệt là mở rộng đầu tư nước ngoài và tăng trưởng xuất khẩu.",
+              "Giúp Việt Nam hoàn toàn không cần nhập khẩu nguyên liệu và máy móc từ nước ngoài.",
+              "Thay thế hoàn toàn vai trò của thị trường nội địa trong tăng trưởng GDP.",
+              "Chỉ tập trung hợp tác kinh tế trong phạm vi các nước xã hội chủ nghĩa."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 70: Hội nhập kinh tế diễn ra sâu rộng trên nhiều cấp độ, đa dạng hình thức, mở rộng FDI và tăng trưởng xuất khẩu."
+          },
+          {
+            q: "Hoạt động biểu diễn Dân ca Quan họ của người Việt Nam tại Cộng hoà Séc năm 2019 (Hình 8 SGK) là dẫn chứng tiêu biểu cho thành tựu hội nhập nào?",
+            opts: [
+              "Hợp tác, giao lưu văn hoá và thông tin đối ngoại với nhiều quốc gia, khu vực.",
+              "Hội nhập về an ninh – quốc phòng trên bình diện đa phương.",
+              "Kí kết các điều ước quốc tế về hợp tác khoa học – công nghệ.",
+              "Hợp tác quốc tế về chuyển giao kĩ thuật trong y tế chuyên sâu."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Biểu diễn nghệ thuật truyền thống ở nước ngoài là hoạt động giao lưu văn hoá, ngoại giao văn hoá quảng bá bản sắc Việt Nam."
+          },
+          {
+            q: "Việc mở rộng hợp tác quốc tế, tăng cường chuyển giao kĩ thuật và đào tạo nguồn nhân lực trong lĩnh vực y tế đã giúp Việt Nam đạt được bước tiến nào?",
+            opts: [
+              "Thực hiện được các kĩ thuật cao trong y tế chuyên sâu, đạt trình độ cao tương đương với các nước có nền y học hiện đại trong khu vực và thế giới.",
+              "Xoá bỏ hoàn toàn mọi loại dịch bệnh truyền nhiễm trên toàn thế giới.",
+              "Thay thế hoàn toàn đội ngũ bác sĩ trong nước bằng chuyên gia nước ngoài.",
+              "Ngừng hợp tác với Tổ chức Y tế Thế giới (WHO)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 71: Việt Nam làm chủ nhiều kĩ thuật cao trong y tế chuyên sâu tương đương các nước có nền y học hiện đại."
+          },
+          {
+            q: "Trong lĩnh vực bảo vệ môi trường, nội dung hợp tác quốc tế đi vào chiều sâu của Việt Nam bao gồm những vấn đề trọng yếu nào?",
+            opts: [
+              "Đánh giá tác động môi trường, kiểm soát ô nhiễm, xử lí ô nhiễm hoá chất tồn lưu, bảo tồn đa dạng sinh học, biến đổi khí hậu...",
+              "Chỉ tập trung vào việc khai thác tối đa tài nguyên khoáng sản xuất khẩu.",
+              "Chỉ hợp tác song phương với một quốc gia duy nhất trong khu vực.",
+              "Tách rời các tiêu chuẩn bảo vệ môi trường khỏi các hiệp định thương mại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 71 nêu đầy đủ các nội dung hợp tác môi trường song phương và đa phương đi vào chiều sâu."
+          },
+          {
+            q: "Sự chuyển biến từ “một quốc gia bị bao vây, cấm vận” sang thiết lập quan hệ ngoại giao với 189/193 quốc gia, đối tác chiến lược và đóng góp vào thể chế đa phương chứng tỏ điều gì?",
+            opts: [
+              "Uy tín và vị thế quốc tế của Việt Nam không ngừng được nâng cao; Việt Nam trở thành thành viên tích cực, có trách nhiệm của cộng đồng quốc tế.",
+              "Việt Nam đã thay đổi mục tiêu độc lập dân tộc để đổi lấy sự công nhận ngoại giao.",
+              "Việt Nam chỉ chú trọng quan hệ với các cường quốc, không coi trọng bạn bè truyền thống.",
+              "Quá trình hội nhập của Việt Nam chỉ giới hạn ở lĩnh vực kinh tế – thương mại."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Việt Nam vừa củng cố bạn bè truyền thống, vừa mở rộng đối tác chiến lược, toàn diện và đóng góp có trách nhiệm vào công việc chung của thế giới."
+          },
+          {
+            q: "Việc Việt Nam tham gia lực lượng gìn giữ hoà bình Liên hợp quốc và mở rộng đối ngoại quốc phòng với hơn 100 nước mang lại ý nghĩa chiến lược nào?",
+            opts: [
+              "Góp phần bảo vệ Tổ quốc từ sớm, từ xa bằng biện pháp hoà bình, tăng cường lòng tin chiến lược và nâng cao uy tín quốc tế của Quân đội nhân dân Việt Nam.",
+              "Thể hiện Việt Nam đang xây dựng liên minh quân sự để đối phó với các nước trong khu vực.",
+              "Làm giảm bớt trách nhiệm bảo vệ chủ quyền lãnh thổ, biển đảo trong nước.",
+              "Chứng tỏ Việt Nam từ bỏ chính sách quốc phòng hoà bình, tự vệ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Đối ngoại quốc phòng chủ động và tham gia gìn giữ hoà bình LHQ là kênh quan trọng giúp xây dựng lòng tin, giữ vững môi trường hoà bình và bảo vệ Tổ quốc từ sớm, từ xa."
+          },
+          {
+            q: "Điểm nổi bật về tính chất của quá trình hội nhập quốc tế của Việt Nam trong thời kì Đổi mới (được trình bày ở mục 1d SGK) là gì?",
+            opts: [
+              "Hội nhập toàn diện trên nhiều lĩnh vực (chính trị, kinh tế, an ninh – quốc phòng, văn hoá, giáo dục, KH–CN, y tế, môi trường) và trên cả bình diện song phương lẫn đa phương.",
+              "Hội nhập thụ động theo yêu cầu áp đặt từ các tổ chức tài chính quốc tế.",
+              "Chỉ tập trung hội nhập song phương với các nước láng giềng có chung biên giới.",
+              "Chỉ mở rộng hội nhập kinh tế sau khi đã hoàn thành hội nhập an ninh – quốc phòng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Các dẫn chứng trong SGK minh hoạ rõ nét tính toàn diện, sâu rộng, đa tầng (song phương + đa phương) của công cuộc hội nhập quốc tế Việt Nam."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc sơ đồ dữ kiện về thành tựu hội nhập chính trị và quốc phòng của Việt Nam thời kì Đổi mới sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Từ một quốc gia bị bao vây, cấm vận → Việt Nam hội nhập: Thiết lập quan hệ ngoại giao với 189/193 quốc gia và vùng lãnh thổ; Xây dựng quan hệ đối tác chiến lược, đối tác toàn diện với nhiều nước; Quan hệ với 247 chính đảng ở 111 quốc gia; Quan hệ với Quốc hội và Nghị viện của hơn 140 nước. | Về quốc phòng (tính đến 2022): Quan hệ quốc phòng với hơn 100 quốc gia, cử 33 Cơ quan Tuỳ viên Quốc phòng thường trú; 52 quốc gia đặt Cơ quan Tuỳ viên tại Việt Nam.” (SGK Lịch sử 12, tr. 70)",
+            items: [
+              { text: "Việt Nam đã thiết lập quan hệ ngoại giao với 189/193 quốc gia và vùng lãnh thổ trên thế giới.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong Hình 7 SGK." },
+              { text: "Tính đến năm 2022, Việt Nam có quan hệ quốc phòng với hơn 100 quốc gia trên thế giới.", ans: true, exp: "[Nhận biết] Đúng. Số liệu chính xác theo mục 'Em có biết?' SGK trang 70." },
+              { text: "Các số liệu trên chứng tỏ Việt Nam đã phá tan thế bao vây, cấm vận và mở rộng mạng lưới đối ngoại toàn diện trên nhiều kênh (Đảng, Nhà nước, Nghị viện, Quốc phòng).", ans: true, exp: "[Thông hiểu] Đúng. Mạng lưới đối ngoại đa kênh góp phần tạo thế và lực vững chắc cho đất nước." },
+              { text: "Việc mở rộng quan hệ quốc phòng với hơn 100 quốc gia nhằm mục đích đưa Việt Nam gia nhập các khối liên minh quân sự lớn trên thế giới.", ans: false, exp: "[Vận dụng] Sai. Đối ngoại quốc phòng Việt Nam mang tính hoà bình, tự vệ, tăng cường hiểu biết, gìn giữ hoà bình và khắc phục hậu quả chiến tranh, không tham gia liên minh quân sự." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu về hội nhập khoa học – công nghệ, y tế và môi trường của Việt Nam sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Hiện nay, Việt Nam là thành viên của gần 100 tổ chức quốc tế về khoa học – công nghệ; có quan hệ hợp tác về khoa học – công nghệ với hơn 90 quốc gia, vùng lãnh thổ và tổ chức quốc tế; hơn 80 điều ước, thoả thuận quốc tế về hợp tác khoa học – công nghệ cấp chính phủ, cấp bộ đã được kí kết và thực hiện... Với việc mở rộng hợp tác quốc tế... Việt Nam đã thực hiện được các kĩ thuật cao trong y tế chuyên sâu, đạt được trình độ cao tương đương với các nước có nền y học hiện đại trong khu vực và trên thế giới.” (SGK Lịch sử 12, tr. 71)",
+            items: [
+              { text: "Việt Nam đã kí kết và thực hiện hơn 80 điều ước, thoả thuận quốc tế về hợp tác khoa học – công nghệ cấp chính phủ và cấp bộ.", ans: true, exp: "[Nhận biết] Đúng. Dữ kiện nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Nhờ hợp tác quốc tế và chuyển giao kĩ thuật, Việt Nam đã thực hiện được các kĩ thuật cao trong y tế chuyên sâu.", ans: true, exp: "[Nhận biết] Đúng. Trình độ y tế chuyên sâu của Việt Nam tiệm cận khu vực và thế giới." },
+              { text: "Thành tựu hợp tác về KH–CN và y tế cho thấy hội nhập quốc tế đem lại lợi ích thiết thực trực tiếp cho chất lượng sống và sức khoẻ của người dân.", ans: true, exp: "[Thông hiểu] Đúng. Người dân được thụ hưởng trực tiếp các tiến bộ y học và công nghệ hiện đại." },
+              { text: "Hội nhập quốc tế của Việt Nam trong lĩnh vực môi trường chỉ tập trung vào hoạt động tuyên truyền, chưa đi vào xử lí các vấn đề thực tiễn như ô nhiễm hay biến đổi khí hậu.", ans: false, exp: "[Vận dụng] Sai. Hợp tác môi trường đã đi vào chiều sâu: đánh giá tác động môi trường, kiểm soát ô nhiễm, xử lí hoá chất tồn lưu, bảo tồn đa dạng sinh học, biến đổi khí hậu." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc4",
+        num: 4,
+        sheetLabel: "Mục 4 (4 Bài học kinh nghiệm)",
+        mcq: [
+          {
+            q: "Trong bài học kinh nghiệm thứ nhất của công cuộc Đổi mới, mục tiêu nào được coi là “sợi chỉ đỏ dẫn đường” cho sự nghiệp đổi mới toàn diện đất nước?",
+            opts: [
+              "Độc lập dân tộc gắn liền với chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác – Lê-nin và tư tưởng Hồ Chí Minh.",
+              "Tăng trưởng GDP đạt mức cao nhất thế giới bằng mọi giá.",
+              "Đổi mới hệ thống chính trị trước rồi mới đổi mới kinh tế.",
+              "Mở rộng quan hệ đối ngoại với các nước lớn làm mục tiêu duy nhất."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 71: Độc lập dân tộc gắn liền với chủ nghĩa xã hội là mục tiêu xuyên suốt, chủ đạo và mãi là sợi chỉ đỏ dẫn đường."
+          },
+          {
+            q: "Theo bài học kinh nghiệm thứ ba của công cuộc Đổi mới, trong mọi công việc của Đảng và Nhà nước phải luôn quán triệt sâu sắc quan điểm nào?",
+            opts: [
+              "Quan điểm “dân là gốc”.",
+              "Quan điểm “kinh tế là duy nhất”.",
+              "Quan điểm “ngoại lực là quyết định”.",
+              "Quan điểm “đóng cửa tự cường”."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bài học thứ ba: Quán triệt sâu sắc và thực hiện nghiêm túc quan điểm 'dân là gốc'."
+          },
+          {
+            q: "Nguyên tắc phát huy quyền làm chủ của nhân dân được nêu đầy đủ trong bài học thứ ba (SGK trang 71) gồm sáu nội dung nào?",
+            opts: [
+              "“Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng”.",
+              "“Dân giàu, nước mạnh, dân chủ, công bằng, văn minh, hiện đại”.",
+              "“Toàn dân, toàn diện, trường kì, tự lực, cánh sinh, hội nhập”.",
+              "“Độc lập, tự chủ, hoà bình, hữu nghị, hợp tác, phát triển”."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 71: Kiên trì thực hiện nguyên tắc 'dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng'."
+          },
+          {
+            q: "Bài học kinh nghiệm thứ hai của công cuộc Đổi mới (1986 – nay) nhấn mạnh yêu cầu nào về phương pháp tiến hành Đổi mới?",
+            opts: [
+              "Đổi mới toàn diện, đồng bộ, có bước đi, hình thức và cách làm phù hợp; tôn trọng quy luật khách quan, xuất phát từ thực tiễn.",
+              "Đổi mới từng phần rời rạc, làm xong hoàn toàn một lĩnh vực mới chuyển sang lĩnh vực khác.",
+              "Sao chép nguyên xi mô hình cải cách của các quốc gia khác trên thế giới.",
+              "Tiến hành đổi mới vội vàng, bất chấp quy luật khách quan và thực tiễn trong nước."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bài học thứ hai: Đổi mới toàn diện, đồng bộ, có bước đi, hình thức, cách làm phù hợp; tôn trọng quy luật khách quan, coi trọng tổng kết thực tiễn."
+          },
+          {
+            q: "Trong bài học kinh nghiệm thứ tư, để phát triển đất nước nhanh và bền vững, cần kết hợp sức mạnh dân tộc với các yếu tố thuận lợi nào của thời đại?",
+            opts: [
+              "Xu thế toàn cầu hoá, cuộc cách mạng khoa học – công nghệ...",
+              "Chế độ thuộc địa kiểu mới và Trật tự hai cực I-an-ta.",
+              "Cuộc chạy đua vũ trang giữa các cường quốc.",
+              "Cơ chế quản lí kinh tế kế hoạch hoá tập trung bao cấp."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 72: Kết hợp sức mạnh dân tộc với các yếu tố thuận lợi của thời đại như xu thế toàn cầu hoá, cuộc cách mạng khoa học – công nghệ..."
+          },
+          {
+            q: "Vì sao bài học kinh nghiệm thứ hai nhấn mạnh Đổi mới phải “xuất phát từ thực tiễn, bám sát và coi trọng tổng kết thực tiễn”?",
+            opts: [
+              "Để nhận diện đúng quy luật khách quan, tập trung giải quyết kịp thời, hiệu quả những vấn đề thực tiễn đặt ra và tránh sai lầm chủ quan, duy ý chí.",
+              "Để dừng việc nghiên cứu lí luận chủ nghĩa Mác – Lê-nin và tư tưởng Hồ Chí Minh.",
+              "Để giữ nguyên cơ chế quản lí cũ mà không cần điều chỉnh chính sách.",
+              "Vì thực tiễn đất nước hoàn toàn không thay đổi qua các giai đoạn Đổi mới."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bám sát và tổng kết thực tiễn giúp đường lối luôn sát đời sống, kịp thời khắc phục hạn chế và tìm bước đi phù hợp."
+          },
+          {
+            q: "Việc bổ sung hai thành tố “dân giám sát” và “dân thụ hưởng” trong nguyên tắc phát huy quyền làm chủ của nhân dân thể hiện điều gì?",
+            opts: [
+              "Khẳng định rõ mục tiêu cao nhất của Đổi mới là vì lợi ích của nhân dân, để nhân dân thực sự là chủ thể kiểm soát quyền lực và hưởng thành quả phát triển.",
+              "Chuyển toàn bộ chức năng quản lí của Nhà nước sang cho các tổ chức tư nhân.",
+              "Giảm nhẹ trách nhiệm của các cơ quan Nhà nước đối với đời sống nhân dân.",
+              "Chỉ áp dụng trong lĩnh vực xây dựng Nông thôn mới ở khu vực nông thôn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] 'Dân giám sát' nâng cao quyền làm chủ và tính minh bạch; 'dân thụ hưởng' khẳng định mục tiêu cuối cùng của mọi chính sách là hạnh phúc của nhân dân."
+          },
+          {
+            q: "Vì sao việc kết hợp sức mạnh nội lực và ngoại lực, sức mạnh dân tộc với thời đại lại là nguyên nhân quan trọng giúp Việt Nam đạt thành tựu to lớn trong Đổi mới?",
+            opts: [
+              "Tạo ra sức mạnh tổng hợp: phát huy nội lực vững chắc bên trong đồng thời tận dụng nguồn vốn, công nghệ, thị trường từ xu thế toàn cầu hoá và KH–CN.",
+              "Giúp Việt Nam không cần đầu tư phát triển nguồn nhân lực trong nước.",
+              "Giúp nền kinh tế Việt Nam hoàn toàn tách biệt khỏi biến động kinh tế thế giới.",
+              "Thay thế vai trò quyết định của nội lực bằng nguồn vốn vay từ nước ngoài."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nội lực kết hợp ngoại lực tạo nên sức mạnh tổng hợp giúp Việt Nam phát triển nhanh và bền vững."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG phải là một trong bốn bài học kinh nghiệm của công cuộc Đổi mới ở Việt Nam (từ năm 1986 đến nay) theo SGK Lịch sử 12?",
+            opts: [
+              "Thay đổi mục tiêu chủ nghĩa xã hội để đẩy nhanh tốc độ hội nhập kinh tế quốc tế.",
+              "Kiên trì mục tiêu độc lập dân tộc và CNXH trên nền tảng chủ nghĩa Mác – Lê-nin, tư tưởng Hồ Chí Minh.",
+              "Đổi mới toàn diện, đồng bộ, có bước đi, hình thức và cách làm phù hợp.",
+              "Đổi mới phải vì lợi ích của nhân dân, phát huy vai trò chủ động, sáng tạo của nhân dân."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đổi mới KHÔNG thay đổi mục tiêu CNXH mà kiên trì mục tiêu độc lập dân tộc gắn liền với CNXH."
+          },
+          {
+            q: "Điểm tương đồng cốt lõi giữa bài học của các cuộc kháng chiến bảo vệ Tổ quốc (1945 – nay) và bài học của công cuộc Đổi mới (1986 – nay) là gì?",
+            opts: [
+              "Đều đề cao vai trò nhân dân (đại đoàn kết / 'dân là gốc') và kết hợp chặt chẽ sức mạnh dân tộc với sức mạnh thời đại.",
+              "Đều lấy việc phát triển nghệ thuật chiến tranh nhân dân làm nhiệm vụ duy nhất.",
+              "Đều lấy việc bãi bỏ chế độ tem phiếu làm điều kiện tiên quyết.",
+              "Đều dựa hoàn toàn vào sự giúp đỡ từ bên ngoài để vượt qua thử thách."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] So sánh Bài 9 và Bài 11: Tư tưởng lấy dân làm gốc/đại đoàn kết và kết hợp sức mạnh dân tộc với thời đại là hai bài học xuyên suốt cả thời chiến lẫn thời bình."
+          },
+          {
+            q: "Từ bài học “đổi mới toàn diện, đồng bộ, có bước đi, hình thức và cách làm phù hợp”, vì sao Việt Nam tránh được sự sụp đổ như ở Liên Xô và Đông Âu cuối những năm 80 – đầu những năm 90 của thế kỉ XX?",
+            opts: [
+              "Vì Việt Nam kiên định mục tiêu XHCN, lấy đổi mới kinh tế làm trọng tâm gắn với đổi mới chính trị tích cực, vững chắc, tôn trọng quy luật khách quan và thực tiễn đất nước.",
+              "Vì Việt Nam chỉ đổi mới về chính trị, giữ nguyên cơ chế bao cấp kinh tế.",
+              "Vì Việt Nam đóng cửa hoàn toàn nền kinh tế trong suốt thập niên 1990.",
+              "Vì Việt Nam không tiến hành bất kì cải cách nào đối với bộ máy Nhà nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Liên Xô cải tổ vội vàng, mắc sai lầm về đường lối chính trị; Việt Nam đổi mới có nguyên tắc, có bước đi phù hợp nên giữ vững ổn định và phát triển mạnh mẽ."
+          },
+          {
+            q: "Học sinh THPT ngày nay có thể góp phần thiết thực nhất vào việc thực hiện bài học thứ tư của công cuộc Đổi mới bằng hành động nào sau đây?",
+            opts: [
+              "Chủ động học tập tri thức hiện đại, ngoại ngữ, công nghệ số, giữ gìn bản sắc dân tộc để sẵn sàng hội nhập và đóng góp cho sự phát triển đất nước.",
+              "Chỉ học thuộc lòng lí thuyết lịch sử, không cần tiếp cận công nghệ thông tin hay ngoại ngữ.",
+              "Tiếp thu mọi trào lưu nước ngoài mà không cần chọn lọc hay giữ gìn văn hoá dân tộc.",
+              "Cho rằng công cuộc Đổi mới và hội nhập chỉ là trách nhiệm của các cơ quan Nhà nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Kết hợp bản sắc/nội lực cá nhân với công nghệ, tri thức thời đại là cách thế hệ trẻ tiếp nối và phát huy bài học Đổi mới."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về bốn bài học kinh nghiệm của công cuộc Đổi mới (1986 – nay) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Thứ nhất: Kiên trì mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác – Lê-nin và tư tưởng Hồ Chí Minh... Thứ hai: Đổi mới toàn diện, đồng bộ, có bước đi, hình thức và cách làm phù hợp. Luôn tôn trọng quy luật khách quan, xuất phát từ thực tiễn, bám sát và coi trọng tổng kết thực tiễn... Thứ ba: Đổi mới phải vì lợi ích của nhân dân, phát huy vai trò chủ động, sáng tạo của nhân dân... Thứ tư: Kết hợp sức mạnh nội lực và ngoại lực, sức mạnh dân tộc với thời đại trong điều kiện mới.” (SGK Lịch sử 12, tr. 71 – 72)",
+            items: [
+              { text: "Độc lập dân tộc gắn liền với chủ nghĩa xã hội là mục tiêu xuyên suốt, là 'sợi chỉ đỏ dẫn đường' của công cuộc Đổi mới.", ans: true, exp: "[Nhận biết] Đúng. Đây là nội dung cốt lõi của bài học thứ nhất." },
+              { text: "Đổi mới đòi hỏi phải luôn tôn trọng quy luật khách quan, xuất phát từ thực tiễn và coi trọng tổng kết thực tiễn.", ans: true, exp: "[Nhận biết] Đúng. Nêu trực tiếp trong bài học thứ hai." },
+              { text: "Quan điểm 'dân là gốc' và nguyên tắc 6 chữ 'dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng' thể hiện mục tiêu cao nhất của Đổi mới là vì nhân dân.", ans: true, exp: "[Thông hiểu] Đúng. Nhân dân vừa là trung tâm, chủ thể sáng tạo vừa là đối tượng thụ hưởng thành quả Đổi mới." },
+              { text: "Trong bài học thứ tư, để phát triển nhanh trong xu thế toàn cầu hoá, Việt Nam chỉ cần coi trọng sức mạnh ngoại lực mà không cần phát huy sức mạnh nội lực.", ans: false, exp: "[Vận dụng] Sai. Phải kết hợp hài hoà sức mạnh nội lực và ngoại lực, trong đó sức mạnh nội lực của dân tộc luôn giữ vai trò nền tảng, quyết định." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin tổng hợp nối kết giữa thành tựu và bài học Đổi mới (1986 – nay) sau đây, chọn Đúng hoặc Sai:",
+            quote: "“Trải qua gần bốn thập kỉ Đổi mới (từ 1986 đến nay), Việt Nam từ một nước bị bao vây, cấm vận và khủng hoảng kinh tế – xã hội đã vươn lên đạt quy mô GDP 409 tỉ USD (2022), thu nhập bình quân 4 109 USD, quan hệ ngoại giao với 189/193 quốc gia và vùng lãnh thổ. Những thành tựu đó trở thành sức mạnh nội lực mới để đất nước tiếp tục kết hợp với xu thế toàn cầu hoá và cách mạng khoa học – công nghệ.”",
+            items: [
+              { text: "Những thành tựu to lớn về kinh tế, xã hội, đối ngoại từ năm 1986 đến nay đã giúp Việt Nam thoát khỏi khủng hoảng và tình trạng kém phát triển.", ans: true, exp: "[Nhận biết] Đúng. GDP 409 tỉ USD và thu nhập 4 109 USD khẳng định sự vươn mình mạnh mẽ." },
+              { text: "Những thành tựu đạt được trong công cuộc Đổi mới đã trở thành một phần quan trọng của sức mạnh dân tộc Việt Nam hiện nay.", ans: true, exp: "[Nhận biết] Đúng. SGK trang 72 khẳng định trực tiếp nhận định này." },
+              { text: "Công cuộc Đổi mới thành công là kết quả tổng hợp của cả 4 bài học kinh nghiệm, không phải chỉ nhờ một yếu tố đơn lẻ.", ans: true, exp: "[Thông hiểu] Đúng. Mục tiêu đúng, phương pháp phù hợp, sức dân làm gốc và kết hợp nội – ngoại lực tạo nên thành công chung." },
+              { text: "Vì Việt Nam đã đạt được nhiều thành tựu to lớn nên các bài học kinh nghiệm của công cuộc Đổi mới không còn cần thiết trong giai đoạn tiếp theo.", ans: false, exp: "[Vận dụng] Sai. Các bài học này vẫn là kim chỉ nam định hướng để Việt Nam tiếp tục phát triển nhanh và bền vững trong tương lai." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 40 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      try {
+        const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+        const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+        document.getElementById("studentName").value = savedName;
+        document.getElementById("studentClass").value = savedClass;
+        if (savedName && savedClass) {
+          document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt hạn chế localStorage
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem("su12_student_name", name);
+        localStorage.setItem("su12_student_class", cls);
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("studentClass", cls);
+      } catch (e) {
+        // Bỏ qua lỗi storage nếu có
+      }
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      try {
+        QUIZ_DATA.forEach(sec => {
+          const saved = localStorage.getItem(`su12_bai11_score_${sec.id}`);
+          const progEl = document.getElementById(`prog-${sec.id}`);
+          const scoreEl = document.getElementById(`score-${sec.id}`);
+          if (saved !== null) {
+            progEl.classList.add("done");
+            scoreEl.textContent = `${saved} / 10 đ`;
+          }
+        });
+        const savedExam = localStorage.getItem("su12_bai11_score_exam");
+        if (savedExam !== null) {
+          document.getElementById("prog-exam").classList.add("done");
+          document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+        }
+      } catch (e) {
+        // Bỏ qua lỗi storage
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (Fisher-Yates) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (12 TN = 6,0đ + 2 Đ/S = 4,0đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 12 câu * 0.5 = 6.0đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      try {
+        localStorage.setItem(`su12_bai11_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (40 PHÚT • 24 TN + 4 Đ/S) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 40 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 40 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 6 câu từ mỗi mục × 4 mục = 24 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 6).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Rút ngẫu nhiên 1 câu Đúng/Sai từ mỗi mục × 4 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffledTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shuffledTf[0]));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 40 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 24 câu * 0.25 = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      try {
+        localStorage.setItem("su12_bai11_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      } catch (e) {}
+      refreshProgressUI();
+
+      const elapsed = 40 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 11 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng và Đúng/Sai để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các bảng tổng kết và biểu đồ rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 11: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (40p)",
+        section: "Kiểm tra chung (40p)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (40 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

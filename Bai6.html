@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 6: Cách mạng tháng Tám năm 1945 – Lịch sử 12</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH & THÔNG BÁO NỔI (TOAST)
+    ========================================================== */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+    /* Lưới tiến độ 4 phần (3 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #1e40af, #2563eb);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #991b1b 100%);
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #1e3a8a;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .keyword-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #fecaca;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#tongket" class="btn-nav">Tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 40:00</div>
+
+  <!-- THÔNG BÁO NỔI -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 3</div>
+      <h1>BÀI 6: CÁCH MẠNG THÁNG TÁM NĂM 1945</h1>
+      <p>Tóm tắt 3 mục lý thuyết bám sát SGK trang 31–36 kèm 4 sơ đồ tư duy SVG phóng to, 36 câu trắc nghiệm + 6 câu Đúng/Sai chuẩn đề tốt nghiệp THPT 2024–2025 và Bài kiểm tra chung 40 phút.</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 4 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Bối cảnh lịch sử</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Diễn biến chính</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Nguyên nhân &amp; Ý nghĩa</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung (40')</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI: TRỤC THỜI GIAN THÁNG 8 – 1945 -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Trục thời gian Tổng khởi nghĩa tháng Tám năm 1945</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Trục thời gian Tổng khởi nghĩa tháng Tám năm 1945')">
+          <rect x="0" y="0" width="820" height="250" rx="12" fill="#fffaf5"/>
+          <text x="410" y="28" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#991b1b">TRỤC THỜI GIAN TỔNG KHỞI NGHĨA THÁNG TÁM NĂM 1945</text>
+
+          <!-- Trục ngang -->
+          <line x1="30" y1="125" x2="780" y2="125" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="780,117 800,125 780,133" fill="#dc2626"/>
+
+          <!-- 8 mốc xen kẽ trên / dưới -->
+          <!-- 13/8 (trên) -->
+          <circle cx="65" cy="125" r="9" fill="#b91c1c" stroke="#fff" stroke-width="2.5"/>
+          <line x1="65" y1="116" x2="65" y2="96" stroke="#b91c1c" stroke-width="2"/>
+          <rect x="12" y="46" width="106" height="50" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="65" y="65" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">13 – 8</text>
+          <text x="65" y="83" text-anchor="middle" font-size="10.5" fill="#1f2937">Quân lệnh số 1</text>
+
+          <!-- 15/8 (dưới) -->
+          <circle cx="160" cy="125" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+          <line x1="160" y1="134" x2="160" y2="154" stroke="#d97706" stroke-width="2"/>
+          <rect x="102" y="154" width="116" height="54" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="160" y="173" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">15 – 8</text>
+          <text x="160" y="191" text-anchor="middle" font-size="10.5" fill="#1f2937">Nhật đầu hàng</text>
+
+          <!-- 18/8 (trên) -->
+          <circle cx="260" cy="125" r="9" fill="#15803d" stroke="#fff" stroke-width="2.5"/>
+          <line x1="260" y1="116" x2="260" y2="96" stroke="#15803d" stroke-width="2"/>
+          <rect x="198" y="46" width="124" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="260" y="65" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">18 – 8</text>
+          <text x="260" y="83" text-anchor="middle" font-size="10.5" fill="#1f2937">4 tỉnh sớm nhất</text>
+
+          <!-- 19/8 (dưới) -->
+          <circle cx="360" cy="125" r="9" fill="#b91c1c" stroke="#fff" stroke-width="2.5"/>
+          <line x1="360" y1="134" x2="360" y2="154" stroke="#b91c1c" stroke-width="2"/>
+          <rect x="302" y="154" width="116" height="54" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+          <text x="360" y="173" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">19 – 8</text>
+          <text x="360" y="191" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Hà Nội thắng lợi</text>
+
+          <!-- 23/8 (trên) -->
+          <circle cx="460" cy="125" r="9" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+          <line x1="460" y1="116" x2="460" y2="96" stroke="#d97706" stroke-width="2"/>
+          <rect x="404" y="46" width="112" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="460" y="65" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">23 – 8</text>
+          <text x="460" y="83" text-anchor="middle" font-size="10.5" fill="#1f2937">Huế thắng lợi</text>
+
+          <!-- 25/8 (dưới) -->
+          <circle cx="560" cy="125" r="9" fill="#1d4ed8" stroke="#fff" stroke-width="2.5"/>
+          <line x1="560" y1="134" x2="560" y2="154" stroke="#1d4ed8" stroke-width="2"/>
+          <rect x="498" y="154" width="124" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+          <text x="560" y="173" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">25 – 8</text>
+          <text x="560" y="191" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e40af">Sài Gòn thắng lợi</text>
+
+          <!-- 28/8 (trên) -->
+          <circle cx="655" cy="125" r="9" fill="#15803d" stroke="#fff" stroke-width="2.5"/>
+          <line x1="655" y1="116" x2="655" y2="96" stroke="#15803d" stroke-width="2"/>
+          <rect x="595" y="46" width="120" height="50" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="655" y="65" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">28 – 8</text>
+          <text x="655" y="83" text-anchor="middle" font-size="10.5" fill="#1f2937">2 tỉnh cuối cùng</text>
+
+          <!-- 2/9 (dưới) -->
+          <circle cx="745" cy="125" r="10" fill="#991b1b" stroke="#fff" stroke-width="2.5"/>
+          <line x1="745" y1="135" x2="745" y2="154" stroke="#991b1b" stroke-width="2"/>
+          <rect x="678" y="154" width="130" height="58" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2.2"/>
+          <text x="743" y="173" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">2 – 9 – 1945</text>
+          <text x="743" y="191" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Tuyên ngôn Độc lập</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ chuỗi ngày vàng:</strong> <strong>13/8 → 15/8 → 18/8 → 19/8 (HN) → 23/8 (Huế) → 25/8 (SG) → 28/8 → 2/9/1945</strong>.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Trục thời gian Tổng khởi nghĩa tháng Tám năm 1945')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: BỐI CẢNH LỊCH SỬ CỦA CÁCH MẠNG THÁNG TÁM NĂM 1945
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Bối cảnh lịch sử của Cách mạng tháng Tám năm 1945</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 32)</h3>
+          <ul class="theory-list">
+            <li><strong>Bối cảnh thế giới:</strong> Chiến tranh thế giới thứ hai bước vào giai đoạn kết thúc.
+              <br/>• Từ 17 – 7 đến 2 – 8 – 1945, <strong>Hội nghị Pốt-xđam</strong> giao việc giải giáp quân Nhật ở Đông Dương cho quân Trung Hoa Dân quốc (phía Bắc <strong>vĩ tuyến 16</strong>) và quân Anh (phía Nam <strong>vĩ tuyến 16</strong>).
+              <br/>• Ngày 6 và 9 – 8 – 1945, Mỹ ném 2 quả bom nguyên tử xuống <strong>Hi-rô-si-ma</strong> và <strong>Na-ga-xa-ki</strong>; ngày 9 – 8 – 1945, Hồng quân Liên Xô tấn công đạo quân Quan Đông của Nhật ở Đông Bắc Trung Quốc.
+              <br/>• Ngày <strong>15 – 8 – 1945</strong>, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện → quân Nhật ở Đông Dương rệu rã, Chính phủ thân Nhật <strong>Trần Trọng Kim</strong> hoang mang → <strong>thời cơ khách quan thuận lợi</strong> đã đến.
+            </li>
+            <li><strong>Bối cảnh trong nước:</strong>
+              <br/>• Từ tháng 3 đến tháng 8 – 1945, <strong>cao trào kháng Nhật, cứu nước</strong> diễn ra sôi nổi, chuẩn bị lực lượng, tập dượt quần chúng sẵn sàng tổng khởi nghĩa.
+              <br/>• Ngày <strong>13 – 8 – 1945</strong>, Trung ương Đảng và Tổng bộ Việt Minh thành lập <strong>Uỷ ban Khởi nghĩa toàn quốc</strong>, ban bố <strong>Quân lệnh số 1</strong> chính thức phát động Tổng khởi nghĩa.
+              <br/>• Ngày <strong>14, 15 – 8 – 1945</strong>, <strong>Hội nghị toàn quốc của Đảng</strong> họp ở Tân Trào (Sơn Dương, Tuyên Quang), thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa và chính sách đối nội, đối ngoại.
+              <br/>• Ngày <strong>16, 17 – 8 – 1945</strong>, <strong>Đại hội Quốc dân</strong> triệu tập tại Tân Trào: tán thành chủ trương Tổng khởi nghĩa, thông qua <strong>10 chính sách của Việt Minh</strong>, cử ra <strong>Uỷ ban Dân tộc giải phóng Việt Nam</strong> do Hồ Chí Minh làm Chủ tịch.
+            </li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Hội nghị Pốt-xđam (vĩ tuyến 16) • <strong>15 – 8 – 1945</strong> (Nhật đầu hàng) • Cao trào kháng Nhật (3–8/1945) • <strong>13 – 8</strong> (Quân lệnh số 1) • <strong>14, 15 – 8</strong> (Hội nghị toàn quốc tại Tân Trào) • <strong>16, 17 – 8</strong> (Đại hội Quốc dân, 10 chính sách Việt Minh, UB Dân tộc GP VN).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 48%;">Bối cảnh thế giới (Thời cơ khách quan)</th>
+                <th style="width: 52%;">Bối cảnh trong nước (Điều kiện chủ quan)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Hội nghị Pốt-xđam (7–8/1945): giao giải giáp quân Nhật ở Đông Dương lấy <strong>vĩ tuyến 16</strong> làm ranh giới.<br/>
+                  • 6 và 9-8-1945: Mỹ ném bom nguyên tử; 9-8-1945: Liên Xô đánh đạo quân Quan Đông.<br/>
+                  • <strong>15-8-1945:</strong> Nhật đầu hàng Đồng minh không điều kiện → quân Nhật rệu rã, Chính phủ Trần Trọng Kim hoang mang.
+                </td>
+                <td>
+                  • Cao trào kháng Nhật, cứu nước (3–8/1945) chuẩn bị lực lượng, tập dượt quần chúng.<br/>
+                  • <strong>13-8-1945:</strong> Thành lập Uỷ ban Khởi nghĩa toàn quốc, ra Quân lệnh số 1.<br/>
+                  • <strong>14, 15-8-1945:</strong> Hội nghị toàn quốc của Đảng tại Tân Trào.<br/>
+                  • <strong>16, 17-8-1945:</strong> Đại hội Quốc dân tại Tân Trào (thông qua 10 chính sách Việt Minh, cử UB Dân tộc GP VN do Hồ Chí Minh làm Chủ tịch).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 1 -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Bối cảnh lịch sử Cách mạng tháng Tám năm 1945')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff"/>
+            <rect x="195" y="14" width="430" height="44" rx="10" fill="#b91c1c"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BỐI CẢNH LỊCH SỬ CÁCH MẠNG THÁNG TÁM 1945</text>
+
+            <line x1="300" y1="58" x2="205" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="520" y1="58" x2="615" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+
+            <!-- Nhánh Thế giới -->
+            <rect x="20" y="90" width="375" height="154" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="207" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e40af">THẾ GIỚI (THỜI CƠ KHÁCH QUAN)</text>
+            <text x="34" y="140" font-size="12" fill="#1f2937">• Hội nghị Pốt-xđam: giải giáp Nhật (vĩ tuyến 16).</text>
+            <text x="34" y="164" font-size="12" fill="#1f2937">• 6 &amp; 9-8: Mỹ ném bom; 9-8: Liên Xô đánh Quan Đông.</text>
+            <text x="34" y="188" font-size="12" font-weight="bold" fill="#1e40af">• 15-8-1945: Nhật đầu hàng Đồng minh.</text>
+            <text x="34" y="212" font-size="12" fill="#1f2937">→ Quân Nhật rệu rã, CP Trần Trọng Kim hoang mang.</text>
+
+            <!-- Nhánh Trong nước -->
+            <rect x="415" y="90" width="385" height="154" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="607" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">TRONG NƯỚC (ĐIỀU KIỆN CHỦ QUAN)</text>
+            <text x="430" y="140" font-size="12" fill="#1f2937">• Cao trào kháng Nhật (3–8/1945) tập dượt quần chúng.</text>
+            <text x="430" y="164" font-size="12" font-weight="bold" fill="#991b1b">• 13-8: Lập UB Khởi nghĩa, ra Quân lệnh số 1.</text>
+            <text x="430" y="188" font-size="12" fill="#1f2937">• 14, 15-8: Hội nghị toàn quốc của Đảng (Tân Trào).</text>
+            <text x="430" y="212" font-size="12" font-weight="bold" fill="#991b1b">• 16, 17-8: Đại hội Quốc dân (10 chính sách VM).</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Bối cảnh lịch sử Cách mạng tháng Tám năm 1945')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: DIỄN BIẾN CHÍNH CỦA CÁCH MẠNG THÁNG TÁM NĂM 1945
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner amber">
+        <span>2. Diễn biến chính của Cách mạng tháng Tám năm 1945</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 32 – 34)</h3>
+          <ul class="theory-list">
+            <li><strong>Từ 14 – 8 – 1945:</strong> Một số cấp bộ Đảng và tổ chức Việt Minh căn cứ vào tình hình địa phương đã phát động nhân dân khởi nghĩa.</li>
+            <li><strong>Chiều 16 – 8 – 1945:</strong> Một đơn vị Giải phóng quân do <strong>Võ Nguyên Giáp</strong> chỉ huy xuất phát từ Tân Trào tiến về giải phóng thị xã <strong>Thái Nguyên</strong>, mở đường tiến về Hà Nội.</li>
+            <li><strong>Ngày 18 – 8 – 1945:</strong> Nhân dân <strong>4 tỉnh</strong> giành được chính quyền ở tỉnh lị sớm nhất cả nước: <strong>Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam</strong>.</li>
+            <li><strong>Ngày 19 – 8 – 1945:</strong> Tại <strong>Hà Nội</strong>, quần chúng cách mạng có sự hỗ trợ của các đội tự vệ chiến đấu chiếm Phủ Khâm sai, Sở Cảnh sát Trung ương, Sở Bưu điện... Đến tối khởi nghĩa thắng lợi.</li>
+            <li><strong>Ngày 23 – 8 – 1945:</strong> Tại <strong>Huế</strong>, hàng vạn nhân dân biểu tình thị uy, chiếm các công sở giành chính quyền.</li>
+            <li><strong>Ngày 25 – 8 – 1945:</strong> Tại <strong>Sài Gòn</strong>, chiếm Sở Mật thám, Sở Cảnh sát..., tổ chức mít tinh lớn, chính quyền cách mạng ra mắt nhân dân.</li>
+            <li><strong>Ngày 28 – 8 – 1945:</strong> <strong>Đồng Nai Thượng</strong> và <strong>Hà Tiên</strong> là 2 địa phương cuối cùng giành chính quyền. Nhờ áp lực và hoạt động khôn khéo, quân Nhật án binh bất động → khởi nghĩa diễn ra <strong>nhanh chóng và ít đổ máu</strong>.</li>
+            <li><strong>Ngày 2 – 9 – 1945:</strong> Tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc <strong>Tuyên ngôn Độc lập</strong>, tuyên bố sự ra đời của Nhà nước <strong>Việt Nam Dân chủ Cộng hoà</strong>.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Mới từ 12 giờ trưa, những nẻo đường dẫn vào vườn hoa Ba Đình, nơi được chọn để cử hành lễ ngày độc lập đã thấy cuồn cuộn những dòng người chảy đến. Đủ mặt các giới, các đoàn thể... Tất cả, hôm đó, đều không còn giữ sự phân biệt của mọi ngày thường về đẳng cấp, về tín ngưỡng, về nam nữ, về thế hệ,... Đến đây, ai cũng chỉ còn là một người dân Việt Nam giữa những người dân Việt Nam khác đi đón nhận lời tuyên bố chính thức về nền độc lập của nước nhà...”
+            <span class="quote-src">— Tư liệu 1 (Báo Cứu quốc số 36, ngày 5 – 9 – 1945)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> 16-8 (Thái Nguyên) • <strong>18-8</strong> (4 tỉnh: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam) • <strong>19-8</strong> (Hà Nội) • <strong>23-8</strong> (Huế) • <strong>25-8</strong> (Sài Gòn) • <strong>28-8</strong> (Đồng Nai Thượng, Hà Tiên) • Nhanh chóng, ít đổ máu • <strong>2-9-1945</strong> (Tuyên ngôn Độc lập).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Thời gian</th>
+                <th style="width: 76%;">Sự kiện tiêu biểu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chiều 16 – 8 – 1945</strong></td>
+                <td>Đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy từ Tân Trào tiến về giải phóng thị xã Thái Nguyên.</td>
+              </tr>
+              <tr>
+                <td><strong>18 – 8 – 1945</strong></td>
+                <td>4 tỉnh giành chính quyền ở tỉnh lị sớm nhất cả nước: <strong>Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>19 – 8 – 1945</strong></td>
+                <td>Khởi nghĩa thắng lợi ở <strong>Hà Nội</strong> (chiếm Phủ Khâm sai, Sở Cảnh sát Trung ương, Sở Bưu điện...).</td>
+              </tr>
+              <tr>
+                <td><strong>23 – 8 – 1945</strong></td>
+                <td>Khởi nghĩa giành chính quyền thắng lợi ở <strong>Huế</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>25 – 8 – 1945</strong></td>
+                <td>Khởi nghĩa giành chính quyền thắng lợi ở <strong>Sài Gòn</strong> (chiếm Sở Mật thám, Sở Cảnh sát..., mít tinh lớn).</td>
+              </tr>
+              <tr>
+                <td><strong>28 – 8 – 1945</strong></td>
+                <td><strong>Đồng Nai Thượng</strong> và <strong>Hà Tiên</strong> là hai địa phương cuối cùng giành chính quyền.</td>
+              </tr>
+              <tr>
+                <td><strong>2 – 9 – 1945</strong></td>
+                <td>Chủ tịch Hồ Chí Minh đọc <strong>Tuyên ngôn Độc lập</strong> tại Quảng trường Ba Đình → Nước Việt Nam Dân chủ Cộng hoà ra đời.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 2 -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Các mũi tiến công giành chính quyền và Lễ Độc lập (8 – 9/1945)')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="145" y="14" width="530" height="44" rx="10" fill="#b45309"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">DIỄN BIẾN CHÍNH TỔNG KHỞI NGHĨA THÁNG TÁM 1945</text>
+
+            <!-- 4 khối tiến trình -->
+            <rect x="18" y="88" width="176" height="145" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="106" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b45309">MỞ ĐẦU (14 – 18/8)</text>
+            <text x="28" y="138" font-size="11.5" fill="#1f2937">• 16-8: Giải phóng</text>
+            <text x="28" y="156" font-size="11.5" fill="#1f2937">  thị xã Thái Nguyên.</text>
+            <text x="28" y="182" font-size="11.5" font-weight="bold" fill="#b45309">• 18-8: 4 tỉnh sớm nhất</text>
+            <text x="28" y="200" font-size="11" fill="#1f2937">  (Bắc Giang, Hải Dương,</text>
+            <text x="28" y="216" font-size="11" fill="#1f2937">  Hà Tĩnh, Quảng Nam).</text>
+
+            <polygon points="200,154 216,160 200,166" fill="#dc2626"/>
+
+            <rect x="222" y="88" width="176" height="145" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+            <text x="310" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">3 ĐÔ THỊ LỚN</text>
+            <text x="232" y="140" font-size="11.5" font-weight="bold" fill="#991b1b">• 19-8: Hà Nội</text>
+            <text x="232" y="158" font-size="11" fill="#1f2937">  (Chiếm Phủ Khâm sai)</text>
+            <text x="232" y="182" font-size="11.5" font-weight="bold" fill="#991b1b">• 23-8: Huế</text>
+            <text x="232" y="206" font-size="11.5" font-weight="bold" fill="#991b1b">• 25-8: Sài Gòn</text>
+
+            <polygon points="404,154 420,160 404,166" fill="#dc2626"/>
+
+            <rect x="426" y="88" width="176" height="145" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="514" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">HOÀN THÀNH (28-8)</text>
+            <text x="436" y="140" font-size="11.5" font-weight="bold" fill="#15803d">• 28-8: 2 tỉnh cuối:</text>
+            <text x="436" y="158" font-size="11.5" fill="#1f2937">  Đồng Nai Thượng &amp;</text>
+            <text x="436" y="176" font-size="11.5" fill="#1f2937">  Hà Tiên.</text>
+            <text x="436" y="202" font-size="11.5" fill="#1f2937">• Nhật án binh bất động</text>
+            <text x="436" y="220" font-size="11" font-weight="bold" fill="#15803d">→ Nhanh, ít đổ máu!</text>
+
+            <polygon points="608,154 624,160 608,166" fill="#991b1b"/>
+
+            <rect x="630" y="88" width="172" height="145" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+            <text x="716" y="112" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">2 – 9 – 1945</text>
+            <text x="640" y="140" font-size="11.5" fill="#1f2937">• Quảng trường Ba Đình</text>
+            <text x="640" y="162" font-size="11.5" font-weight="bold" fill="#1e40af">• Hồ Chí Minh đọc</text>
+            <text x="640" y="180" font-size="11.5" font-weight="bold" fill="#1e40af">  Tuyên ngôn Độc lập.</text>
+            <text x="640" y="206" font-size="11.5" font-weight="bold" fill="#991b1b">→ Nước VN Dân chủ</text>
+            <text x="640" y="222" font-size="11.5" font-weight="bold" fill="#991b1b">  Cộng hoà ra đời!</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Các mũi tiến công giành chính quyền và Lễ Độc lập (8 – 9/1945)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: NGUYÊN NHÂN THẮNG LỢI, Ý NGHĨA & BÀI HỌC KINH NGHIỆM
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner blue">
+        <span>3. Nguyên nhân thắng lợi, ý nghĩa lịch sử và bài học kinh nghiệm</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 34 – 36)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Nguyên nhân thắng lợi:</strong>
+              <br/>• <em>Chủ quan:</em> (1) Đường lối lãnh đạo đúng đắn, sáng tạo của Đảng Cộng sản Đông Dương và Chủ tịch Hồ Chí Minh, linh hoạt chớp thời cơ; (2) Truyền thống yêu nước, đoàn kết của nhân dân dưới ngọn cờ Mặt trận Việt Minh; (3) Quá trình chuẩn bị lực lượng lâu dài, chu đáo suốt <strong>15 năm</strong> (lực lượng chính trị, vũ trang, căn cứ địa; phối hợp đấu tranh chính trị – vũ trang – ngoại giao).
+              <br/>• <em>Khách quan:</em> Thắng lợi của lực lượng Đồng minh và Hồng quân Liên Xô chống phát xít, đặc biệt chiến thắng quân phiệt Nhật Bản, tạo thời cơ khách quan thuận lợi.
+            </li>
+            <li><strong>b) Ý nghĩa lịch sử:</strong>
+              <br/>• <em>Trong nước:</em> Lật đổ ách cai trị của thực dân Pháp (hơn <strong>80 năm</strong>), quân phiệt Nhật Bản (gần <strong>5 năm</strong>), chấm dứt thời kì quân chủ (hơn <strong>1000 năm</strong>), lập nên nước Việt Nam Dân chủ Cộng hoà. Đảng từ bí mật thành đảng cầm quyền; nhân dân từ nô lệ thành người làm chủ. Mở ra <strong>kỉ nguyên độc lập, tự do và phát triển dưới chế độ dân chủ cộng hoà</strong>.
+              <br/>• <em>Quốc tế:</em> Góp phần vào thắng lợi của lực lượng hoà bình, dân chủ chống phát xít; góp phần làm tan rã hệ thống thuộc địa; cổ vũ phong trào giải phóng dân tộc trên thế giới.
+            </li>
+            <li><strong>c) 3 Bài học kinh nghiệm:</strong> (1) Về <strong>sự lãnh đạo của Đảng</strong>; (2) Về <strong>xây dựng và phát huy sức mạnh khối đại đoàn kết dân tộc</strong> (vai trò Mặt trận Việt Minh); (3) Về <strong>nắm bắt thời cơ</strong> (xác định đúng, chủ động, mau lẹ chớp thời cơ).</li>
+          </ul>
+
+          <div class="quote-box">
+            “Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc.”
+            <span class="quote-src">— Tư liệu 2 (Hồ Chí Minh: Toàn tập, Tập 6, NXB Chính trị quốc gia, 2011, tr. 25)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> Chuẩn bị suốt <strong>15 năm</strong> • Lật đổ Pháp (><strong>80 năm</strong>), Nhật (gần 5 năm), quân chủ (><strong>1000 năm</strong>) • Kỉ nguyên độc lập, tự do • <strong>3 bài học</strong>: ① Lãnh đạo của Đảng • ② Đại đoàn kết dân tộc (Việt Minh) • ③ Nắm bắt thời cơ.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Nguyên nhân thắng lợi</th>
+                <th style="width: 38%;">Ý nghĩa lịch sử</th>
+                <th style="width: 28%;">3 Bài học kinh nghiệm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>• Chủ quan:</strong> Lãnh đạo sáng tạo của Đảng &amp; Bác Hồ; truyền thống yêu nước, đoàn kết; chuẩn bị lực lượng suốt 15 năm.<br/>
+                  <strong>• Khách quan:</strong> Chiến thắng của Đồng minh và Hồng quân Liên Xô đánh bại phát xít Nhật.
+                </td>
+                <td>
+                  <strong>• Trong nước:</strong> Lật đổ Pháp (>80 năm), Nhật (~5 năm), quân chủ (>1000 năm); lập nước VNDCCH; mở ra kỉ nguyên độc lập, tự do.<br/>
+                  <strong>• Quốc tế:</strong> Làm tan rã hệ thống thuộc địa; cổ vũ phong trào GPDT thế giới.
+                </td>
+                <td>
+                  1. Sự lãnh đạo của Đảng.<br/>
+                  2. Xây dựng, phát huy khối đại đoàn kết dân tộc.<br/>
+                  3. Nắm bắt thời cơ.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 3 -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Nguyên nhân thắng lợi, Ý nghĩa lịch sử & 3 Bài học kinh nghiệm')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="135" y="14" width="550" height="44" rx="10" fill="#1d4ed8"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">NGUYÊN NHÂN – Ý NGHĨA – BÀI HỌC CÁCH MẠNG THÁNG TÁM</text>
+
+            <line x1="290" y1="58" x2="145" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="530" y1="58" x2="675" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <!-- Cột 1: Nguyên nhân -->
+            <rect x="18" y="90" width="254" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="145" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">NGUYÊN NHÂN</text>
+            <text x="30" y="138" font-size="11.5" font-weight="bold" fill="#991b1b">• Chủ quan:</text>
+            <text x="30" y="156" font-size="11.5" fill="#1f2937">  - Đảng &amp; Bác Hồ lãnh đạo</text>
+            <text x="30" y="174" font-size="11.5" fill="#1f2937">  - Yêu nước, đoàn kết</text>
+            <text x="30" y="192" font-size="11.5" fill="#1f2937">  - Chuẩn bị suốt 15 năm</text>
+            <text x="30" y="216" font-size="11.5" font-weight="bold" fill="#b45309">• Khách quan:</text>
+            <text x="30" y="234" font-size="11.5" fill="#1f2937">  - Đồng minh &amp; Liên Xô thắng</text>
+
+            <!-- Cột 2: Ý nghĩa -->
+            <rect x="283" y="90" width="254" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="410" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">Ý NGHĨA LỊCH SỬ</text>
+            <text x="295" y="140" font-size="11.5" fill="#1f2937">• Lật đổ Pháp (>80 năm),</text>
+            <text x="295" y="158" font-size="11.5" fill="#1f2937">  Nhật (~5 năm), PK (>1000 năm)</text>
+            <text x="295" y="182" font-size="11.5" font-weight="bold" fill="#15803d">• Mở ra kỉ nguyên độc lập,</text>
+            <text x="295" y="198" font-size="11.5" font-weight="bold" fill="#15803d">  tự do, dân chủ cộng hoà.</text>
+            <text x="295" y="224" font-size="11.5" fill="#1f2937">• Cổ vũ PTGPDT thế giới.</text>
+
+            <!-- Cột 3: 3 Bài học -->
+            <rect x="548" y="90" width="254" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="675" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">3 BÀI HỌC KINH NGHIỆM</text>
+            <text x="560" y="144" font-size="12" font-weight="bold" fill="#1e40af">1. Sự lãnh đạo của Đảng</text>
+            <text x="560" y="162" font-size="11" fill="#4b5563">   (Đường lối đúng, linh hoạt)</text>
+            <text x="560" y="188" font-size="12" font-weight="bold" fill="#1e40af">2. Đại đoàn kết dân tộc</text>
+            <text x="560" y="206" font-size="11" fill="#4b5563">   (Vai trò Mặt trận Việt Minh)</text>
+            <text x="560" y="232" font-size="12" font-weight="bold" fill="#1e40af">3. Nắm bắt, chớp thời cơ</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Nguyên nhân thắng lợi, Ý nghĩa lịch sử & 3 Bài học kinh nghiệm')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 6 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 40:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Lịch sử (28 câu = 10,0 điểm • Thời gian: 40 phút):</strong><br/>
+          • <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>8 câu/mục × 3 mục = 24 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút 4 câu đảm bảo đủ cả 3 mục, chấm chính xác quy tắc Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 40 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">⏱️ Bắt đầu làm bài kiểm tra (40 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 6 – Lịch sử 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT 2024 – 2025
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // NGÂN HÀNG 36 CÂU TN + 6 CÂU ĐÚNG/SAI (24 Ý) CHUẨN ĐỀ THPT 2024 – 2025
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Bối cảnh)",
+        mcq: [
+          {
+            q: "Hội nghị Pốt-xđam (17 – 7 đến 2 – 8 – 1945) quyết định giao việc giải giáp vũ khí quân phiệt Nhật Bản ở Đông Dương cho những lực lượng nào?",
+            opts: [
+              "Quân Trung Hoa Dân quốc ở phía Bắc vĩ tuyến 16 và quân Anh ở phía Nam vĩ tuyến 16.",
+              "Quân Anh ở phía Bắc vĩ tuyến 16 và quân Trung Hoa Dân quốc ở phía Nam vĩ tuyến 16.",
+              "Quân Liên Xô ở phía Bắc vĩ tuyến 16 và quân Mỹ ở phía Nam vĩ tuyến 16.",
+              "Quân Pháp ở phía Bắc vĩ tuyến 16 và quân Anh ở phía Nam vĩ tuyến 16."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hội nghị Pốt-xđam giao giải giáp quân Nhật ở Đông Dương cho quân Trung Hoa Dân quốc (Bắc vĩ tuyến 16) và quân Anh (Nam vĩ tuyến 16)."
+          },
+          {
+            q: "Ngày 9 – 8 – 1945, song song với việc Mỹ ném quả bom nguyên tử thứ hai xuống Na-ga-xa-ki, quân đội Xô viết đã tiến hành hoạt động quân sự nào?",
+            opts: [
+              "Tấn công đạo quân Quan Đông của Nhật Bản ở Đông Bắc Trung Quốc.",
+              "Tiến vào giải phóng Thủ đô Béc-lin của phát xít Đức.",
+              "Đổ bộ trực tiếp xuống đảo Hô-cai-đô của Nhật Bản.",
+              "Phối hợp với quân đội Anh giải giáp quân Nhật tại Đông Dương."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 9 – 8 – 1945, quân đội Xô viết tấn công đạo quân Quan Đông của Nhật Bản ở Đông Bắc Trung Quốc."
+          },
+          {
+            q: "Sự kiện nào diễn ra vào ngày 15 – 8 – 1945 đã trực tiếp tạo ra điều kiện khách quan thuận lợi cho cuộc Tổng khởi nghĩa tháng Tám ở Việt Nam?",
+            opts: [
+              "Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.",
+              "Phát xít Đức đầu hàng Đồng minh không điều kiện.",
+              "Quân Trung Hoa Dân quốc bắt đầu rút khỏi miền Bắc Việt Nam.",
+              "Hội nghị Pốt-xđam bế mạc tại nước Đức."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 15 – 8 – 1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện, làm quân Nhật ở Đông Dương rệu rã."
+          },
+          {
+            q: "Ngày 13 – 8 – 1945, Trung ương Đảng và Tổng bộ Việt Minh đã thành lập cơ quan nào và ban bố văn kiện gì để chính thức phát động Tổng khởi nghĩa?",
+            opts: [
+              "Thành lập Uỷ ban Khởi nghĩa toàn quốc, ban bố Quân lệnh số 1.",
+              "Thành lập Uỷ ban Dân tộc giải phóng Việt Nam, thông qua 10 chính sách.",
+              "Thành lập Uỷ ban kháng chiến Nam Bộ, phát động kháng chiến.",
+              "Thành lập Mặt trận Liên Việt, ban bố Lời kêu gọi toàn quốc kháng chiến."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 13 – 8 – 1945, lập Uỷ ban Khởi nghĩa toàn quốc và ban bố Quân lệnh số 1. Mẹo loại trừ: Uỷ ban Dân tộc giải phóng VN được cử tại Đại hội Quốc dân (16, 17-8)."
+          },
+          {
+            q: "Đại hội Quốc dân họp tại Tân Trào (16, 17 – 8 – 1945) đã thông qua những quyết định lịch sử nào sau đây?",
+            opts: [
+              "Tán thành chủ trương Tổng khởi nghĩa, thông qua 10 chính sách của Việt Minh, cử Uỷ ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch.",
+              "Quyết định đổi tên Đảng Cộng sản Đông Dương thành Đảng Lao động Việt Nam.",
+              "Thông qua kế hoạch tác chiến Đông – Xuân 1953 – 1954 và mở chiến dịch Điện Biên Phủ.",
+              "Quyết định thành lập Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đại hội Quốc dân Tân Trào (16, 17-8-1945) tán thành Tổng khởi nghĩa, thông qua 10 chính sách Việt Minh, cử Uỷ ban Dân tộc giải phóng VN."
+          },
+          {
+            q: "Phong trào nào từ tháng 3 đến tháng 8 – 1945 đã trực tiếp chuẩn bị lực lượng và tập dượt cho quần chúng sẵn sàng tổng khởi nghĩa giành chính quyền?",
+            opts: [
+              "Cao trào kháng Nhật, cứu nước.",
+              "Phong trào dân chủ 1936 – 1939.",
+              "Phong trào Đồng khởi ở miền Nam.",
+              "Cuộc vận động sản xuất và tiết kiệm."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Cao trào kháng Nhật, cứu nước (3 – 8/1945) là bước tập dượt trực tiếp, chuẩn bị khí thế và lực lượng cho Tổng khởi nghĩa tháng Tám."
+          },
+          {
+            q: "Sự kiện Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện (15 – 8 – 1945) đã tác động trực tiếp như thế nào đến kẻ thù của cách mạng Việt Nam ở Đông Dương?",
+            opts: [
+              "Quân Nhật ở Đông Dương rệu rã, Chính phủ thân Nhật Trần Trọng Kim hoang mang, tê liệt.",
+              "Quân Nhật tiếp tục củng cố chính quyền Trần Trọng Kim để chống lại quân Đồng minh.",
+              "Thực dân Pháp lập tức khôi phục lại toàn bộ quyền cai trị trên khắp Đông Dương.",
+              "Quân Nhật tự nguyện bàn giao toàn bộ vũ khí cho quân đội Trung Hoa Dân quốc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Kẻ thù trực tiếp (quân Nhật và chính quyền tay sai Trần Trọng Kim) lâm vào khủng hoảng, rệu rã tột độ."
+          },
+          {
+            q: "Nội dung quan trọng nào đã được Hội nghị toàn quốc của Đảng tại Tân Trào (14, 15 – 8 – 1945) thông qua nhằm bảo đảm thắng lợi và giữ vững thành quả cách mạng?",
+            opts: [
+              "Kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa và những vấn đề quan trọng về chính sách đối nội, đối ngoại sau khi giành chính quyền.",
+              "Chủ trương tạm hoãn Tổng khởi nghĩa để đàm phán hoà bình với Chính phủ Trần Trọng Kim.",
+              "Kế hoạch tiến hành đồng thời hai chiến lược cách mạng ở hai miền Nam – Bắc.",
+              "Chủ trương kí kết Hiệp định Sơ bộ với thực dân Pháp để đuổi quân Trung Hoa Dân quốc."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hội nghị toàn quốc của Đảng (14, 15-8) không chỉ thông qua kế hoạch Tổng khởi nghĩa mà còn dự liệu trước chính sách đối nội, đối ngoại sau khi giành chính quyền."
+          },
+          {
+            q: "Sự kiện Đại hội Quốc dân họp tại Đình Tân Trào (16, 17 – 8 – 1945) có ý nghĩa quan trọng nào trong quá trình chuẩn bị Tổng khởi nghĩa?",
+            opts: [
+              "Thể hiện sự nhất trí cao độ của toàn dân tộc với chủ trương Tổng khởi nghĩa của Đảng và chuẩn bị bộ máy chính quyền cách mạng lâm thời.",
+              "Chính thức tuyên bố sự ra đời của Nhà nước Việt Nam Dân chủ Cộng hoà trước thế giới.",
+              "Khai mạc cuộc kháng chiến toàn quốc chống thực dân Pháp quay trở lại xâm lược.",
+              "Hoàn thành việc hợp nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đại hội Quốc dân quy tụ ý chí toàn dân, cử Uỷ ban Dân tộc giải phóng Việt Nam (tiền thân của Chính phủ lâm thời)."
+          },
+          {
+            q: "Vì sao thời cơ Tổng khởi nghĩa tháng Tám năm 1945 được đánh giá là chỉ tồn tại trong một khoảng thời gian rất ngắn ngủi và phải hành động mau lẹ?",
+            opts: [
+              "Chỉ tồn tại từ khi Nhật đầu hàng Đồng minh (15 – 8) đến trước khi quân Đồng minh (Trung Hoa Dân quốc và Anh) kịp kéo vào Đông Dương giải giáp quân Nhật.",
+              "Vì lực lượng vũ trang của ta mới chỉ có ở Thái Nguyên, chưa xây dựng được ở các địa phương khác.",
+              "Vì thực dân Pháp đã đưa hàng chục vạn quân viễn chinh đổ bộ vào Hà Nội ngay trong tháng 8 – 1945.",
+              "Vì Liên Xô yêu cầu Việt Nam phải kết thúc khởi nghĩa trước ngày 20 – 8 – 1945."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Theo Hội nghị Pốt-xđam, quân Trung Hoa Dân quốc và quân Anh sắp vào Đông Dương; ta phải giành chính quyền trước khi quân Đồng minh vào để đón họ với tư cách người chủ đất nước."
+          },
+          {
+            q: "Việc Trung ương Đảng và Tổng bộ Việt Minh ban bố Quân lệnh số 1 ngay ngày 13 – 8 – 1945 (trước thời điểm Nhật chính thức tuyên bố đầu hàng ngày 15 – 8) chứng tỏ điều gì?",
+            opts: [
+              "Sự nhạy bén chính trị, bản lĩnh chủ động và nghệ thuật dự báo, chớp thời cơ kịp thời của Đảng và Chủ tịch Hồ Chí Minh.",
+              "Sự nôn nóng, chủ quan khi kẻ thù phát xít Nhật vẫn còn giữ nguyên sức mạnh chiến đấu.",
+              "Sự lệ thuộc hoàn toàn vào chỉ đạo trực tiếp của Hội nghị Pốt-xđam.",
+              "Sự bị động trước cuộc khởi nghĩa tự phát đã nổ ra ở khắp các tỉnh miền Nam."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Ngay khi có tin Nhật sắp đầu hàng, Đảng lập tức phát lệnh Tổng khởi nghĩa để không bỏ lỡ thời cơ ngàn năm có một."
+          },
+          {
+            q: "Nhận xét nào sau đây phản ánh đúng mối quan hệ giữa điều kiện khách quan và điều kiện chủ quan trước Tổng khởi nghĩa tháng Tám năm 1945?",
+            opts: [
+              "Thắng lợi của Đồng minh đánh bại Nhật tạo thời cơ khách quan thuận lợi, nhưng quá trình chuẩn bị chu đáo của Đảng và nhân dân mới giúp ta biến thời cơ thành thắng lợi.",
+              "Chỉ cần thời cơ khách quan khi Nhật đầu hàng thì cách mạng tất yếu tự động thành công.",
+              "Điều kiện khách quan đóng vai trò quyết định duy nhất, còn lực lượng trong nước chỉ giữ vai trò thứ yếu.",
+              "Điều kiện chủ quan chưa chín muồi nhưng Đảng vẫn phát động khởi nghĩa dựa vào quân Đồng minh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Nhiều nước Đông Nam Á có chung thời cơ khách quan (Nhật đầu hàng) nhưng Việt Nam giành chính quyền nhanh chóng, trọn vẹn nhất nhờ sự chuẩn bị chủ quan chu đáo suốt 15 năm."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về bối cảnh quốc tế và trong nước tháng 8 – 1945 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Từ ngày 17 – 7 – 1945 đến ngày 2 – 8 – 1945, Hội nghị Pốt-xđam quyết định giao việc giải giáp vũ khí của quân phiệt Nhật Bản ở Đông Dương cho quân Trung Hoa Dân quốc ở khu vực phía Bắc vĩ tuyến 16, cho quân Anh ở khu vực phía Nam vĩ tuyến 16. Ngày 6 và ngày 9 – 8 – 1945, Mỹ ném hai quả bom nguyên tử xuống Hi-rô-si-ma và Na-ga-xa-ki... Đến ngày 15 – 8 – 1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.” (SGK Lịch sử 12, Kết nối tri thức, tr. 32)",
+            items: [
+              { text: "Hội nghị Pốt-xđam lấy vĩ tuyến 16 làm ranh giới phân chia khu vực giải giáp quân Nhật ở Đông Dương.", ans: true, exp: "[Nhận biết] Đúng. Phía Bắc vĩ tuyến 16 là quân Trung Hoa Dân quốc, phía Nam là quân Anh." },
+              { text: "Ngày 15 – 8 – 1945, Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.", ans: true, exp: "[Nhận biết] Đúng. Sự kiện này chấm dứt Chiến tranh thế giới thứ hai và tạo thời cơ cho Việt Nam." },
+              { text: "Quyết định của Hội nghị Pốt-xđam đặt ra cho cách mạng Việt Nam thách thức lớn nếu không kịp giành chính quyền trước khi quân Đồng minh kéo vào.", ans: true, exp: "[Thông hiểu] Đúng. Ta phải nhanh chóng giành chính quyền để đón Đồng minh với tư cách chủ nhân đất nước độc lập." },
+              { text: "Hội nghị Pốt-xđam đã chính thức công nhận nền độc lập và chủ quyền của nước Việt Nam Dân chủ Cộng hoà.", ans: false, exp: "[Vận dụng] Sai. Hội nghị Pốt-xđam chỉ quyết định việc giải giáp quân Nhật; nước VNDCCH phải đến ngày 2 – 9 – 1945 mới ra đời từ thắng lợi tự thân của nhân dân ta." }
+            ]
+          },
+          {
+            stem: "Đọc bảng niên biểu các sự kiện chuẩn bị Tổng khởi nghĩa tại Tân Trào (tháng 8 – 1945) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“• 13 – 8 – 1945: Trung ương Đảng và Tổng bộ Việt Minh thành lập Uỷ ban Khởi nghĩa toàn quốc, ban bố Quân lệnh số 1. | • 14, 15 – 8 – 1945: Hội nghị toàn quốc của Đảng họp ở Tân Trào thông qua kế hoạch lãnh đạo toàn dân Tổng khởi nghĩa và chính sách đối nội, đối ngoại. | • 16, 17 – 8 – 1945: Đại hội Quốc dân họp tại Tân Trào tán thành chủ trương Tổng khởi nghĩa, thông qua 10 chính sách của Việt Minh, cử Uỷ ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch.”",
+            items: [
+              { text: "Quân lệnh số 1 chính thức phát động Tổng khởi nghĩa trong cả nước được ban bố ngày 13 – 8 – 1945.", ans: true, exp: "[Nhận biết] Đúng. Do Uỷ ban Khởi nghĩa toàn quốc ban bố." },
+              { text: "Uỷ ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch được cử ra tại Đại hội Quốc dân Tân Trào.", ans: true, exp: "[Nhận biết] Đúng. Diễn ra trong hai ngày 16 và 17 – 8 – 1945." },
+              { text: "Các quyết định tại Tân Trào thể hiện sự thống nhất chặt chẽ giữa chủ trương của Đảng với ý chí, nguyện vọng của toàn dân tộc.", ans: true, exp: "[Thông hiểu] Đúng. Chủ trương của Đảng được Đại hội Quốc dân (đại diện toàn dân) nhất trí tán thành." },
+              { text: "Chỉ sau khi Đại hội Quốc dân bế mạc (17 – 8 – 1945), nhân dân các địa phương mới bắt đầu tiến hành khởi nghĩa giành chính quyền.", ans: false, exp: "[Vận dụng] Sai. Từ ngày 14 – 8, một số cấp bộ Đảng và Việt Minh căn cứ tình hình địa phương đã chủ động phát động khởi nghĩa." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Diễn biến)",
+        mcq: [
+          {
+            q: "Chiều ngày 16 – 8 – 1945, một đơn vị Giải phóng quân do đồng chí Võ Nguyên Giáp chỉ huy xuất phát từ Tân Trào đã tiến về giải phóng thị xã nào?",
+            opts: [
+              "Thị xã Thái Nguyên.",
+              "Thị xã Tuyên Quang.",
+              "Thị xã Bắc Giang.",
+              "Thị xã Hải Dương."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Chiều 16 – 8 – 1945, đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy giải phóng thị xã Thái Nguyên, mở đường tiến về Hà Nội."
+          },
+          {
+            q: "Ngày 18 – 8 – 1945, bốn tỉnh nào đã giành được chính quyền ở tỉnh lị sớm nhất trong cả nước?",
+            opts: [
+              "Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam.",
+              "Bắc Giang, Thái Nguyên, Hải Dương và Quảng Nam.",
+              "Hà Nội, Huế, Sài Gòn và Quảng Nam.",
+              "Hải Dương, Hà Tĩnh, Quảng Nam và Hà Tiên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 4 tỉnh giành chính quyền ở tỉnh lị sớm nhất (18 – 8 – 1945): Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam."
+          },
+          {
+            q: "Thứ tự thời gian giành chính quyền thắng lợi tại ba trung tâm đô thị lớn nhất cả nước trong Cách mạng tháng Tám năm 1945 là gì?",
+            opts: [
+              "Hà Nội (19 – 8) → Huế (23 – 8) → Sài Gòn (25 – 8).",
+              "Hà Nội (18 – 8) → Huế (23 – 8) → Sài Gòn (25 – 8).",
+              "Huế (19 – 8) → Hà Nội (23 – 8) → Sài Gòn (25 – 8).",
+              "Hà Nội (19 – 8) → Sài Gòn (23 – 8) → Huế (25 – 8)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Mốc vàng 3 đô thị lớn: Hà Nội (19-8), Huế (23-8), Sài Gòn (25-8)."
+          },
+          {
+            q: "Đến ngày 28 – 8 – 1945, hai địa phương cuối cùng trong cả nước giành được chính quyền là những tỉnh nào?",
+            opts: [
+              "Đồng Nai Thượng và Hà Tiên.",
+              "Bắc Giang và Hà Tiên.",
+              "Quảng Nam và Đồng Nai Thượng.",
+              "Sài Gòn và Gia Định."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 28 – 8 – 1945, Đồng Nai Thượng và Hà Tiên là hai địa phương cuối cùng giành chính quyền."
+          },
+          {
+            q: "Ngày 2 – 9 – 1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đã thay mặt Chính phủ lâm thời đọc văn kiện lịch sử nào?",
+            opts: [
+              "Tuyên ngôn Độc lập.",
+              "Quân lệnh số 1.",
+              "Lời kêu gọi toàn quốc kháng chiến.",
+              "Cương lĩnh chính trị đầu tiên."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 2 – 9 – 1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hoà."
+          },
+          {
+            q: "Tại Hà Nội ngày 19 – 8 – 1945, lực lượng nào đã giữ vai trò chủ yếu trong việc đánh chiếm Phủ Khâm sai, Sở Cảnh sát Trung ương, Sở Bưu điện...?",
+            opts: [
+              "Quần chúng cách mạng có sự hỗ trợ của các đội tự vệ chiến đấu.",
+              "Các sư đoàn bộ đội chủ lực hành quân từ chiến khu Việt Bắc về.",
+              "Lực lượng quân đội Đồng minh phối hợp với Giải phóng quân.",
+              "Các đơn vị binh lính của Chính phủ Trần Trọng Kim tự tổ chức."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tại Hà Nội (19-8), quần chúng cách mạng có sự hỗ trợ của các đội tự vệ chiến đấu chiếm các cơ quan đầu não, thể hiện vai trò quyết định của lực lượng chính trị kết hợp vũ trang."
+          },
+          {
+            q: "Vì sao cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam diễn ra nhanh chóng và ít đổ máu?",
+            opts: [
+              "Trước áp lực mạnh mẽ và hoạt động khôn khéo của lực lượng cách mạng, quân Nhật ở Hà Nội và các địa phương phải án binh bất động, không can thiệp.",
+              "Quân đội Nhật Bản đã hoàn toàn rút khỏi lãnh thổ Đông Dương ngay trong ngày 15 – 8 – 1945.",
+              "Quân đội Anh và Trung Hoa Dân quốc đã giải giáp xong toàn bộ quân Nhật trước ngày 19 – 8.",
+              "Các cuộc khởi nghĩa chỉ diễn ra ở nông thôn, không đụng độ tại các thành thị."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Áp lực cách mạng cùng công tác binh vận, ngoại giao khôn khéo khiến quân Nhật án binh bất động → khởi nghĩa thắng nhanh, ít đổ máu."
+          },
+          {
+            q: "Sự kiện một số cấp bộ Đảng và Việt Minh chủ động phát động khởi nghĩa ngay từ ngày 14 – 8 – 1945 (dù chưa nhận được lệnh từ Trung ương) phản ánh đặc điểm nào?",
+            opts: [
+              "Tính chủ động, linh hoạt, sáng tạo của các cấp bộ Đảng và tổ chức Việt Minh địa phương trong việc vận dụng chỉ thị của Trung ương.",
+              "Sự thiếu thống nhất, tự phát và không có sự lãnh đạo chung của Trung ương Đảng.",
+              "Sự tan rã của Uỷ ban Khởi nghĩa toàn quốc tại Tân Trào.",
+              "Ảnh hưởng trực tiếp từ thắng lợi của cuộc khởi nghĩa ở Sài Gòn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Nhờ quán triệt tinh thần chỉ thị trước đó của Đảng, các địa phương đã căn cứ tình hình cụ thể để chủ động chớp thời cơ khởi nghĩa."
+          },
+          {
+            q: "Hình thái phát triển nổi bật của cuộc Tổng khởi nghĩa tháng Tám năm 1945 trên phạm vi cả nước là gì?",
+            opts: [
+              "Khởi nghĩa đồng loạt, kết hợp cả nông thôn và thành thị, từ rừng núi, nông thôn đến các đô thị lớn (Hà Nội, Huế, Sài Gòn).",
+              "Chỉ tiến hành khởi nghĩa ở nông thôn, sau đó chờ chính quyền ở thành thị tự tan rã.",
+              "Chỉ tiến hành khởi nghĩa ở ba đô thị lớn rồi giải tán lực lượng ở nông thôn.",
+              "Tiến hành chiến tranh chính quy dài ngày bằng các chiến dịch lớn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khởi nghĩa diễn ra rộng khắp từ rừng núi, nông thôn đến thành thị, đặc biệt thắng lợi quyết định tại Hà Nội, Huế, Sài Gòn đã cổ vũ cả nước."
+          },
+          {
+            q: "Thắng lợi của cuộc khởi nghĩa ở ba trung tâm đô thị lớn Hà Nội (19 – 8), Huế (23 – 8), Sài Gòn (25 – 8) có tác động như thế nào đến tiến trình Tổng khởi nghĩa?",
+            opts: [
+              "Đập tan các cơ quan đầu não của chính quyền cũ, có ý nghĩa quyết định và cổ vũ mạnh mẽ các địa phương còn lại nhanh chóng giành chính quyền.",
+              "Là những địa phương cuối cùng kết thúc cuộc Tổng khởi nghĩa tháng Tám.",
+              "Chỉ có ý nghĩa cục bộ tại ba thành phố, không ảnh hưởng tới các tỉnh nông thôn.",
+              "Buộc thực dân Pháp phải kí ngay Hiệp định Giơ-ne-vơ công nhận độc lập của Việt Nam."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Hà Nội, Huế, Sài Gòn là 3 trung tâm chính trị – kinh tế đầu não (Bắc – Trung – Nam); thắng lợi ở đây làm sụp đổ hoàn toàn hệ thống chính quyền cũ."
+          },
+          {
+            q: "Đoạn tường thuật trên Báo Cứu quốc số 36 (ngày 5 – 9 – 1945) về lễ Độc lập tại vườn hoa Ba Đình phản ánh sâu sắc giá trị tinh thần nào của dân tộc Việt Nam?",
+            opts: [
+              "Tinh thần đại đoàn kết toàn dân tộc, xoá bỏ mọi ranh giới đẳng cấp, tôn giáo, thế hệ trong niềm tự hào chung là công dân nước Việt Nam độc lập.",
+              "Sự phân hoá sâu sắc giữa các giai cấp và tầng lớp xã hội sau khi giành chính quyền.",
+              "Không khí chuẩn bị khẩn trương cho cuộc kháng chiến chống thực dân Pháp ở Nam Bộ.",
+              "Sự tham dự đông đảo của đại diện quân đội các nước Đồng minh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Tư liệu 1 nhấn mạnh 'không còn giữ sự phân biệt về đẳng cấp, tín ngưỡng, nam nữ, thế hệ... ai cũng chỉ còn là một người dân Việt Nam'."
+          },
+          {
+            q: "So sánh hình thức giành chính quyền trong Cách mạng tháng Tám năm 1945 với cuộc Tổng tiến công và nổi dậy Xuân 1975 cho thấy điểm khác biệt nổi bật nào?",
+            opts: [
+              "Cách mạng tháng Tám chủ yếu là Tổng khởi nghĩa của quần chúng (lực lượng chính trị giữ vai trò quyết định, ít đổ máu); Xuân 1975 là Tổng tiến công quân sự quy mô lớn kết hợp nổi dậy.",
+              "Cách mạng tháng Tám diễn ra trong 55 ngày đêm, còn Xuân 1975 diễn ra trong 15 ngày.",
+              "Cách mạng tháng Tám chỉ diễn ra ở miền Bắc, còn Xuân 1975 diễn ra trên cả hai miền.",
+              "Cả hai cuộc đều không có sự tham gia của lực lượng vũ trang cách mạng."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cách mạng tháng Tám là Tổng khởi nghĩa lấy lực lượng chính trị của quần chúng làm chủ yếu (vũ trang làm nòng cốt hỗ trợ), diễn ra nhanh và ít đổ máu."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Mới từ 12 giờ trưa, những nẻo đường dẫn vào vườn hoa Ba Đình, nơi được chọn để cử hành lễ ngày độc lập đã thấy cuồn cuộn những dòng người chảy đến. Đủ mặt các giới, các đoàn thể... Tất cả, hôm đó, đều không còn giữ sự phân biệt của mọi ngày thường về đẳng cấp, về tín ngưỡng, về nam nữ, về thế hệ,... Đến đây, ai cũng chỉ còn là một người dân Việt Nam giữa những người dân Việt Nam khác đi đón nhận lời tuyên bố chính thức về nền độc lập của nước nhà...” (Báo Cứu quốc số 36, ngày 5 – 9 – 1945)",
+            items: [
+              { text: "Đoạn tư liệu phản ánh không khí tại vườn hoa Ba Đình (Hà Nội) trong ngày Lễ Độc lập 2 – 9 – 1945.", ans: true, exp: "[Nhận biết] Đúng. Báo Cứu quốc số 36 tường thuật trực tiếp sự kiện ngày 2 – 9 – 1945." },
+              { text: "Tham dự buổi lễ có đủ mặt các giới, các đoàn thể, không phân biệt đẳng cấp, tín ngưỡng, giới tính hay thế hệ.", ans: true, exp: "[Nhận biết] Đúng. Thông tin nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Đoạn tư liệu cho thấy Cách mạng tháng Tám năm 1945 mang tính nhân dân sâu sắc và sức mạnh đại đoàn kết toàn dân tộc.", ans: true, exp: "[Thông hiểu] Đúng. Mọi tầng lớp nhân dân cùng hoà chung niềm vui trở thành người dân một nước độc lập." },
+              { text: "Bản Tuyên ngôn Độc lập được đọc tại buổi lễ này đã chính thức kết thúc cuộc kháng chiến chống thực dân Pháp (1945 – 1954).", ans: false, exp: "[Vận dụng] Sai. Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hoà sau Cách mạng tháng Tám; kháng chiến chống Pháp diễn ra sau đó (1945–1954)." }
+            ]
+          },
+          {
+            stem: "Đọc bảng dữ kiện diễn biến chính của Tổng khởi nghĩa tháng Tám năm 1945 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“• 16 – 8: Giải phóng quân do Võ Nguyên Giáp chỉ huy tiến về giải phóng thị xã Thái Nguyên. | • 18 – 8: Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền ở tỉnh lị sớm nhất. | • 19 – 8: Khởi nghĩa thắng lợi ở Hà Nội. | • 23 – 8: Khởi nghĩa thắng lợi ở Huế. | • 25 – 8: Khởi nghĩa thắng lợi ở Sài Gòn. | • 28 – 8: Đồng Nai Thượng và Hà Tiên là hai địa phương cuối cùng giành chính quyền.”",
+            items: [
+              { text: "Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam là bốn tỉnh giành được chính quyền ở tỉnh lị sớm nhất cả nước.", ans: true, exp: "[Nhận biết] Đúng. Diễn ra vào ngày 18 – 8 – 1945." },
+              { text: "Đồng Nai Thượng và Hà Tiên là hai địa phương cuối cùng giành chính quyền vào ngày 28 – 8 – 1945.", ans: true, exp: "[Nhận biết] Đúng. Dữ kiện nêu trực tiếp trong bảng." },
+              { text: "Cuộc Tổng khởi nghĩa giành chính quyền trên phạm vi cả nước diễn ra nhanh chóng trong khoảng nửa tháng (giữa đến cuối tháng 8 – 1945).", ans: true, exp: "[Thông hiểu] Đúng. Từ ngày 14 – 8 đến ngày 28 – 8 – 1945 là tròn 15 ngày." },
+              { text: "Bảng dữ kiện chứng tỏ Tổng khởi nghĩa tháng Tám năm 1945 chỉ diễn ra thắng lợi ở các đô thị lớn, không lan tới vùng nông thôn, rừng núi.", ans: false, exp: "[Vận dụng] Sai. Khởi nghĩa diễn ra rộng khắp cả nước từ rừng núi, nông thôn đến thành thị." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Nguyên nhân, Ý nghĩa & Bài học)",
+        mcq: [
+          {
+            q: "Để tiến tới thắng lợi của Cách mạng tháng Tám năm 1945, Đảng Cộng sản Đông Dương đã có quá trình chuẩn bị lực lượng liên tục trong suốt bao nhiêu năm?",
+            opts: [
+              "15 năm (1930 – 1945).",
+              "9 năm (1936 – 1945).",
+              "5 năm (1940 – 1945).",
+              "30 năm (1915 – 1945)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 34: Đảng Cộng sản Đông Dương đã có quá trình chuẩn bị lực lượng liên tục trong suốt 15 năm."
+          },
+          {
+            q: "Cách mạng tháng Tám năm 1945 đã chấm dứt sự tồn tại của chế độ nào kéo dài hơn 1.000 năm trong lịch sử Việt Nam?",
+            opts: [
+              "Thời kì quân chủ.",
+              "Ách cai trị của thực dân Pháp.",
+              "Ách thống trị của quân phiệt Nhật Bản.",
+              "Chủ nghĩa thực dân mới của đế quốc Mỹ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Lật đổ thực dân Pháp (>80 năm), quân phiệt Nhật Bản (gần 5 năm) và chấm dứt thời kì quân chủ (>1.000 năm)."
+          },
+          {
+            q: "Thắng lợi của Cách mạng tháng Tám năm 1945 đã mở ra kỉ nguyên mới nào trong lịch sử dân tộc Việt Nam?",
+            opts: [
+              "Kỉ nguyên độc lập, tự do và phát triển dưới chế độ dân chủ cộng hoà.",
+              "Kỉ nguyên cả nước hoà bình, độc lập, thống nhất, đi lên chủ nghĩa xã hội.",
+              "Kỉ nguyên Đổi mới toàn diện, đẩy mạnh công nghiệp hoá, hiện đại hoá.",
+              "Kỉ nguyên miền Bắc xây dựng chủ nghĩa xã hội, miền Nam chống Mỹ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Cách mạng tháng Tám mở ra kỉ nguyên độc lập, tự do và phát triển dưới chế độ dân chủ cộng hoà. Mẹo loại trừ: 'cả nước hoà bình, thống nhất, đi lên CNXH' là ý nghĩa của thắng lợi 1975."
+          },
+          {
+            q: "Bài học kinh nghiệm về xây dựng và phát huy sức mạnh khối đại đoàn kết dân tộc trong Cách mạng tháng Tám năm 1945 gắn liền trực tiếp với vai trò của tổ chức nào?",
+            opts: [
+              "Mặt trận Việt Minh.",
+              "Mặt trận Liên Việt.",
+              "Mặt trận Dân tộc giải phóng miền Nam Việt Nam.",
+              "Hội Liên hiệp thuộc địa."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 36: Thắng lợi của Cách mạng tháng Tám gắn liền với vai trò quan trọng của Mặt trận Việt Minh trong tập hợp, tổ chức và đoàn kết toàn dân."
+          },
+          {
+            q: "Ba bài học kinh nghiệm cơ bản của Cách mạng tháng Tám năm 1945 được tổng kết trong SGK Lịch sử 12 là gì?",
+            opts: [
+              "Sự lãnh đạo của Đảng; xây dựng và phát huy sức mạnh khối đại đoàn kết dân tộc; nắm bắt thời cơ.",
+              "Kết hợp kinh tế với quốc phòng; hội nhập kinh tế quốc tế; đổi mới toàn diện.",
+              "Đấu tranh ngoại giao giữ vai trò quyết định; dựa vào Đồng minh; cải cách ruộng đất.",
+              "Xây dựng hậu phương lớn miền Bắc; đánh nhanh thắng nhanh; giữ vững chủ quyền biển đảo."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] 3 bài học kinh nghiệm gồm: (1) Sự lãnh đạo của Đảng; (2) Xây dựng và phát huy khối đại đoàn kết dân tộc; (3) Nắm bắt thời cơ."
+          },
+          {
+            q: "Nguyên nhân khách quan nào đã tạo thời cơ thuận lợi và củng cố niềm tin cho toàn Đảng, toàn dân trong Cách mạng tháng Tám năm 1945?",
+            opts: [
+              "Thắng lợi của lực lượng Đồng minh và Hồng quân Liên Xô trong cuộc chiến tranh chống phát xít, đặc biệt là chiến thắng quân phiệt Nhật Bản.",
+              "Sự giúp đỡ trực tiếp về vũ khí và cố vấn quân sự của Liên Xô và Trung Quốc cho Việt Nam.",
+              "Sự ra đời của tổ chức Liên hợp quốc và phong trào Không liên kết.",
+              "Phong trào phản đối chiến tranh xâm lược của nhân dân Pháp và nhân dân Mỹ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Chiến thắng của Đồng minh và Hồng quân Liên Xô đánh bại phát xít Nhật là nguyên nhân khách quan tạo thời cơ thuận lợi."
+          },
+          {
+            q: "Với thắng lợi của Cách mạng tháng Tám năm 1945, địa vị chính trị của Đảng Cộng sản Đông Dương và nhân dân Việt Nam có sự chuyển biến căn bản nào?",
+            opts: [
+              "Đảng từ một đảng bí mật trở thành đảng cầm quyền; nhân dân từ thân phận nô lệ trở thành người làm chủ đất nước.",
+              "Đảng chính thức đổi tên thành Đảng Lao động Việt Nam; nhân dân hoàn thành công cuộc Đổi mới.",
+              "Đảng tạm dừng hoạt động công khai; nhân dân miền Bắc được giải phóng hoàn toàn.",
+              "Đảng tiếp tục hoạt động bí mật ở nước ngoài; nhân dân bước vào thời kì xây dựng CNXH."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đây là bước ngoặt lớn nhất về địa vị của Đảng (từ bí mật → cầm quyền) và nhân dân (từ nô lệ → người làm chủ)."
+          },
+          {
+            q: "Trong quá trình khởi nghĩa giành chính quyền tháng Tám năm 1945, nghệ thuật phối hợp đấu tranh của Đảng được thể hiện như thế nào?",
+            opts: [
+              "Phối hợp sáng tạo giữa lực lượng chính trị và lực lượng vũ trang; giữa đấu tranh chính trị, đấu tranh vũ trang và đấu tranh ngoại giao.",
+              "Chỉ sử dụng lực lượng chính trị biểu tình hoà bình, không xây dựng lực lượng vũ trang.",
+              "Chỉ sử dụng lực lượng vũ trang chính quy tấn công vào các đồn binh của phát xít Nhật.",
+              "Tách rời giữa đấu tranh chính trị ở thành thị với đấu tranh vũ trang ở nông thôn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 34 nêu rõ sự phối hợp sáng tạo cả lực lượng (chính trị + vũ trang) và hình thức đấu tranh (chính trị + vũ trang + ngoại giao)."
+          },
+          {
+            q: "Về mặt quốc tế, thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam có ý nghĩa lịch sử quan trọng nào?",
+            opts: [
+              "Góp phần vào thắng lợi chống phát xít, góp phần làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân và cổ vũ các dân tộc thuộc địa, phụ thuộc.",
+              "Trực tiếp làm sụp đổ hoàn toàn chủ nghĩa thực dân mới trên phạm vi toàn cầu.",
+              "Chấm dứt cuộc Chiến tranh lạnh và sự đối đầu của Trật tự hai cực I-an-ta.",
+              "Đưa Việt Nam trở thành thành viên sáng lập của tổ chức Liên hợp quốc năm 1945."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Ý nghĩa quốc tế của CM tháng Tám: góp phần chống phát xít, làm tan rã hệ thống thuộc địa và cổ vũ các dân tộc thuộc địa, phụ thuộc."
+          },
+          {
+            q: "Nhận định của Chủ tịch Hồ Chí Minh: “Lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc” khẳng định sâu sắc điều gì?",
+            opts: [
+              "Bản lĩnh, năng lực lãnh đạo tài tình, đường lối đúng đắn, sáng tạo của Đảng Cộng sản Đông Dương và tầm vóc thời đại của Cách mạng tháng Tám.",
+              "Cách mạng tháng Tám là cuộc cách mạng vô sản đầu tiên giành thắng lợi trên toàn thế giới.",
+              "Thắng lợi của Cách mạng tháng Tám chủ yếu nhờ Đảng đã có lịch sử hoạt động hơn nửa thế kỉ.",
+              "Chỉ có các dân tộc thuộc địa ở Đông Nam Á mới có thể tự hào về Cách mạng tháng Tám."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Đảng thành lập năm 1930, mới 15 tuổi đã lãnh đạo cách mạng giành chính quyền toàn quốc — chứng tỏ năng lực lãnh đạo xuất sắc và giá trị cổ vũ lớn lao."
+          },
+          {
+            q: "Điểm giống nhau trong nguyên nhân thắng lợi của Cách mạng tháng Tám năm 1945 với hai cuộc kháng chiến chống Pháp (1945 – 1954) và chống Mỹ (1954 – 1975) là gì?",
+            opts: [
+              "Đều có sự lãnh đạo sáng suốt của Đảng, Chủ tịch Hồ Chí Minh với đường lối đúng đắn, sáng tạo và sức mạnh đại đoàn kết toàn dân tộc.",
+              "Đều có sự chi viện trực tiếp từ hậu phương lớn miền Bắc xã hội chủ nghĩa.",
+              "Đều nhận được viện trợ kinh tế và vũ khí quy mô lớn của Liên Xô và Trung Quốc.",
+              "Đều kết thúc bằng việc kí kết hiệp định quốc tế buộc kẻ thù rút quân về nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Nhân tố quyết định xuyên suốt mọi thắng lợi của cách mạng Việt Nam hiện đại là sự lãnh đạo của Đảng, Chủ tịch Hồ Chí Minh và sức mạnh đại đoàn kết toàn dân."
+          },
+          {
+            q: "Bài học kinh nghiệm “nắm bắt thời cơ” từ Cách mạng tháng Tám năm 1945 được vận dụng như thế nào trong công cuộc xây dựng và phát triển đất nước hiện nay?",
+            opts: [
+              "Chủ động dự báo tình hình, nắm bắt nhanh cơ hội từ xu thế toàn cầu hoá và cách mạng khoa học – công nghệ để đẩy nhanh phát triển kinh tế – xã hội.",
+              "Chờ đợi các nước lớn hoàn thành chuyển đổi số xong rồi Việt Nam mới từng bước làm theo.",
+              "Đóng cửa nền kinh tế để tránh mọi tác động và biến động từ bên ngoài.",
+              "Chỉ tập trung nắm bắt cơ hội trong lĩnh vực quốc phòng, không cần quan tâm kinh tế."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Trong thời kì Đổi mới và hội nhập, chủ động nhận diện và chớp lấy thời cơ từ toàn cầu hoá, kinh tế số, KH–CN là cách vận dụng sáng tạo bài học lịch sử."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc.” (Hồ Chí Minh: Toàn tập, Tập 6, NXB Chính trị quốc gia, 2011, tr. 25)",
+            items: [
+              { text: "Đoạn tư liệu khẳng định thắng lợi của Cách mạng tháng Tám năm 1945 là niềm tự hào của nhân dân Việt Nam và các dân tộc bị áp bức khác.", ans: true, exp: "[Nhận biết] Đúng. Nội dung được nêu trực tiếp trong đoạn tư liệu." },
+              { text: "“Một Đảng mới 15 tuổi” được Chủ tịch Hồ Chí Minh nhắc tới là Đảng Cộng sản Đông Dương (ra đời năm 1930).", ans: true, exp: "[Nhận biết] Đúng. Từ đầu năm 1930 đến tháng 8 – 1945 là tròn 15 năm." },
+              { text: "Sự kiện Đảng nắm chính quyền toàn quốc đã chuyển Đảng từ một đảng hoạt động bí mật trở thành đảng cầm quyền.", ans: true, exp: "[Thông hiểu] Đúng. Đây là bước ngoặt lớn đối với vị thế của Đảng." },
+              { text: "Đoạn tư liệu cho thấy thắng lợi của Cách mạng tháng Tám năm 1945 không cần quá trình chuẩn bị lâu dài trước đó.", ans: false, exp: "[Vận dụng] Sai. Trái lại, 15 năm tuổi Đảng cũng chính là 15 năm Đảng liên tục chuẩn bị lực lượng chính trị, vũ trang, căn cứ địa cho thắng lợi năm 1945." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin tổng hợp về ý nghĩa lịch sử và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945, chọn Đúng hoặc Sai:",
+            quote: "“Cách mạng tháng Tám năm 1945 là sự kiện lịch sử vĩ đại, đã lật đổ ách cai trị của thực dân Pháp trong hơn 80 năm, của quân phiệt Nhật Bản gần 5 năm; chấm dứt thời kì quân chủ hơn 1 000 năm; lập nên nước Việt Nam Dân chủ Cộng hoà... Thắng lợi của Cách mạng tháng Tám gắn liền với sự lãnh đạo của Đảng, vai trò của Mặt trận Việt Minh trong xây dựng khối đại đoàn kết dân tộc và bài học nắm bắt, chớp thời cơ.” (Tổng hợp từ SGK Lịch sử 12, tr. 35 – 36)",
+            items: [
+              { text: "Cách mạng tháng Tám năm 1945 đã lật đổ ách cai trị của thực dân Pháp hơn 80 năm, quân phiệt Nhật Bản gần 5 năm và chấm dứt chế độ quân chủ hơn 1 000 năm.", ans: true, exp: "[Nhận biết] Đúng. Đây là những thành quả bước ngoặt vĩ đại của Cách mạng tháng Tám." },
+              { text: "Thắng lợi của Cách mạng tháng Tám năm 1945 gắn liền với vai trò quan trọng của Mặt trận Việt Minh trong tập hợp, đoàn kết toàn dân.", ans: true, exp: "[Nhận biết] Đúng. Mặt trận Việt Minh là nhân tố cốt lõi của khối đại đoàn kết dân tộc." },
+              { text: "Cách mạng tháng Tám năm 1945 đã chuẩn bị điều kiện tiền đề quan trọng cho những thắng lợi tiếp theo của cách mạng Việt Nam.", ans: true, exp: "[Thông hiểu] Đúng. Nước VNDCCH ra đời tạo cơ sở chính quyền, lực lượng cho kháng chiến chống Pháp và chống Mỹ." },
+              { text: "Ba bài học kinh nghiệm của Cách mạng tháng Tám năm 1945 chỉ có giá trị trong đấu tranh giành chính quyền, không thể vận dụng trong thời kì xây dựng đất nước hiện nay.", ans: false, exp: "[Vận dụng] Sai. Cả 3 bài học (sự lãnh đạo của Đảng, đại đoàn kết toàn dân, nắm bắt thời cơ) đều còn nguyên giá trị trong công cuộc xây dựng và bảo vệ Tổ quốc hiện nay." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 40 * 60;
+          },
+          {
+            stem: "Xét ý nghĩa lịch sử và bài học kinh nghiệm của Cách mạng tháng Tám năm 1945, hãy chọn Đúng hoặc Sai:",
+            quote: "",
+            items: [
+              { text: "Cách mạng tháng Tám đã lật đổ ách cai trị của thực dân Pháp hơn 80 năm, quân phiệt Nhật gần 5 năm và chấm dứt chế độ quân chủ hơn 1000 năm.", ans: true, exp: "Đúng. Đây là ý nghĩa bước ngoặt vĩ đại trong lịch sử dân tộc." },
+              { text: "Thắng lợi của Cách mạng tháng Tám đã chuẩn bị điều kiện cho những thắng lợi tiếp theo của cách mạng Việt Nam.", ans: true, exp: "Đúng. Nội dung này được khẳng định trong SGK trang 35." },
+              { text: "Bài học về nắm bắt thời cơ và đại đoàn kết dân tộc từ Cách mạng tháng Tám vẫn còn nguyên giá trị trong công cuộc xây dựng và bảo vệ Tổ quốc hiện nay.", ans: true, exp: "Đúng. Cả 3 bài học đều có giá trị thực tiễn sâu sắc ngày nay." },
+              { text: "Nguyên nhân khách quan là yếu tố duy nhất quyết định thắng lợi của Cách mạng tháng Tám năm 1945.", ans: false, exp: "Sai. Nguyên nhân chủ quan (sự lãnh đạo của Đảng, đoàn kết toàn dân, chuẩn bị 15 năm) mới là yếu tố quyết định." }
+            ]
+          }
+        ],
+        sa: [
+          { q: "Đảng Cộng sản Đông Dương đã có quá trình chuẩn bị lực lượng liên tục trong suốt bao nhiêu năm trước Cách mạng tháng Tám năm 1945?", ans: "15", exp: "Đảng đã chuẩn bị lực lượng liên tục trong suốt 15 năm (1930 – 1945)." },
+          { q: "Cách mạng tháng Tám năm 1945 đã lật đổ ách cai trị của thực dân Pháp kéo dài hơn bao nhiêu năm?", ans: "80", exp: "Lật đổ ách cai trị của thực dân Pháp trong hơn 80 năm." },
+          { q: "Cách mạng tháng Tám năm 1945 đã chấm dứt thời kì quân chủ ở Việt Nam tồn tại hơn bao nhiêu năm?", ans: "1000", exp: "Chấm dứt thời kì quân chủ hơn 1000 năm ở Việt Nam." },
+          { q: "Theo SGK Lịch sử 12, Cách mạng tháng Tám năm 1945 để lại mấy bài học kinh nghiệm cơ bản?", ans: "3", exp: "Gồm 3 bài học: sự lãnh đạo của Đảng; đại đoàn kết dân tộc; nắm bắt thời cơ." }
+        ]
+      }
+    ];
+
+    // Trạng thái hiện tại của từng mục (sau khi trộn)
+    const sectionState = {};
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3200);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      QUIZ_DATA.forEach(sec => {
+        const saved = localStorage.getItem(`su12_bai6_score_${sec.id}`);
+        const progEl = document.getElementById(`prog-${sec.id}`);
+        const scoreEl = document.getElementById(`score-${sec.id}`);
+        if (saved !== null) {
+          progEl.classList.add("done");
+          scoreEl.textContent = `${saved} / 10 đ`;
+        }
+      });
+      const savedExam = localStorage.getItem("su12_bai6_score_exam");
+      if (savedExam !== null) {
+        document.getElementById("prog-exam").classList.add("done");
+        document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (Fisher-Yates) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (12 TN = 6,0đ + 2 Đ/S = 4,0đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // 1. Phần I (12 câu * 0.5 = 6.0 điểm)
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // 2. Phần II (2 câu * max 2.0đ = 4.0đ; quy tắc 0 - 0.2 - 0.5 - 1.0 - 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      localStorage.setItem(`su12_bai6_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (40 PHÚT • 24 TN + 4 Đ/S) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 40 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 40 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 8 câu từ mỗi mục × 3 mục = 24 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 8).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Rút 4 câu Đúng/Sai đảm bảo đủ cả 3 mục (1 câu mỗi mục + 1 câu ngẫu nhiên từ 3 câu còn lại)
+      const pickedTf = [];
+      const remainingTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffledTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shuffledTf[0]));
+        remainingTf.push(cloneTf(shuffledTf[1]));
+      });
+      pickedTf.push(shuffleArray(remainingTf)[0]);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: shuffleArray(pickedTf),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 40 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 24 câu * 0.25 = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      localStorage.setItem("su12_bai6_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      const elapsed = 40 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 6 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng và Đúng/Sai để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại trục thời gian tháng 8 – 1945 rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 6: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (40p)",
+        section: "Kiểm tra chung (40p)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (40 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

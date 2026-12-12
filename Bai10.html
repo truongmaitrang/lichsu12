@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay – Lịch sử 12</title>
+  <!-- Tải Tailwind CSS và phông chữ Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1f2937;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      max-width: 840px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    input[type="radio"] {
+      accent-color: #b91c1c;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="pb-16 antialiased">
+
+  <!-- =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+  ========================================================== -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a href="index.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold bg-red-700 text-white hover:bg-red-800 transition">
+          ← Trang chủ
+        </a>
+        <a href="#muc1" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-300 transition">Mục 1</a>
+        <a href="#muc2" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition">Mục 2</a>
+        <a href="#muc3" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition">Mục 3</a>
+        <a href="#kiemtrachung" class="px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[#0f294a] text-white hover:bg-blue-900 transition">📝 Kiểm tra chung</a>
+        <a href="#tongket" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">Bảng tổng kết</a>
+      </div>
+
+      <!-- Cụm nút điều chỉnh cỡ chữ -->
+      <div class="flex items-center gap-1" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" onclick="changeFont(-0.1)" title="Giảm cỡ chữ" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800">A-</button>
+        <button type="button" onclick="resetFont()" title="Cỡ chữ mặc định" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800">A</button>
+        <button type="button" onclick="changeFont(0.1)" title="Tăng cỡ chữ" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Thông báo nổi (thay thế hoàn toàn alert) -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-xl shadow-lg font-semibold text-sm text-center transition-all"></div>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4">
+
+    <!-- =========================================================
+         BANNER TIÊU ĐỀ
+    ========================================================== -->
+    <header class="rounded-2xl p-5 sm:p-6 mb-5 text-white shadow-lg bg-gradient-to-br from-[#991b1b] via-[#b91c1c] to-[#d97706]">
+      <div class="inline-block bg-white/20 border border-white/30 px-3 py-1 rounded-full text-xs font-bold tracking-wide mb-2">
+        LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 4 (TRANG 61 – 64)
+      </div>
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-2">
+        BÀI 10: KHÁI QUÁT VỀ CÔNG CUỘC ĐỔI MỚI TỪ NĂM 1986 ĐẾN NAY
+      </h1>
+      <p class="text-sm sm:text-base text-red-50/95">
+        Tóm tắt lý thuyết kèm 4 sơ đồ tư duy SVG phóng to, luyện tập theo từng mục (12 TN + 2 Đ/S) và Bài kiểm tra chung 40 phút chuẩn đề thi tốt nghiệp THPT từ năm 2025 (24 TN + 4 Đ/S).
+      </p>
+    </header>
+
+    <!-- =========================================================
+         KHUNG THÔNG TIN HỌC SINH & TIẾN ĐỘ LÀM BÀI (4 Ô)
+    ========================================================== -->
+    <section id="studentCard" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 shadow-sm scroll-mt-20">
+      <h2 class="text-lg font-extrabold text-[#991b1b] mb-3 flex items-center gap-2">
+        <span>👤</span> Thông tin học sinh &amp; Tiến độ làm bài
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_170px_auto] gap-3 items-end">
+        <div>
+          <label for="studentName" class="block text-sm font-semibold text-slate-600 mb-1">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-600 focus:ring-2 focus:ring-red-200 outline-none text-base" />
+        </div>
+        <div>
+          <label for="studentClass" class="block text-sm font-semibold text-slate-600 mb-1">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-600 focus:ring-2 focus:ring-red-200 outline-none text-base" />
+        </div>
+        <button type="button" onclick="saveStudentInfo(true)"
+          class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 active:scale-95 text-white font-bold text-base transition">
+          Lưu thông tin
+        </button>
+      </div>
+      <div id="saveStatus" class="text-sm font-semibold mt-2 min-h-[1.25rem] text-emerald-700"></div>
+
+      <!-- Lưới tiến độ 4 ô -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+        <a href="#muc1" id="prog-muc1" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-red-300 transition">
+          <span class="text-sm font-semibold text-slate-700"><strong>Mục 1:</strong> Khởi đầu Đổi mới (1986–1995)</span>
+          <span id="score-muc1" class="text-sm font-extrabold text-red-700 shrink-0 ml-2">Chưa làm</span>
+        </a>
+        <a href="#muc2" id="prog-muc2" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-300 transition">
+          <span class="text-sm font-semibold text-slate-700"><strong>Mục 2:</strong> Đẩy mạnh CNH–HĐH (1996–2006)</span>
+          <span id="score-muc2" class="text-sm font-extrabold text-amber-700 shrink-0 ml-2">Chưa làm</span>
+        </a>
+        <a href="#muc3" id="prog-muc3" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-blue-300 transition">
+          <span class="text-sm font-semibold text-slate-700"><strong>Mục 3:</strong> Hội nhập sâu rộng (2006–nay)</span>
+          <span id="score-muc3" class="text-sm font-extrabold text-blue-700 shrink-0 ml-2">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" id="prog-exam" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-blue-300 bg-blue-50 hover:border-blue-500 transition">
+          <span class="text-sm font-bold text-[#0f294a]">📝 Kiểm tra chung (24 TN + 4 Đ/S)</span>
+          <span id="score-exam" class="text-sm font-extrabold text-blue-800 shrink-0 ml-2">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SƠ ĐỒ 1: TRỤC THỜI GIAN TỔNG QUAN 3 GIAI ĐOẠN (SVG)
+    ========================================================== -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
+      <h2 class="text-lg font-extrabold text-[#991b1b] mb-3 flex items-center gap-2">
+        <span>🗺️</span> Nhìn nhanh toàn bài: Trục thời gian 3 giai đoạn Công cuộc Đổi mới
+      </h2>
+      <div class="border border-slate-200 rounded-xl p-3 bg-white">
+        <svg id="svg-overview" class="diagram-svg" viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg"
+          onclick="openZoom('svg-overview', 'Trục thời gian 3 giai đoạn Công cuộc Đổi mới (1986 – nay)')">
+          <rect x="0" y="0" width="820" height="235" rx="12" fill="#fffaf5" />
+          <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#991b1b">
+            TRỤC THỜI GIAN CÔNG CUỘC ĐỔI MỚI Ở VIỆT NAM (1986 – NAY)
+          </text>
+
+          <line x1="55" y1="88" x2="758" y2="88" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+          <polygon points="758,80 780,88 758,96" fill="#dc2626" />
+
+          <!-- Mốc 1: Đại hội VI -->
+          <circle cx="150" cy="88" r="14" fill="#b91c1c" stroke="#ffffff" stroke-width="3" />
+          <text x="150" y="63" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">ĐẠI HỘI VI (1986)</text>
+          <rect x="30" y="114" width="240" height="102" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2" />
+          <text x="150" y="136" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">1986 – 1995: KHỞI ĐẦU</text>
+          <text x="150" y="159" text-anchor="middle" font-size="12" fill="#1f2937">• Trọng tâm: Đổi mới kinh tế</text>
+          <text x="150" y="179" text-anchor="middle" font-size="12" fill="#1f2937">• Xoá bao cấp, 3 CT kinh tế lớn</text>
+          <text x="150" y="199" text-anchor="middle" font-size="12" fill="#1f2937">• Đối ngoại: Đa phương, đa dạng</text>
+
+          <!-- Mốc 2: Đại hội VIII -->
+          <circle cx="410" cy="88" r="14" fill="#d97706" stroke="#ffffff" stroke-width="3" />
+          <text x="410" y="63" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">ĐẠI HỘI VIII (1996)</text>
+          <rect x="290" y="114" width="240" height="102" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="2" />
+          <text x="410" y="136" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">1996 – 2006: ĐẨY MẠNH CNH–HĐH</text>
+          <text x="410" y="159" text-anchor="middle" font-size="12" fill="#1f2937">• Kinh tế thị trường, kinh tế mở</text>
+          <text x="410" y="179" text-anchor="middle" font-size="12" fill="#1f2937">• Văn hoá tiên tiến, đậm đà bản sắc</text>
+          <text x="410" y="199" text-anchor="middle" font-size="12" fill="#1f2937">• Hội nhập kinh tế QT &amp; khu vực</text>
+
+          <!-- Mốc 3: Đại hội X -->
+          <circle cx="670" cy="88" r="14" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" />
+          <text x="670" y="63" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">ĐẠI HỘI X (2006)</text>
+          <rect x="550" y="114" width="240" height="102" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" />
+          <text x="670" y="136" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e40af">2006 – NAY: HỘI NHẬP SÂU RỘNG</text>
+          <text x="670" y="159" text-anchor="middle" font-size="12" fill="#1f2937">• CNH–HĐH gắn kinh tế tri thức</text>
+          <text x="670" y="179" text-anchor="middle" font-size="12" fill="#1f2937">• Văn hoá là sức mạnh nội sinh</text>
+          <text x="670" y="199" text-anchor="middle" font-size="12" fill="#1f2937">• Hội nhập toàn diện, sâu rộng</text>
+        </svg>
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> 3 mốc Đại hội cách nhau đúng 10 năm: <strong>VI (1986) → VIII (1996) → X (2006)</strong>.</span>
+          <button type="button" onclick="openZoom('svg-overview', 'Trục thời gian 3 giai đoạn Công cuộc Đổi mới (1986 – nay)')"
+            class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs hover:bg-blue-100">
+            🔍 Phóng to sơ đồ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: GIAI ĐOẠN KHỞI ĐẦU CÔNG CUỘC ĐỔI MỚI (1986 – 1995)
+    ========================================================== -->
+    <section id="muc1" class="mb-8 scroll-mt-20">
+      <div class="rounded-t-2xl px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#991b1b] to-[#dc2626] text-white font-extrabold text-base sm:text-lg">
+        1. Giai đoạn khởi đầu công cuộc Đổi mới (1986 – 1995)
+      </div>
+      <div class="bg-white border border-t-0 border-slate-200 rounded-b-2xl p-4 sm:p-5 shadow-sm">
+        <div class="bg-amber-50/70 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl p-4 mb-4">
+          <h3 class="font-extrabold text-amber-900 text-base mb-2">📌 Kiến thức trọng tâm (SGK trang 61 – 62)</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-800">
+            <li><strong>Bối cảnh / Nguyên nhân:</strong> Công cuộc Đổi mới ở Việt Nam được tiến hành xuất phát từ yêu cầu sống còn của sự nghiệp xây dựng chủ nghĩa xã hội, phát triển đất nước, đảm bảo đời sống nhân dân, đồng thời cũng phù hợp với xu thế chung của thời đại.</li>
+            <li><strong>Dấu mốc:</strong> Đường lối đổi mới toàn diện và đồng bộ đất nước được đề ra tại <strong>Đại hội đại biểu toàn quốc lần thứ VI (12 – 1986)</strong>, tiếp tục được bổ sung tại <strong>Đại hội đại biểu toàn quốc lần thứ VII (1991)</strong> của Đảng.</li>
+            <li><strong>Ý nghĩa giai đoạn:</strong> Tạo cơ sở để đất nước bước vào giai đoạn tiếp theo của sự nghiệp đổi mới toàn diện hơn.</li>
+          </ul>
+
+          <blockquote class="mt-3 bg-blue-50 border-l-4 border-blue-600 rounded-lg p-3 text-sm sm:text-base italic text-blue-950">
+            “Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà là làm cho mục tiêu ấy được thực hiện có hiệu quả bằng những quan niệm đúng đắn về chủ nghĩa xã hội, những hình thức, bước đi và biện pháp thích hợp.”
+            <footer class="not-italic text-xs font-bold text-blue-700 mt-1.5">— Tư liệu 1 (Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 49, NXB Chính trị quốc gia, 2006, tr. 968)</footer>
+          </blockquote>
+
+          <div class="mt-3 bg-emerald-50 border border-dashed border-emerald-400 rounded-xl p-3 text-sm text-slate-800">
+            <strong class="text-emerald-800">🔑 Từ khóa dễ nhớ Mục 1:</strong> Đại hội VI (12-1986) • Đại hội VII (1991) • <strong>Trọng tâm kinh tế</strong> • Xoá bao cấp → cơ chế thị trường có quản lí • <strong>3 chương trình kinh tế lớn</strong> (Lương thực – Thực phẩm, Hàng tiêu dùng, Hàng xuất khẩu) • KH–CN, GD–ĐT là quốc sách hàng đầu • Chính trị <strong>tích cực, vững chắc</strong> • Đối ngoại <strong>đa phương hoá, đa dạng hoá</strong>.
+          </div>
+        </div>
+
+        <!-- Bảng 1 SGK -->
+        <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200 mb-4">
+          <table class="w-full min-w-[540px] border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-red-50 text-red-900">
+                <th class="text-left p-3 border-b-2 border-red-200 border-r border-slate-200 w-1/2">Trọng tâm là đổi mới về kinh tế</th>
+                <th class="text-left p-3 border-b-2 border-red-200 w-1/2">Đổi mới toàn diện và đồng bộ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border-r border-slate-200 align-top space-y-1.5">
+                  <p>• Kiên quyết <strong>xoá bỏ cơ chế quản lí kinh tế tập trung quan liêu, bao cấp</strong>, hình thành cơ chế thị trường có sự quản lí của Nhà nước.</p>
+                  <p>• Phát triển <strong>kinh tế hàng hoá xã hội chủ nghĩa</strong>.</p>
+                  <p>• Xây dựng và tổ chức thực hiện <strong>Ba chương trình kinh tế lớn</strong> gồm: Lương thực – Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.</p>
+                  <p>• Đẩy lùi và kiểm soát lạm phát, ổn định và nâng cao hiệu quả của nền kinh tế – xã hội, phấn đấu bắt đầu có tích luỹ nội bộ từ nền kinh tế, từng bước đưa Việt Nam <strong>ra khỏi tình trạng khủng hoảng</strong>.</p>
+                </td>
+                <td class="p-3 align-top space-y-1.5">
+                  <p>• Đổi mới kinh tế gắn liền với đổi mới chính trị, văn hoá – xã hội, chú trọng nhân tố con người. Xác định <strong>khoa học và công nghệ, giáo dục và đào tạo là quốc sách hàng đầu</strong>.</p>
+                  <p>• Đổi mới chính trị phải được tiến hành <strong>tích cực và vững chắc</strong>. Đổi mới nội dung, phương thức hoạt động của hệ thống chính trị theo hướng vừa phát huy quyền làm chủ của người dân, vừa phát huy quyền lực của cơ quan Nhà nước.</p>
+                  <p>• Kết hợp sức mạnh dân tộc và sức mạnh thời đại, tham gia phân công lao động quốc tế; thực hiện <strong>đa phương hoá, đa dạng hoá</strong> quan hệ đối ngoại <em>“Việt Nam muốn làm bạn với tất cả các nước trong cộng đồng thế giới, phấn đấu vì hoà bình, độc lập và phát triển”</em>.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ 2: SVG Mục 1 -->
+        <div class="border border-slate-200 rounded-xl p-3 bg-white mb-5">
+          <svg id="svg-muc1" class="diagram-svg" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg"
+            onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Khởi đầu công cuộc Đổi mới (1986 – 1995)')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff" />
+            <rect x="220" y="14" width="380" height="44" rx="10" fill="#b91c1c" />
+            <text x="410" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">KHỞI ĐẦU ĐỔI MỚI (1986 – 1995)</text>
+
+            <line x1="320" y1="58" x2="205" y2="90" stroke="#b91c1c" stroke-width="2.5" />
+            <line x1="500" y1="58" x2="615" y2="90" stroke="#d97706" stroke-width="2.5" />
+
+            <rect x="20" y="90" width="375" height="154" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+            <text x="207" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">TRỌNG TÂM: ĐỔI MỚI KINH TẾ</text>
+            <text x="36" y="142" font-size="12.5" fill="#1f2937">1. Xoá bao cấp → Cơ chế thị trường có quản lí</text>
+            <text x="36" y="166" font-size="12.5" fill="#1f2937">2. Phát triển kinh tế hàng hoá XHCN</text>
+            <text x="36" y="190" font-size="12.5" fill="#1f2937">3. 3 chương trình: Lương thực, Tiêu dùng, Xuất khẩu</text>
+            <text x="36" y="214" font-size="12.5" fill="#1f2937">4. Đẩy lùi lạm phát → Từng bước thoát khủng hoảng</text>
+
+            <rect x="425" y="90" width="375" height="154" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+            <text x="612" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">ĐỔI MỚI TOÀN DIỆN, ĐỒNG BỘ</text>
+            <text x="441" y="142" font-size="12.5" fill="#1f2937">• Quốc sách hàng đầu: KH–CN và GD–ĐT</text>
+            <text x="441" y="166" font-size="12.5" fill="#1f2937">• Chính trị: Đổi mới tích cực và vững chắc</text>
+            <text x="441" y="190" font-size="12.5" fill="#1f2937">• Đối ngoại: Đa phương hoá, đa dạng hoá</text>
+            <text x="441" y="214" font-size="12.5" fill="#1f2937">• Phương châm: “Muốn làm bạn với tất cả các nước”</text>
+          </svg>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Sơ đồ tóm tắt Mục 1 (chạm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Khởi đầu công cuộc Đổi mới (1986 – 1995)')"
+              class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs hover:bg-blue-100">
+              🔍 Phóng to sơ đồ
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: GIAI ĐOẠN ĐẨY MẠNH CNH, HĐH (1996 – 2006)
+    ========================================================== -->
+    <section id="muc2" class="mb-8 scroll-mt-20">
+      <div class="rounded-t-2xl px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#b45309] to-[#d97706] text-white font-extrabold text-base sm:text-lg">
+        2. Giai đoạn đẩy mạnh công nghiệp hoá, hiện đại hoá, hội nhập kinh tế quốc tế (1996 – 2006)
+      </div>
+      <div class="bg-white border border-t-0 border-slate-200 rounded-b-2xl p-4 sm:p-5 shadow-sm">
+        <div class="bg-amber-50/70 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl p-4 mb-4">
+          <h3 class="font-extrabold text-amber-900 text-base mb-2">📌 Kiến thức trọng tâm (SGK trang 62 – 63)</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-800">
+            <li><strong>Dấu mốc:</strong> <strong>Đại hội đại biểu toàn quốc lần thứ VIII (năm 1996)</strong> của Đảng xác định Việt Nam chuyển sang thời kì mới: <strong>đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước</strong>.</li>
+            <li><strong>Ý nghĩa chặng đường 1986 – 2006:</strong> Tạo nền tảng cho Việt Nam đẩy mạnh công nghiệp hoá – hiện đại hoá và hội nhập quốc tế sâu rộng trong giai đoạn tiếp theo.</li>
+          </ul>
+
+          <blockquote class="mt-3 bg-blue-50 border-l-4 border-blue-600 rounded-lg p-3 text-sm sm:text-base italic text-blue-950">
+            “Mục tiêu của công nghiệp hoá, hiện đại hoá là xây dựng nước ta thành một nước công nghiệp có cơ sở vật chất – kĩ thuật hiện đại, cơ cấu kinh tế hợp lí, quan hệ sản xuất tiến bộ, phù hợp với trình độ phát triển của lực lượng sản xuất, đời sống vật chất tinh thần cao, quốc phòng, an ninh vững chắc, dân giàu, nước mạnh, xã hội công bằng, văn minh.”
+            <footer class="not-italic text-xs font-bold text-blue-700 mt-1.5">— Tư liệu 2 (Đảng Cộng sản Việt Nam, Văn kiện Đại hội đại biểu toàn quốc lần thứ VIII, NXB Chính trị quốc gia, 2000, tr. 80)</footer>
+          </blockquote>
+
+          <div class="mt-3 bg-emerald-50 border border-dashed border-emerald-400 rounded-xl p-3 text-sm text-slate-800">
+            <strong class="text-emerald-800">🔑 Từ khóa dễ nhớ Mục 2:</strong> Đại hội VIII (1996) • <strong>Đẩy mạnh CNH, HĐH</strong> • Kinh tế thị trường định hướng XHCN, <strong>nền kinh tế mở</strong> • <strong>Nhà nước pháp quyền XHCN</strong> • Văn hoá <strong>tiên tiến, đậm đà bản sắc dân tộc</strong> (nền tảng tinh thần, mục tiêu, động lực) • Đối ngoại: <strong>“Hội nhập kinh tế quốc tế và khu vực”</strong>.
+          </div>
+        </div>
+
+        <!-- Bảng 2 SGK -->
+        <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200 mb-4">
+          <table class="w-full min-w-[600px] border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-amber-50 text-amber-900">
+                <th class="text-left p-3 border-b-2 border-amber-200 border-r border-slate-200 w-1/3">Về kinh tế</th>
+                <th class="text-left p-3 border-b-2 border-amber-200 border-r border-slate-200 w-[42%]">Về chính trị, văn hoá – xã hội, an ninh – quốc phòng</th>
+                <th class="text-left p-3 border-b-2 border-amber-200 w-1/4">Về đối ngoại</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border-r border-slate-200 align-top space-y-1.5">
+                  <p>• Đẩy mạnh <strong>công nghiệp hoá, hiện đại hoá</strong> đất nước.</p>
+                  <p>• Tiếp tục phát triển <strong>kinh tế thị trường định hướng xã hội chủ nghĩa</strong>.</p>
+                  <p>• Tăng cường đầu tư xây dựng nhiều công trình lớn về <strong>kết cấu hạ tầng</strong>, tăng cường tiềm lực về cơ sở – vật chất, công nghệ cho nền kinh tế.</p>
+                  <p>• Xây dựng <strong>nền kinh tế mở</strong>, hội nhập với khu vực và thế giới.</p>
+                </td>
+                <td class="p-3 border-r border-slate-200 align-top space-y-1.5">
+                  <p>• Đẩy mạnh cải cách tổ chức và hoạt động của <strong>Nhà nước pháp quyền xã hội chủ nghĩa</strong>, phát huy dân chủ, tăng cường pháp chế.</p>
+                  <p>• Nhấn mạnh phát triển giáo dục – đào tạo và khoa học – công nghệ là <strong>quốc sách hàng đầu</strong>.</p>
+                  <p>• Xây dựng và phát triển nền <strong>văn hoá tiên tiến, đậm đà bản sắc dân tộc</strong>. Coi văn hoá là nền tảng tinh thần của xã hội, vừa là mục tiêu, vừa là động lực thúc đẩy phát triển KT–XH.</p>
+                  <p>• Mở rộng giải quyết các vấn đề xã hội như tạo thêm việc làm, <strong>xoá đói, giảm nghèo</strong>...</p>
+                  <p>• Xây dựng và tăng cường <strong>an ninh – quốc phòng</strong>.</p>
+                </td>
+                <td class="p-3 align-top">
+                  <p>• Đặt trọng tâm chủ trương <strong>“hội nhập kinh tế quốc tế và khu vực”</strong> nhằm mục tiêu phục vụ sự nghiệp phát triển của đất nước.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ 3: SVG Mục 2 -->
+        <div class="border border-slate-200 rounded-xl p-3 bg-white mb-5">
+          <svg id="svg-muc2" class="diagram-svg" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg"
+            onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Đẩy mạnh CNH – HĐH, hội nhập kinh tế quốc tế (1996 – 2006)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff" />
+            <rect x="190" y="14" width="440" height="44" rx="10" fill="#b45309" />
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">ĐẨY MẠNH CNH – HĐH (1996 – 2006) • ĐẠI HỘI VIII</text>
+
+            <line x1="300" y1="58" x2="145" y2="90" stroke="#b45309" stroke-width="2.5" />
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#b45309" stroke-width="2.5" />
+            <line x1="520" y1="58" x2="675" y2="90" stroke="#b45309" stroke-width="2.5" />
+
+            <rect x="18" y="90" width="254" height="160" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+            <text x="145" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">1. KINH TẾ</text>
+            <text x="30" y="142" font-size="12" fill="#1f2937">• Đẩy mạnh CNH, HĐH</text>
+            <text x="30" y="166" font-size="12" fill="#1f2937">• KT thị trường định hướng XHCN</text>
+            <text x="30" y="190" font-size="12" fill="#1f2937">• Đầu tư mạnh kết cấu hạ tầng</text>
+            <text x="30" y="214" font-size="12" fill="#1f2937">• Xây dựng nền kinh tế mở</text>
+
+            <rect x="283" y="90" width="254" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" />
+            <text x="410" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">2. CHÍNH TRỊ – VH – XH</text>
+            <text x="295" y="140" font-size="12" fill="#1f2937">• Nhà nước pháp quyền XHCN</text>
+            <text x="295" y="164" font-size="12" fill="#1f2937">• GD–ĐT, KH–CN: Quốc sách</text>
+            <text x="295" y="188" font-size="12" fill="#1f2937">• VH tiên tiến, đậm đà bản sắc</text>
+            <text x="295" y="212" font-size="12" fill="#1f2937">• Tạo việc làm, xoá đói giảm nghèo</text>
+            <text x="295" y="236" font-size="12" fill="#1f2937">• Tăng cường an ninh – quốc phòng</text>
+
+            <rect x="548" y="90" width="254" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="675" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">3. ĐỐI NGOẠI</text>
+            <text x="560" y="148" font-size="12.5" font-weight="bold" fill="#1e3a8a">Trọng tâm chủ trương:</text>
+            <text x="560" y="176" font-size="12.5" fill="#1f2937">“Hội nhập kinh tế quốc tế</text>
+            <text x="560" y="198" font-size="12.5" fill="#1f2937">và khu vực”</text>
+            <text x="560" y="226" font-size="12" fill="#4b5563">→ Phục vụ phát triển đất nước</text>
+          </svg>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Sơ đồ tóm tắt Mục 2 (chạm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Đẩy mạnh CNH – HĐH, hội nhập kinh tế quốc tế (1996 – 2006)')"
+              class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs hover:bg-blue-100">
+              🔍 Phóng to sơ đồ
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: GIAI ĐOẠN HỘI NHẬP QUỐC TẾ SÂU RỘNG (2006 – NAY)
+    ========================================================== -->
+    <section id="muc3" class="mb-8 scroll-mt-20">
+      <div class="rounded-t-2xl px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#1e40af] to-[#2563eb] text-white font-extrabold text-base sm:text-lg">
+        3. Giai đoạn tiếp tục đẩy mạnh công nghiệp hoá, hiện đại hoá, hội nhập quốc tế sâu rộng (2006 – nay)
+      </div>
+      <div class="bg-white border border-t-0 border-slate-200 rounded-b-2xl p-4 sm:p-5 shadow-sm">
+        <div class="bg-blue-50/60 border border-blue-200 border-l-4 border-l-blue-600 rounded-xl p-4 mb-4">
+          <h3 class="font-extrabold text-blue-900 text-base mb-2">📌 Kiến thức trọng tâm (SGK trang 64)</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-800">
+            <li><strong>Dấu mốc:</strong> <strong>Đại hội đại biểu toàn quốc lần thứ X (2006)</strong> của Đảng chủ trương: <em>đẩy mạnh toàn diện công cuộc Đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển</em>.</li>
+            <li><strong>Bước phát triển mới:</strong> Từ năm 2006 đến nay, Việt Nam thực hiện chủ trương đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với <strong>kinh tế tri thức</strong> và <strong>hội nhập quốc tế toàn diện, sâu rộng</strong>.</li>
+          </ul>
+
+          <div class="mt-3 bg-emerald-50 border border-dashed border-emerald-400 rounded-xl p-3 text-sm text-slate-800">
+            <strong class="text-emerald-800">🔑 Từ khóa dễ nhớ Mục 3:</strong> Đại hội X (2006) • Hoàn thiện thể chế • CNH–HĐH gắn <strong>kinh tế tri thức</strong> • Hệ thống chính trị <strong>trong sạch, vững mạnh</strong> • Văn hoá là <strong>sức mạnh nội sinh</strong> • <strong>Chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng</strong> (hội nhập kinh tế là trọng tâm).
+          </div>
+        </div>
+
+        <!-- Bảng 3 SGK -->
+        <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200 mb-4">
+          <table class="w-full min-w-[600px] border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-blue-50 text-blue-900">
+                <th class="text-left p-3 border-b-2 border-blue-200 border-r border-slate-200 w-[32%]">Về kinh tế</th>
+                <th class="text-left p-3 border-b-2 border-blue-200 border-r border-slate-200 w-[38%]">Về chính trị, văn hoá – xã hội, an ninh – quốc phòng</th>
+                <th class="text-left p-3 border-b-2 border-blue-200 w-[30%]">Về đối ngoại</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border-r border-slate-200 align-top space-y-1.5">
+                  <p>• Tiếp tục <strong>hoàn thiện thể chế kinh tế thị trường</strong> định hướng xã hội chủ nghĩa.</p>
+                  <p>• Đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển <strong>kinh tế tri thức</strong>.</p>
+                  <p>• Phấn đấu đưa Việt Nam trở thành nước đang phát triển, có nền công nghiệp theo hướng hiện đại.</p>
+                </td>
+                <td class="p-3 border-r border-slate-200 align-top space-y-1.5">
+                  <p>• Tăng cường xây dựng hệ thống chính trị <strong>trong sạch, vững mạnh</strong>.</p>
+                  <p>• Thực hiện <strong>tiến bộ và công bằng xã hội</strong>.</p>
+                  <p>• Phát triển con người toàn diện và xây dựng nền văn hoá Việt Nam tiên tiến, đậm đà bản sắc dân tộc để văn hoá thực sự trở thành <strong>sức mạnh nội sinh</strong>, động lực phát triển đất nước và bảo vệ Tổ quốc.</p>
+                  <p>• Xây dựng và bảo vệ vững chắc Tổ quốc, giữ vững môi trường hoà bình, ổn định.</p>
+                </td>
+                <td class="p-3 align-top space-y-1.5">
+                  <p>• Chuyển từ <em>“hội nhập kinh tế quốc tế”</em> sang <strong>“chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng”</strong>, mở rộng phạm vi, lĩnh vực và tính chất của hội nhập.</p>
+                  <p>• Thực hiện chiến lược hội nhập quốc tế toàn diện trên các lĩnh vực kinh tế, chính trị, an ninh – quốc phòng, văn hoá – xã hội, trong đó <strong>hội nhập kinh tế là trọng tâm</strong>.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ 4: SVG Mục 3 -->
+        <div class="border border-slate-200 rounded-xl p-3 bg-white mb-5">
+          <svg id="svg-muc3" class="diagram-svg" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg"
+            onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Tiếp tục đẩy mạnh CNH – HĐH, hội nhập quốc tế sâu rộng (2006 – nay)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff" />
+            <rect x="160" y="14" width="500" height="44" rx="10" fill="#1d4ed8" />
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">HỘI NHẬP QUỐC TẾ SÂU RỘNG (2006 – NAY) • ĐẠI HỘI X</text>
+
+            <line x1="300" y1="58" x2="145" y2="90" stroke="#1d4ed8" stroke-width="2.5" />
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#1d4ed8" stroke-width="2.5" />
+            <line x1="520" y1="58" x2="675" y2="90" stroke="#1d4ed8" stroke-width="2.5" />
+
+            <rect x="18" y="90" width="254" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <text x="145" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e40af">1. KINH TẾ</text>
+            <text x="30" y="142" font-size="12" fill="#1f2937">• Hoàn thiện thể chế KTTT</text>
+            <text x="30" y="164" font-size="12" fill="#1f2937">  định hướng XHCN</text>
+            <text x="30" y="192" font-size="12" font-weight="bold" fill="#1d4ed8">• CNH–HĐH + Kinh tế tri thức</text>
+            <text x="30" y="220" font-size="12" fill="#1f2937">• Nước đang phát triển, công</text>
+            <text x="30" y="238" font-size="12" fill="#1f2937">  nghiệp theo hướng hiện đại</text>
+
+            <rect x="283" y="90" width="254" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" />
+            <text x="410" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">2. CHÍNH TRỊ – VH – XH</text>
+            <text x="295" y="142" font-size="12" fill="#1f2937">• Hệ thống CT trong sạch, vững</text>
+            <text x="295" y="166" font-size="12" fill="#1f2937">• Tiến bộ &amp; công bằng xã hội</text>
+            <text x="295" y="190" font-size="12" font-weight="bold" fill="#15803d">• Văn hoá = Sức mạnh nội sinh</text>
+            <text x="295" y="214" font-size="12" fill="#1f2937">• Phát triển con người toàn diện</text>
+            <text x="295" y="238" font-size="12" fill="#1f2937">• Bảo vệ vững chắc Tổ quốc</text>
+
+            <rect x="548" y="90" width="254" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+            <text x="675" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">3. ĐỐI NGOẠI</text>
+            <text x="560" y="142" font-size="12" font-weight="bold" fill="#991b1b">Chủ động, tích cực hội nhập</text>
+            <text x="560" y="162" font-size="12" font-weight="bold" fill="#991b1b">quốc tế toàn diện, sâu rộng:</text>
+            <text x="560" y="188" font-size="12" fill="#1f2937">• Kinh tế (trọng tâm)</text>
+            <text x="560" y="210" font-size="12" fill="#1f2937">• Chính trị, AN – QP</text>
+            <text x="560" y="232" font-size="12" fill="#1f2937">• Văn hoá – Xã hội</text>
+          </svg>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Sơ đồ tóm tắt Mục 3 (chạm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Tiếp tục đẩy mạnh CNH – HĐH, hội nhập quốc tế sâu rộng (2006 – nay)')"
+              class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs hover:bg-blue-100">
+              🔍 Phóng to sơ đồ
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (CHUẨN ĐỀ TỐT NGHIỆP THPT 2025)
+    ========================================================== -->
+    <section id="kiemtrachung" class="mb-8 scroll-mt-20">
+      <div class="rounded-t-2xl px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#0f294a] via-[#1e3a8a] to-[#991b1b] text-white font-extrabold text-base sm:text-lg flex flex-wrap items-center justify-between gap-2">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 10 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT 2025)</span>
+        <span id="examTimer" class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-amber-200 text-sm font-extrabold">⏱️ 40:00</span>
+      </div>
+      <div class="bg-white border border-t-0 border-slate-200 rounded-b-2xl p-4 sm:p-5 shadow-sm">
+        <div class="bg-blue-50 border border-blue-200 border-l-4 border-l-[#0f294a] rounded-xl p-4 mb-4 text-sm sm:text-base text-slate-800">
+          <p class="font-extrabold text-[#0f294a] mb-1">📌 Cấu trúc chuẩn Bộ GD&amp;ĐT (28 câu = 10,0 điểm • Thời gian: 40 phút):</p>
+          <p>• <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>8 câu Mục 1 + 8 câu Mục 2 + 8 câu Mục 3</strong>, 0,25 điểm/câu.</p>
+          <p>• <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Rút ngẫu nhiên 4 câu có tư liệu đảm bảo đủ cả 3 mục; chấm chuẩn Bộ GD&amp;ĐT 2025: 1 ý đúng = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.</p>
+        </div>
+
+        <!-- Màn hình chờ trước khi bấm Bắt đầu -->
+        <div id="examStartScreen" class="text-center py-6 px-4 rounded-xl border-2 border-dashed border-blue-300 bg-slate-50">
+          <p class="text-slate-700 font-semibold mb-4">Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 40 phút.</p>
+          <button type="button" onclick="startExam()"
+            class="px-6 py-3 rounded-xl bg-[#0f294a] hover:bg-blue-900 active:scale-95 text-white font-extrabold text-base shadow-md transition">
+            ▶ Bắt đầu làm bài kiểm tra chung (40 phút)
+          </button>
+        </div>
+
+        <!-- Khung đề kiểm tra chung (ẩn cho đến khi bấm Bắt đầu) -->
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT SO SÁNH 3 GIAI ĐOẠN (#tongket)
+    ========================================================== -->
+    <section id="tongket" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm scroll-mt-20">
+      <h2 class="text-lg font-extrabold text-[#991b1b] mb-3 flex items-center gap-2">
+        <span>📊</span> Bảng tổng kết so sánh 3 giai đoạn Công cuộc Đổi mới (1986 – nay)
+      </h2>
+      <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full min-w-[640px] border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-red-50 text-red-900">
+              <th class="text-left p-3 border-b-2 border-red-200 border-r border-slate-200 w-[16%]">Tiêu chí</th>
+              <th class="text-left p-3 border-b-2 border-red-200 border-r border-slate-200 w-[28%]">1986 – 1995 (Khởi đầu)</th>
+              <th class="text-left p-3 border-b-2 border-red-200 border-r border-slate-200 w-[28%]">1996 – 2006 (Đẩy mạnh CNH–HĐH)</th>
+              <th class="text-left p-3 border-b-2 border-red-200 w-[28%]">2006 – nay (Hội nhập sâu rộng)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-bold border-r border-slate-200 bg-slate-50">Đại hội mở đầu</td>
+              <td class="p-3 border-r border-slate-200">Đại hội VI (1986), bổ sung tại Đại hội VII (1991)</td>
+              <td class="p-3 border-r border-slate-200">Đại hội VIII (1996)</td>
+              <td class="p-3">Đại hội X (2006)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold border-r border-slate-200 bg-slate-50">Kinh tế</td>
+              <td class="p-3 border-r border-slate-200">Trọng tâm kinh tế; xoá bao cấp; kinh tế hàng hoá XHCN; 3 chương trình kinh tế lớn; đẩy lùi lạm phát</td>
+              <td class="p-3 border-r border-slate-200">Đẩy mạnh CNH–HĐH; kinh tế thị trường định hướng XHCN; đầu tư hạ tầng; nền kinh tế mở</td>
+              <td class="p-3">Hoàn thiện thể chế KTTT định hướng XHCN; CNH–HĐH gắn với <strong>kinh tế tri thức</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold border-r border-slate-200 bg-slate-50">Chính trị – VH – XH</td>
+              <td class="p-3 border-r border-slate-200">Chính trị tích cực, vững chắc; KH–CN &amp; GD–ĐT là quốc sách hàng đầu</td>
+              <td class="p-3 border-r border-slate-200">Nhà nước pháp quyền XHCN; văn hoá tiên tiến, đậm đà bản sắc; xoá đói giảm nghèo</td>
+              <td class="p-3">Hệ thống chính trị trong sạch, vững mạnh; văn hoá là <strong>sức mạnh nội sinh</strong>; công bằng xã hội</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold border-r border-slate-200 bg-slate-50">Đối ngoại</td>
+              <td class="p-3 border-r border-slate-200">Đa phương hoá, đa dạng hoá; <em>“muốn làm bạn với tất cả các nước”</em></td>
+              <td class="p-3 border-r border-slate-200">Trọng tâm <strong>hội nhập kinh tế quốc tế và khu vực</strong></td>
+              <td class="p-3">Chủ động, tích cực <strong>hội nhập quốc tế toàn diện và sâu rộng</strong> (kinh tế là trọng tâm)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm text-slate-500 mt-6">
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 10 – Lịch sử 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT 2024 – 2025
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+  ========================================================== -->
+  <div id="zoomModal" onclick="if(event.target===this) closeZoom()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/85 items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <strong id="zoomTitle" class="text-sm sm:text-base text-slate-800">Sơ đồ minh họa</strong>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="zoomDiagram(-0.2)" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">➖ Thu nhỏ</button>
+          <button type="button" onclick="zoomDiagram(0)" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">100%</button>
+          <button type="button" onclick="zoomDiagram(0.2)" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300">➕ Phóng to</button>
+          <button type="button" onclick="closeZoom()" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-red-700 text-white hover:bg-red-800">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto p-4 bg-slate-50 text-center">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: NGÂN HÀNG 36 CÂU TN + 6 CÂU Đ/S CHUẨN ĐỀ 2024–2025
+  ========================================================== -->
+  <script>
+    // Cấu hình Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Sử 12 - Bài 10";
+    const LESSON_NAME = "Sử 12 - Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay";
+
+    // Ngân hàng câu hỏi 3 mục (36 câu Phần I + 6 câu Phần II chuẩn mức độ NB - TH - VD)
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (1986-1995)",
+        mcq: [
+          {
+            level: "Nhận biết",
+            q: "Đường lối đổi mới toàn diện và đồng bộ đất nước ở Việt Nam được chính thức đề ra tại Đại hội đại biểu toàn quốc nào của Đảng Cộng sản Việt Nam?",
+            opts: [
+              "Đại hội đại biểu toàn quốc lần thứ VI (12 – 1986).",
+              "Đại hội đại biểu toàn quốc lần thứ VII (1991).",
+              "Đại hội đại biểu toàn quốc lần thứ VIII (1996).",
+              "Đại hội đại biểu toàn quốc lần thứ X (2006)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đại hội VI (12 – 1986) mở đầu thời kì Đổi mới. Mẹo loại trừ: ĐH VII (1991) bổ sung đường lối; ĐH VIII (1996) đẩy mạnh CNH–HĐH; ĐH X (2006) hội nhập sâu rộng."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong giai đoạn khởi đầu công cuộc Đổi mới (1986 – 1995), đường lối đổi mới của Đại hội VI (1986) tiếp tục được bổ sung tại Đại hội nào?",
+            opts: [
+              "Đại hội đại biểu toàn quốc lần thứ VII (1991).",
+              "Đại hội đại biểu toàn quốc lần thứ VIII (1996).",
+              "Đại hội đại biểu toàn quốc lần thứ X (2006).",
+              "Đại hội đại biểu toàn quốc lần thứ III (1960)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Trong giai đoạn 1986 – 1995, đường lối Đổi mới đề ra tại ĐH VI (1986) và được bổ sung tại ĐH VII (1991)."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong giai đoạn 1986 – 1995, Đảng Cộng sản Việt Nam xác định trọng tâm của công cuộc Đổi mới là lĩnh vực nào?",
+            opts: [
+              "Đổi mới về kinh tế.",
+              "Đổi mới về hệ thống chính trị.",
+              "Đổi mới về văn hoá – xã hội.",
+              "Đổi mới về an ninh – quốc phòng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 1 SGK khẳng định: đổi mới toàn diện và đồng bộ nhưng trọng tâm là đổi mới về kinh tế."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong đường lối đổi mới kinh tế giai đoạn 1986 – 1995, Việt Nam kiên quyết xoá bỏ cơ chế quản lí kinh tế nào?",
+            opts: [
+              "Cơ chế tập trung quan liêu, bao cấp.",
+              "Cơ chế thị trường có sự quản lí của Nhà nước.",
+              "Cơ chế kinh tế hàng hoá xã hội chủ nghĩa.",
+              "Cơ chế kinh tế mở, hội nhập khu vực."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Kiên quyết xoá bỏ cơ chế tập trung quan liêu, bao cấp để hình thành cơ chế thị trường có sự quản lí của Nhà nước."
+          },
+          {
+            level: "Nhận biết",
+            q: "Ba chương trình kinh tế lớn được xây dựng và tổ chức thực hiện trong giai đoạn 1986 – 1995 là gì?",
+            opts: [
+              "Lương thực – Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.",
+              "Công nghiệp nặng, Giao thông vận tải và Hàng xuất khẩu.",
+              "Lương thực – Thực phẩm, Kinh tế tri thức và Hàng tiêu dùng.",
+              "Nông nghiệp công nghệ cao, Du lịch và Hàng xuất khẩu."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ khóa: 3 chương trình kinh tế lớn gồm Lương thực – Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu. Loại trừ 'Kinh tế tri thức' (thuộc giai đoạn 2006 – nay)."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong đường lối đổi mới toàn diện giai đoạn 1986 – 1995, những lĩnh vực nào được Đảng xác định là quốc sách hàng đầu?",
+            opts: [
+              "Khoa học và công nghệ, giáo dục và đào tạo.",
+              "Kinh tế đối ngoại và kết cấu hạ tầng.",
+              "Văn hoá truyền thống và an ninh – quốc phòng.",
+              "Kinh tế tri thức và chuyển đổi số."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đảng xác định khoa học và công nghệ, giáo dục và đào tạo là quốc sách hàng đầu."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Công cuộc Đổi mới ở Việt Nam từ năm 1986 được tiến hành xuất phát từ nguyên nhân cơ bản nào?",
+            opts: [
+              "Yêu cầu sống còn của sự nghiệp xây dựng CNXH, phát triển đất nước, đảm bảo đời sống nhân dân và phù hợp xu thế thời đại.",
+              "Yêu cầu bắt buộc của quá trình chuyển từ hội nhập kinh tế quốc tế sang hội nhập toàn diện, sâu rộng.",
+              "Đất nước đã ra khỏi khủng hoảng kinh tế – xã hội và bước vào thời kì đẩy mạnh công nghiệp hoá.",
+              "Tác động trực tiếp từ việc Việt Nam gia nhập Tổ chức Thương mại Thế giới (WTO)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đổi mới từ 1986 xuất phát từ yêu cầu sống còn bên trong và xu thế chung của thời đại. Các phương án nhiễu đều là sự kiện của các giai đoạn sau (1996–2006, 2006–nay)."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Nguyên tắc tiến hành đổi mới chính trị trong giai đoạn 1986 – 1995 được Đảng xác định như thế nào?",
+            opts: [
+              "Tiến hành tích cực và vững chắc, vừa phát huy quyền làm chủ của nhân dân vừa phát huy quyền lực của cơ quan Nhà nước.",
+              "Tiến hành nhanh chóng, đi trước đổi mới kinh tế một bước để tạo tiền đề thay đổi thể chế.",
+              "Tập trung cải cách Nhà nước pháp quyền XHCN và tăng cường pháp chế ngay từ năm 1986.",
+              "Tạm hoãn đổi mới chính trị để dồn toàn bộ nguồn lực thực hiện Ba chương trình kinh tế lớn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 1 SGK nêu rõ: Đổi mới chính trị phải tiến hành tích cực và vững chắc, vừa phát huy quyền làm chủ của người dân, vừa phát huy quyền lực của cơ quan Nhà nước."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Chủ trương đối ngoại nổi bật của Việt Nam trong giai đoạn 1986 – 1995 là gì?",
+            opts: [
+              "Đa phương hoá, đa dạng hoá quan hệ đối ngoại với phương châm muốn làm bạn với tất cả các nước vì hoà bình, độc lập và phát triển.",
+              "Đặt trọng tâm chủ trương 'hội nhập kinh tế quốc tế và khu vực' nhằm đẩy mạnh công nghiệp hoá.",
+              "Chuyển sang 'chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng' trên mọi lĩnh vực.",
+              "Chỉ ưu tiên mở rộng quan hệ hợp tác kinh tế với các nước trong hệ thống xã hội chủ nghĩa."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Phân biệt rõ 3 giai đoạn đối ngoại: 1986–1995 là đa phương hoá, đa dạng hoá; 1996–2006 là hội nhập kinh tế QT & KV; 2006–nay là hội nhập toàn diện, sâu rộng."
+          },
+          {
+            level: "Vận dụng",
+            q: "Quan điểm “Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa” trong Văn kiện Đảng giai đoạn 1986 – 1995 mang ý nghĩa cốt lõi nào?",
+            opts: [
+              "Kiên định mục tiêu độc lập dân tộc và CNXH, nhưng đổi mới tư duy, bước đi và biện pháp cho phù hợp thực tiễn.",
+              "Giữ nguyên cơ chế quản lí kinh tế cũ nhưng điều chỉnh lại chính sách đối ngoại cho phù hợp thời đại.",
+              "Chỉ thay đổi tên gọi của mô hình kinh tế mà không cần cải cách hệ thống chính trị.",
+              "Chuyển đổi hoàn toàn sang mô hình kinh tế thị trường tự do không có sự quản lí của Nhà nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Tư liệu 1 khẳng định: không đổi mục tiêu XHCN mà đổi mới quan niệm, hình thức, bước đi, biện pháp để thực hiện mục tiêu đó hiệu quả hơn."
+          },
+          {
+            level: "Vận dụng",
+            q: "Điểm khác biệt cốt lõi trong cơ chế quản lí kinh tế của Việt Nam từ năm 1986 so với thời kì trước Đổi mới là gì?",
+            opts: [
+              "Chuyển từ cơ chế tập trung quan liêu, bao cấp sang cơ chế thị trường có sự quản lí của Nhà nước.",
+              "Chuyển từ nền kinh tế thị trường sang đẩy mạnh công nghiệp hoá gắn với kinh tế tri thức.",
+              "Chuyển từ phát triển kinh tế hàng hoá sang ưu tiên phát triển công nghiệp nặng theo kế hoạch.",
+              "Xoá bỏ hoàn toàn vai trò điều tiết của Nhà nước để các thành phần kinh tế tự vận hành."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Trước 1986 là cơ chế tập trung quan liêu, bao cấp; từ 1986 chuyển sang cơ chế thị trường có sự quản lí của Nhà nước."
+          },
+          {
+            level: "Vận dụng",
+            q: "Nhận xét nào sau đây phản ánh đúng mối quan hệ giữa đổi mới kinh tế và đổi mới chính trị ở Việt Nam giai đoạn 1986 – 1995?",
+            opts: [
+              "Lấy đổi mới kinh tế làm trọng tâm, đồng thời đổi mới toàn diện, đồng bộ gắn với đổi mới chính trị tích cực, vững chắc.",
+              "Lấy đổi mới chính trị làm trọng tâm, tạo tiền đề để từng bước xoá bỏ cơ chế bao cấp về kinh tế.",
+              "Tiến hành đổi mới kinh tế tách rời hoàn toàn với đổi mới chính trị và văn hoá – xã hội.",
+              "Chỉ tập trung đẩy lùi lạm phát về kinh tế, chưa đặt ra yêu cầu đổi mới phương thức hoạt động của hệ thống chính trị."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Việt Nam rút kinh nghiệm thực tiễn: trọng tâm là kinh tế nhưng đổi mới toàn diện, đồng bộ, gắn kinh tế với chính trị (tích cực, vững chắc)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Đổi mới không phải là thay đổi mục tiêu xã hội chủ nghĩa mà là làm cho mục tiêu ấy được thực hiện có hiệu quả bằng những quan niệm đúng đắn về chủ nghĩa xã hội, những hình thức, bước đi và biện pháp thích hợp.” (Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 49, NXB Chính trị quốc gia, 2006, tr. 968)",
+            items: [
+              { text: "Theo đoạn tư liệu, công cuộc Đổi mới ở Việt Nam nhằm thực hiện mục tiêu xã hội chủ nghĩa một cách có hiệu quả hơn.", ans: true, exp: "[Nhận biết] Đúng. Tư liệu nêu trực tiếp mục đích của Đổi mới là làm cho mục tiêu XHCN được thực hiện có hiệu quả." },
+              { text: "Đoạn tư liệu cho thấy Đảng Cộng sản Việt Nam chủ trương thay đổi mục tiêu xã hội chủ nghĩa để thoát khỏi khủng hoảng.", ans: false, exp: "[Thông hiểu] Sai. Tư liệu khẳng định rõ: 'Đổi mới KHÔNG phải là thay đổi mục tiêu xã hội chủ nghĩa'." },
+              { text: "Đổi mới đòi hỏi phải có những quan niệm đúng đắn về chủ nghĩa xã hội cùng những hình thức, bước đi và biện pháp thích hợp.", ans: true, exp: "[Thông hiểu] Đúng. Đây là yêu cầu về đổi mới tư duy và phương pháp thực hiện." },
+              { text: "Quan điểm trong đoạn tư liệu thể hiện sự kiên định mục tiêu xuyên suốt của Đảng trong cả ba giai đoạn Đổi mới từ năm 1986 đến nay.", ans: true, exp: "[Vận dụng] Đúng. Từ 1986 đến nay (qua các giai đoạn 1986–1995, 1996–2006, 2006–nay), Việt Nam luôn kiên định định hướng XHCN." }
+            ]
+          },
+          {
+            stem: "Đọc bảng tóm tắt nội dung đường lối Đổi mới giai đoạn 1986 – 1995 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Giai đoạn 1986 – 1995: Trọng tâm là đổi mới kinh tế (xoá bỏ cơ chế tập trung quan liêu, bao cấp; phát triển kinh tế hàng hoá XHCN; thực hiện Ba chương trình kinh tế lớn; đẩy lùi lạm phát, đưa đất nước ra khỏi khủng hoảng). Về đối ngoại: kết hợp sức mạnh dân tộc và thời đại, tham gia phân công lao động quốc tế; đa phương hoá, đa dạng hoá với phương châm ‘Việt Nam muốn làm bạn với tất cả các nước...’” (Tổng hợp từ Bảng 1, SGK Lịch sử 12, tr. 62)",
+            items: [
+              { text: "Ba chương trình kinh tế lớn trong giai đoạn 1986 – 1995 gồm: Lương thực – Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.", ans: true, exp: "[Nhận biết] Đúng. Đây là 3 chương trình kinh tế trọng điểm của giai đoạn khởi đầu Đổi mới." },
+              { text: "Một trong những mục tiêu kinh tế trực tiếp của giai đoạn 1986 – 1995 là đẩy lùi lạm phát và từng bước đưa đất nước ra khỏi khủng hoảng.", ans: true, exp: "[Thông hiểu] Đúng. Nội dung được nêu rõ trong bảng tư liệu và SGK." },
+              { text: "Chủ trương đa phương hoá, đa dạng hoá quan hệ đối ngoại thể hiện tư duy mở cửa, phá thế bao vây và chủ động tham gia phân công lao động quốc tế.", ans: true, exp: "[Thông hiểu] Đúng. Phương châm 'muốn làm bạn với tất cả các nước' mở ra bước ngoặt lớn cho đối ngoại Việt Nam." },
+              { text: "Ngay trong giai đoạn 1986 – 1995, Việt Nam đã xác định đẩy mạnh công nghiệp hoá gắn với phát triển kinh tế tri thức và hội nhập quốc tế toàn diện.", ans: false, exp: "[Vận dụng] Sai. 'Kinh tế tri thức' và 'hội nhập quốc tế toàn diện, sâu rộng' là nội dung của giai đoạn từ năm 2006 đến nay." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (1996-2006)",
+        mcq: [
+          {
+            level: "Nhận biết",
+            q: "Đại hội nào của Đảng Cộng sản Việt Nam đã xác định đất nước chuyển sang thời kì mới: đẩy mạnh công nghiệp hoá, hiện đại hoá?",
+            opts: [
+              "Đại hội đại biểu toàn quốc lần thứ VIII (1996).",
+              "Đại hội đại biểu toàn quốc lần thứ VI (1986).",
+              "Đại hội đại biểu toàn quốc lần thứ VII (1991).",
+              "Đại hội đại biểu toàn quốc lần thứ X (2006)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đại hội VIII (1996) mở ra giai đoạn đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước (1996 – 2006)."
+          },
+          {
+            level: "Nhận biết",
+            q: "Về kinh tế, trong giai đoạn 1996 – 2006, Đảng chủ trương tiếp tục phát triển mô hình kinh tế nào sau đây?",
+            opts: [
+              "Kinh tế thị trường định hướng xã hội chủ nghĩa.",
+              "Kinh tế kế hoạch hoá tập trung bao cấp.",
+              "Kinh tế hàng hoá giản đơn, tự cung tự cấp.",
+              "Kinh tế công nghiệp nặng khép kín."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 2 SGK: Tiếp tục phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và xây dựng nền kinh tế mở."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong giai đoạn 1996 – 2006, chủ trương đối ngoại của Việt Nam đặt trọng tâm vào nội dung nào?",
+            opts: [
+              "“Hội nhập kinh tế quốc tế và khu vực”.",
+              "“Chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng”.",
+              "“Đa phương hoá, đa dạng hoá để phá thế bao vây cấm vận”.",
+              "“Hội nhập toàn diện về chính trị, an ninh – quốc phòng là trọng tâm”."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Phân biệt rõ: 1996 – 2006 đặt trọng tâm 'hội nhập kinh tế quốc tế và khu vực'; 2006 – nay mới chuyển sang 'hội nhập quốc tế toàn diện và sâu rộng'."
+          },
+          {
+            level: "Nhận biết",
+            q: "Về chính trị trong giai đoạn 1996 – 2006, Đảng chủ trương đẩy mạnh cải cách tổ chức và hoạt động của mô hình Nhà nước nào?",
+            opts: [
+              "Nhà nước pháp quyền xã hội chủ nghĩa.",
+              "Nhà nước dân chủ nhân dân thời chiến.",
+              "Nhà nước quản lí theo cơ chế tập trung bao cấp.",
+              "Nhà nước liên bang đa đảng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 2 SGK: Đẩy mạnh cải cách tổ chức và hoạt động của Nhà nước pháp quyền XHCN, phát huy dân chủ, tăng cường pháp chế."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong giai đoạn 1996 – 2006, Đảng chủ trương xây dựng và phát triển nền văn hoá Việt Nam mang đặc trưng nào?",
+            opts: [
+              "Tiên tiến, đậm đà bản sắc dân tộc.",
+              "Dân tộc, khoa học, đại chúng thời kháng chiến.",
+              "Hội nhập hoàn toàn theo chuẩn mực văn hoá phương Tây.",
+              "Phục hồi nguyên trạng các giá trị văn hoá phong kiến."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Đặc trưng xuyên suốt là xây dựng và phát triển nền văn hoá tiên tiến, đậm đà bản sắc dân tộc."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Trong giai đoạn 1996 – 2006, vai trò của văn hoá đối với sự phát triển đất nước được Đảng xác định như thế nào?",
+            opts: [
+              "Là nền tảng tinh thần của xã hội, vừa là mục tiêu, vừa là động lực thúc đẩy sự phát triển kinh tế – xã hội.",
+              "Là sức mạnh nội sinh, động lực trực tiếp cho công cuộc bảo vệ Tổ quốc và phát triển kinh tế tri thức.",
+              "Là lĩnh vực bổ trợ, chỉ được đầu tư phát triển sau khi đã hoàn thành công nghiệp hoá.",
+              "Là công cụ chủ yếu để thực hiện Ba chương trình kinh tế lớn."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 2 SGK (1996–2006): Văn hoá là nền tảng tinh thần của xã hội, vừa là mục tiêu, vừa là động lực thúc đẩy phát triển KT–XH. (Lưu ý: 'sức mạnh nội sinh' là điểm nhấn của giai đoạn 2006 – nay)."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Việc tăng cường đầu tư xây dựng nhiều công trình lớn về kết cấu hạ tầng trong giai đoạn 1996 – 2006 nhằm mục đích trực tiếp nào?",
+            opts: [
+              "Tăng cường tiềm lực về cơ sở – vật chất, công nghệ cho nền kinh tế.",
+              "Hoàn thành việc xoá bỏ cơ chế tập trung quan liêu, bao cấp.",
+              "Thay thế hoàn toàn vai trò của nông nghiệp trong cơ cấu GDP.",
+              "Chuyển sang chiến lược hội nhập quốc tế toàn diện về quân sự."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đầu tư xây dựng kết cấu hạ tầng nhằm tăng cường tiềm lực cơ sở vật chất, công nghệ phục vụ công nghiệp hoá, hiện đại hoá."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Trong giai đoạn 1996 – 2006, Đảng và Nhà nước mở rộng giải quyết những vấn đề xã hội cấp thiết nào sau đây?",
+            opts: [
+              "Tạo thêm việc làm, xoá đói, giảm nghèo.",
+              "Phân phối lương thực, thực phẩm bằng chế độ tem phiếu.",
+              "Cải cách ruộng đất và cải tạo quan hệ sản xuất ở miền Bắc.",
+              "Đẩy lùi nạn đói và nạn dốt sau Cách mạng tháng Tám."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 2 SGK: Mở rộng giải quyết các vấn đề xã hội như tạo thêm việc làm, xoá đói, giảm nghèo..."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Chủ trương “xây dựng nền kinh tế mở” trong giai đoạn 1996 – 2006 phản ánh định hướng phát triển nào của Việt Nam?",
+            opts: [
+              "Mở cửa thị trường, chủ động hội nhập kinh tế với khu vực và thế giới để phát triển đất nước.",
+              "Thu hẹp sản xuất trong nước để phụ thuộc hoàn toàn vào hàng hoá nhập khẩu.",
+              "Chỉ mở cửa giao thương với các nước Đông Nam Á, hạn chế quan hệ với các nước khác.",
+              "Xoá bỏ vai trò quản lí của Nhà nước đối với các hoạt động kinh tế đối ngoại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Xây dựng nền kinh tế mở gắn liền với chủ trương hội nhập kinh tế khu vực và thế giới phục vụ phát triển đất nước."
+          },
+          {
+            level: "Vận dụng",
+            q: "So với giai đoạn 1986 – 1995, điểm phát triển mới nổi bật về kinh tế của giai đoạn 1996 – 2006 là gì?",
+            opts: [
+              "Chuyển từ trọng tâm thoát khủng hoảng, thực hiện 3 chương trình kinh tế lớn sang đẩy mạnh CNH, HĐH và xây dựng nền kinh tế mở.",
+              "Chuyển từ phát triển kinh tế tri thức sang phát triển kinh tế hàng hoá xã hội chủ nghĩa.",
+              "Bắt đầu xoá bỏ cơ chế quản lí tập trung quan liêu, bao cấp và kiểm soát lạm phát.",
+              "Hoàn thiện thể chế kinh tế thị trường gắn với hội nhập quốc tế toàn diện trên mọi lĩnh vực."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Giai đoạn 1986–1995 tập trung thoát khủng hoảng (3 chương trình KT lớn); sang 1996–2006 chuyển sang đẩy mạnh CNH, HĐH, đầu tư hạ tầng và nền kinh tế mở."
+          },
+          {
+            level: "Vận dụng",
+            q: "Nội dung nào sau đây thể hiện sự kế thừa xuyên suốt giữa giai đoạn 1986 – 1995 và giai đoạn 1996 – 2006?",
+            opts: [
+              "Cùng nhấn mạnh phát triển giáo dục – đào tạo và khoa học – công nghệ là quốc sách hàng đầu.",
+              "Cùng xác định Ba chương trình kinh tế lớn là nhiệm vụ duy nhất để thoát khỏi khủng hoảng.",
+              "Cùng đặt trọng tâm đối ngoại là hội nhập quốc tế toàn diện trên lĩnh vực an ninh – quốc phòng.",
+              "Cùng xác định mục tiêu đẩy mạnh công nghiệp hoá gắn với phát triển kinh tế tri thức."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cả Bảng 1 (1986–1995) và Bảng 2 (1996–2006) đều nhấn mạnh GD–ĐT và KH–CN là quốc sách hàng đầu."
+          },
+          {
+            level: "Vận dụng",
+            q: "Nhận xét nào sau đây phản ánh đúng vai trò của chặng đường 20 năm Đổi mới (1986 – 2006) trong tiến trình phát triển của Việt Nam?",
+            opts: [
+              "Tạo nền tảng vững chắc để Việt Nam đẩy mạnh CNH–HĐH và hội nhập quốc tế sâu rộng trong giai đoạn từ năm 2006 đến nay.",
+              "Đưa Việt Nam hoàn thành mục tiêu trở thành nước công nghiệp phát triển có thu nhập cao.",
+              "Chấm dứt hoàn toàn sự cần thiết phải tiếp tục hoàn thiện thể chế kinh tế thị trường.",
+              "Chỉ mang lại thành tựu về kinh tế mà chưa có chuyển biến nào về chính trị và văn hoá."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] SGK trang 63 kết luận: Công cuộc Đổi mới giai đoạn 1986 – 2006 đã tạo nền tảng cho Việt Nam đẩy mạnh CNH–HĐH và hội nhập quốc tế sâu rộng ở giai đoạn tiếp theo."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Mục tiêu của công nghiệp hoá, hiện đại hoá là xây dựng nước ta thành một nước công nghiệp có cơ sở vật chất – kĩ thuật hiện đại, cơ cấu kinh tế hợp lí, quan hệ sản xuất tiến bộ, phù hợp với trình độ phát triển của lực lượng sản xuất, đời sống vật chất tinh thần cao, quốc phòng, an ninh vững chắc, dân giàu, nước mạnh, xã hội công bằng, văn minh.” (Đảng Cộng sản Việt Nam, Văn kiện Đại hội đại biểu toàn quốc lần thứ VIII, NXB Chính trị quốc gia, 2000, tr. 80)",
+            items: [
+              { text: "Đoạn tư liệu được trích từ Văn kiện Đại hội đại biểu toàn quốc lần thứ VIII của Đảng (1996).", ans: true, exp: "[Nhận biết] Đúng. Đại hội VIII (1996) xác định mục tiêu của thời kì đẩy mạnh CNH, HĐH." },
+              { text: "Mục tiêu của công nghiệp hoá, hiện đại hoá chỉ tập trung vào xây dựng cơ sở vật chất – kĩ thuật, không gắn với đời sống nhân dân.", ans: false, exp: "[Thông hiểu] Sai. Tư liệu nêu rõ gắn với 'đời sống vật chất tinh thần cao, quốc phòng, an ninh vững chắc, dân giàu, nước mạnh, xã hội công bằng, văn minh'." },
+              { text: "Công nghiệp hoá, hiện đại hoá hướng tới xây dựng cơ cấu kinh tế hợp lí và quan hệ sản xuất tiến bộ, phù hợp trình độ lực lượng sản xuất.", ans: true, exp: "[Thông hiểu] Đúng. Đây là nội dung cốt lõi trong đoạn tư liệu." },
+              { text: "Việc xác định mục tiêu trên tại Đại hội VIII đánh dấu Việt Nam đã hoàn toàn ra khỏi thời kì khủng hoảng và bước sang giai đoạn phát triển mới cao hơn.", ans: true, exp: "[Vận dụng] Đúng. Thành quả giai đoạn 1986–1995 giúp Việt Nam chuyển sang thời kì mới đẩy mạnh CNH, HĐH từ năm 1996." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về giai đoạn 1996 – 2006 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Trong giai đoạn 1996 – 2006, Việt Nam tiếp tục phát triển kinh tế thị trường định hướng XHCN, xây dựng nền kinh tế mở; đẩy mạnh cải cách Nhà nước pháp quyền XHCN; xây dựng nền văn hoá tiên tiến, đậm đà bản sắc dân tộc (vừa là mục tiêu, vừa là động lực); đặt trọng tâm chủ trương ‘hội nhập kinh tế quốc tế và khu vực’.” (Tổng hợp từ Bảng 2, SGK Lịch sử 12, tr. 63)",
+            items: [
+              { text: "Trong giai đoạn 1996 – 2006, Việt Nam chủ trương xây dựng nền kinh tế mở, hội nhập với khu vực và thế giới.", ans: true, exp: "[Nhận biết] Đúng. Đây là nội dung quan trọng về kinh tế giai đoạn 1996 – 2006." },
+              { text: "Giai đoạn 1996 – 2006 coi văn hoá vừa là mục tiêu, vừa là động lực thúc đẩy sự phát triển kinh tế – xã hội.", ans: true, exp: "[Thông hiểu] Đúng. Văn hoá được xác định là nền tảng tinh thần của xã hội." },
+              { text: "Cải cách Nhà nước pháp quyền XHCN đi đôi với phát huy dân chủ và tăng cường pháp chế.", ans: true, exp: "[Thông hiểu] Đúng. Đây là điểm nổi bật về đổi mới chính trị giai đoạn 1996 – 2006." },
+              { text: "Về phạm vi và mức độ đối ngoại, giai đoạn 1996 – 2006 đã mở rộng ngang bằng với chiến lược ‘hội nhập quốc tế toàn diện và sâu rộng’ từ sau năm 2006.", ans: false, exp: "[Vận dụng] Sai. Giai đoạn 1996–2006 đặt trọng tâm là 'hội nhập kinh tế quốc tế và khu vực'; từ 2006 đến nay mới mở rộng phạm vi, lĩnh vực và tính chất sang 'hội nhập quốc tế toàn diện và sâu rộng'." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (2006-nay)",
+        mcq: [
+          {
+            level: "Nhận biết",
+            q: "Đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam (2006) đã đề ra chủ trương nổi bật nào?",
+            opts: [
+              "Đẩy mạnh toàn diện công cuộc Đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển.",
+              "Khởi xướng công cuộc Đổi mới, xoá bỏ cơ chế tập trung quan liêu, bao cấp.",
+              "Chuyển đất nước sang thời kì mới: bắt đầu thực hiện Ba chương trình kinh tế lớn.",
+              "Đặt trọng tâm đối ngoại là phá thế bao vây, cấm vận."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 64: Đại hội X (2006) chủ trương đẩy mạnh toàn diện công cuộc Đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong giai đoạn từ năm 2006 đến nay, việc đẩy mạnh công nghiệp hoá, hiện đại hoá ở Việt Nam gắn liền với phát triển yếu tố mới nào?",
+            opts: [
+              "Phát triển kinh tế tri thức.",
+              "Phát triển kinh tế hàng hoá giản đơn.",
+              "Thực hiện Ba chương trình kinh tế lớn.",
+              "Khôi phục kinh tế kế hoạch hoá."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ khóa đặc trưng giai đoạn 2006 – nay: Đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức."
+          },
+          {
+            level: "Nhận biết",
+            q: "Bước chuyển mới về đường lối đối ngoại của Việt Nam trong giai đoạn từ năm 2006 đến nay là gì?",
+            opts: [
+              "Chuyển từ “hội nhập kinh tế quốc tế” sang “chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng”.",
+              "Chuyển từ “hội nhập quốc tế toàn diện” sang “hội nhập kinh tế khu vực”.",
+              "Chuyển từ “đa phương hoá” sang chỉ ưu tiên quan hệ song phương.",
+              "Chuyển từ “nền kinh tế mở” sang “nền kinh tế tự cung tự cấp”."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 3 SGK nêu rõ bước chuyển từ 'hội nhập kinh tế quốc tế' sang 'chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng'."
+          },
+          {
+            level: "Nhận biết",
+            q: "Trong chiến lược hội nhập quốc tế toàn diện của Việt Nam từ năm 2006 đến nay, lĩnh vực nào vẫn được xác định là trọng tâm?",
+            opts: [
+              "Hội nhập kinh tế.",
+              "Hội nhập chính trị.",
+              "Hội nhập văn hoá – xã hội.",
+              "Hội nhập an ninh – quốc phòng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hội nhập toàn diện trên các lĩnh vực kinh tế, chính trị, an ninh – quốc phòng, văn hoá – xã hội, trong đó hội nhập kinh tế là trọng tâm."
+          },
+          {
+            level: "Nhận biết",
+            q: "Về kinh tế trong giai đoạn từ năm 2006 đến nay, Việt Nam phấn đấu trở thành quốc gia như thế nào?",
+            opts: [
+              "Nước đang phát triển, có nền công nghiệp theo hướng hiện đại.",
+              "Nước nông nghiệp xuất khẩu lương thực đứng đầu châu Á.",
+              "Nước phát triển kinh tế hàng hoá gắn với cơ chế bao cấp.",
+              "Nước công nghiệp nặng tách rời kinh tế tri thức."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bảng 3 SGK: Phấn đấu đưa Việt Nam trở thành nước đang phát triển, có nền công nghiệp theo hướng hiện đại."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Quan điểm phát triển mới về vai trò của văn hoá được nhấn mạnh trong giai đoạn từ năm 2006 đến nay là gì?",
+            opts: [
+              "Văn hoá thực sự trở thành sức mạnh nội sinh, động lực phát triển đất nước và bảo vệ Tổ quốc.",
+              "Văn hoá chỉ phục vụ mục tiêu giao lưu đối ngoại và phát triển du lịch quốc tế.",
+              "Văn hoá là yếu tố đi sau kinh tế, không liên quan đến nhiệm vụ bảo vệ Tổ quốc.",
+              "Văn hoá thay thế hoàn toàn vai trò của khoa học – công nghệ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Giai đoạn 2006 – nay nâng tầm nhận thức: văn hoá thực sự trở thành sức mạnh nội sinh, động lực phát triển đất nước và bảo vệ Tổ quốc."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Nội dung đổi mới chính trị trọng tâm trong giai đoạn từ năm 2006 đến nay được xác định trong Bảng 3 SGK là gì?",
+            opts: [
+              "Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh.",
+              "Bắt đầu xoá bỏ bộ máy quản lí hành chính thời chiến.",
+              "Thay đổi nền tảng tư tưởng của hệ thống chính trị.",
+              "Giảm vai trò quản lí của Nhà nước trong mọi lĩnh vực."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 3 SGK: Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Về mặt xã hội và con người trong giai đoạn từ năm 2006 đến nay, đường lối Đổi mới kết hợp chặt chẽ hai nhiệm vụ nào?",
+            opts: [
+              "Thực hiện tiến bộ, công bằng xã hội và phát triển con người toàn diện.",
+              "Xoá bỏ chế độ tem phiếu và phân phối lại ruộng đất nông nghiệp.",
+              "Tập trung phát triển kinh tế đô thị, thu hẹp đầu tư cho nông thôn.",
+              "Ưu tiên tăng trưởng GDP thuần tuý, tách rời công bằng xã hội."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Bảng 3 SGK: Thực hiện tiến bộ và công bằng xã hội; phát triển con người toàn diện."
+          },
+          {
+            level: "Thông hiểu",
+            q: "Chiến lược hội nhập quốc tế toàn diện của Việt Nam từ năm 2006 đến nay được triển khai đồng bộ trên những lĩnh vực nào?",
+            opts: [
+              "Kinh tế, chính trị, an ninh – quốc phòng, văn hoá – xã hội.",
+              "Chỉ trên hai lĩnh vực kinh tế và thương mại quốc tế.",
+              "Chỉ trên các lĩnh vực văn hoá, giáo dục và thể thao.",
+              "Chỉ trên lĩnh vực kinh tế và đối ngoại nhân dân."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hội nhập quốc tế toàn diện bao trùm cả 4 nhóm lĩnh vực: kinh tế, chính trị, an ninh – quốc phòng, văn hoá – xã hội."
+          },
+          {
+            level: "Vận dụng",
+            q: "Điểm khác biệt nổi bật nhất trong chủ trương đối ngoại giai đoạn 2006 – nay so với giai đoạn 1996 – 2006 là gì?",
+            opts: [
+              "Mở rộng phạm vi, lĩnh vực và tính chất từ hội nhập kinh tế sang chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng.",
+              "Chuyển từ chính sách đóng cửa, tự cung tự cấp sang mở cửa hội nhập kinh tế khu vực.",
+              "Thu hẹp hội nhập kinh tế để tập trung ưu tiên hội nhập văn hoá – xã hội.",
+              "Bắt đầu thực hiện chủ trương đa phương hoá, đa dạng hoá quan hệ đối ngoại."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] So sánh Bảng 2 và Bảng 3: 1996–2006 trọng tâm là 'hội nhập kinh tế quốc tế và khu vực'; 2006–nay mở rộng phạm vi, lĩnh vực, tính chất sang 'hội nhập quốc tế toàn diện và sâu rộng'."
+          },
+          {
+            level: "Vận dụng",
+            q: "Vì sao trong giai đoạn từ năm 2006 đến nay, Việt Nam nhấn mạnh đẩy mạnh công nghiệp hoá, hiện đại hoá phải gắn với phát triển kinh tế tri thức?",
+            opts: [
+              "Phù hợp với xu thế cách mạng khoa học – công nghệ, toàn cầu hoá, giúp nâng cao năng lực cạnh tranh và phát triển bền vững.",
+              "Vì các nguồn tài nguyên thiên nhiên và lực lượng lao động của Việt Nam đã cạn kiệt hoàn toàn.",
+              "Để thay thế hoàn toàn mô hình kinh tế thị trường định hướng xã hội chủ nghĩa.",
+              "Vì kinh tế tri thức không đòi hỏi phải đầu tư vào giáo dục – đào tạo và khoa học – công nghệ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Gắn CNH–HĐH với kinh tế tri thức giúp Việt Nam bắt kịp cách mạng KH–CN, toàn cầu hoá, nâng cao năng suất và phát triển bền vững."
+          },
+          {
+            level: "Vận dụng",
+            q: "Nhận xét nào sau đây phản ánh đúng tiến trình phát triển đường lối đối ngoại của Việt Nam qua cả ba giai đoạn Đổi mới (1986 – nay)?",
+            opts: [
+              "Từng bước mở rộng và nâng tầm: từ đa phương hoá, đa dạng hoá → hội nhập kinh tế quốc tế và khu vực → chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng.",
+              "Luôn giữ nguyên một phương châm duy nhất mà không có sự điều chỉnh theo bối cảnh thời đại.",
+              "Đi từ hội nhập toàn diện về chính trị trước rồi mới từng bước mở cửa hội nhập kinh tế.",
+              "Thu hẹp dần phạm vi hội nhập từ toàn cầu xuống chỉ còn trong khu vực Đông Nam Á."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Đây là mạch tiến triển logic xuyên suốt cả 3 giai đoạn: 1986–1995 (đa phương, đa dạng) → 1996–2006 (hội nhập kinh tế QT & KV) → 2006–nay (hội nhập QT toàn diện, sâu rộng)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về đường lối Đổi mới giai đoạn từ năm 2006 đến nay và chọn Đúng hoặc Sai:",
+            quote: "“Từ năm 2006 đến nay, Việt Nam tiếp tục hoàn thiện thể chế kinh tế thị trường định hướng XHCN; đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức; chuyển từ ‘hội nhập kinh tế quốc tế’ sang ‘chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng’ trên các lĩnh vực kinh tế, chính trị, an ninh – quốc phòng, văn hoá – xã hội, trong đó hội nhập kinh tế là trọng tâm.” (Tổng hợp từ Bảng 3, SGK Lịch sử 12, tr. 64)",
+            items: [
+              { text: "Trong giai đoạn từ năm 2006 đến nay, Việt Nam đẩy mạnh công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức.", ans: true, exp: "[Nhận biết] Đúng. Đây là nội dung trọng tâm về kinh tế trong Bảng 3 SGK." },
+              { text: "Từ năm 2006 đến nay, Việt Nam chỉ tập trung hội nhập về chính trị, không còn coi hội nhập kinh tế là trọng tâm.", ans: false, exp: "[Thông hiểu] Sai. Trong chiến lược hội nhập toàn diện, hội nhập kinh tế vẫn được xác định là trọng tâm." },
+              { text: "Chủ trương ‘chủ động, tích cực hội nhập quốc tế toàn diện và sâu rộng’ thể hiện sự mở rộng về phạm vi, lĩnh vực và tính chất của quá trình hội nhập.", ans: true, exp: "[Thông hiểu] Đúng. Hội nhập không chỉ giới hạn ở kinh tế mà mở rộng ra cả chính trị, AN–QP, văn hoá – xã hội." },
+              { text: "Việc tiếp tục hoàn thiện thể chế kinh tế thị trường định hướng XHCN cho thấy công cuộc Đổi mới là một quá trình liên tục, không ngừng tự hoàn thiện.", ans: true, exp: "[Vận dụng] Đúng. Từ hình thành cơ chế thị trường (1986–1995) → phát triển KTTT (1996–2006) → hoàn thiện thể chế KTTT (2006–nay)." }
+            ]
+          },
+          {
+            stem: "Đọc bảng hệ thống so sánh 3 giai đoạn Công cuộc Đổi mới (1986 – nay) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Giai đoạn 1986 – 1995 (ĐH VI, VII): Khởi đầu Đổi mới, trọng tâm kinh tế, xoá bao cấp, 3 chương trình kinh tế lớn, đa phương hoá đối ngoại. | Giai đoạn 1996 – 2006 (ĐH VIII): Đẩy mạnh CNH–HĐH, nền kinh tế mở, Nhà nước pháp quyền XHCN, hội nhập kinh tế quốc tế và khu vực. | Giai đoạn 2006 – nay (ĐH X): CNH–HĐH gắn kinh tế tri thức, văn hoá là sức mạnh nội sinh, chủ động tích cực hội nhập quốc tế toàn diện và sâu rộng.”",
+            items: [
+              { text: "Công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay được chia thành ba giai đoạn gắn với các dấu mốc Đại hội VI (1986), VIII (1996) và X (2006).", ans: true, exp: "[Nhận biết] Đúng. Ba mốc Đại hội mở đầu 3 giai đoạn lớn của công cuộc Đổi mới." },
+              { text: "Xuyên suốt cả ba giai đoạn Đổi mới, Đảng luôn kiên trì mục tiêu xã hội chủ nghĩa và chú trọng đổi mới toàn diện, đồng bộ.", ans: true, exp: "[Thông hiểu] Đúng. Đổi mới không thay đổi mục tiêu XHCN mà thực hiện hiệu quả hơn qua từng giai đoạn." },
+              { text: "Vai trò của văn hoá được nhận thức ngày càng sâu sắc hơn: từ gắn với đổi mới kinh tế, là nền tảng tinh thần đến trở thành sức mạnh nội sinh.", ans: true, exp: "[Thông hiểu] Đúng. Đây là bước phát triển rõ nét về tư duy văn hoá của Đảng qua 3 giai đoạn." },
+              { text: "Đường lối Đổi mới của Việt Nam hoàn toàn bất biến kể từ Đại hội VI (1986), không có sự bổ sung hay phát triển nào qua các giai đoạn sau.", ans: false, exp: "[Vận dụng] Sai. Đường lối Đổi mới luôn được bổ sung, phát triển sáng tạo phù hợp với thực tiễn đất nước và xu thế thời đại." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 40 * 60; // 40 phút đếm ngược
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-xl shadow-lg font-semibold text-sm text-center transition-all ${
+        isError ? "bg-red-700 text-white" : "bg-emerald-700 text-white"
+      }`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 3500);
+    }
+
+    // ---------- ĐIỀU CHỈNH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- MODAL PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.classList.remove("diagram-svg");
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      const modal = document.getElementById("zoomModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      const modal = document.getElementById("zoomModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH ----------
+    function loadStudentInfo() {
+      const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const statusEl = document.getElementById("saveStatus");
+      if (!name || !cls) {
+        if (showFeedback) {
+          statusEl.className = "text-sm font-semibold mt-2 min-h-[1.25rem] text-red-600";
+          statusEl.textContent = "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ và tên và Lớp!", true);
+        }
+        return false;
+      }
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+      if (showFeedback) {
+        statusEl.className = "text-sm font-semibold mt-2 min-h-[1.25rem] text-emerald-700";
+        statusEl.textContent = `✅ Đã lưu thông tin: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      QUIZ_DATA.forEach(sec => {
+        const saved = localStorage.getItem(`su12_bai10_score_${sec.id}`);
+        const progEl = document.getElementById(`prog-${sec.id}`);
+        const scoreEl = document.getElementById(`score-${sec.id}`);
+        if (saved !== null) {
+          progEl.classList.remove("bg-slate-50", "border-slate-200");
+          progEl.classList.add("bg-emerald-50", "border-emerald-300");
+          scoreEl.className = "text-sm font-extrabold text-emerald-700 shrink-0 ml-2";
+          scoreEl.textContent = `${saved} / 10 đ`;
+        }
+      });
+      const savedExam = localStorage.getItem("su12_bai10_score_exam");
+      if (savedExam !== null) {
+        const progExam = document.getElementById("prog-exam");
+        const scoreExam = document.getElementById("score-exam");
+        progExam.classList.remove("bg-blue-50", "border-blue-300");
+        progExam.classList.add("bg-emerald-50", "border-emerald-400");
+        scoreExam.className = "text-sm font-extrabold text-emerald-700 shrink-0 ml-2";
+        scoreExam.textContent = `${savedExam} / 10 đ`;
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (FISHER-YATES) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return {
+        level: item.level,
+        q: item.q,
+        opts: shuffleArray(indexed),
+        exp: item.exp
+      };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (12 TN = 6,0đ + 2 Đ/S = 4,0đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = "";
+
+      // PHẦN I: 12 TN = 6,0 điểm (0,5đ/câu)
+      html += `
+        <div class="mt-5 mb-3 px-3.5 py-2.5 rounded-xl bg-slate-100 border-l-4 border-red-700 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-red-700 text-white text-xs font-bold">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div id="${secId}-mcq-${idx}" class="border border-slate-200 rounded-xl p-3.5 mb-3 bg-white transition">
+            <div class="font-bold text-slate-900 mb-2.5 text-sm sm:text-base">
+              <span class="text-red-700 mr-1">Câu ${idx + 1}.</span>${item.q}
+            </div>
+            <div class="grid gap-2">
+              ${item.opts.map((opt, oi) => `
+                <label id="${secId}-mcq-${idx}-opt-${oi}" class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/40 cursor-pointer transition select-none text-sm sm:text-base">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" class="mt-0.5" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div id="${secId}-mcq-exp-${idx}" class="hidden mt-2.5 p-2.5 rounded-lg bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      // PHẦN II: 2 Đ/S = 4,0 điểm (1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)
+      html += `
+        <div class="mt-6 mb-3 px-3.5 py-2.5 rounded-xl bg-slate-100 border-l-4 border-amber-600 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800">PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-bold">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div id="${secId}-tf-${idx}" class="border border-slate-200 rounded-xl p-3.5 mb-3 bg-white transition">
+            <div class="font-bold text-slate-900 mb-2 text-sm sm:text-base">
+              <span class="text-red-700 mr-1">Câu ${idx + 1}.</span>${item.stem}
+            </div>
+            ${item.quote ? `<div class="mb-3 p-3 rounded-lg bg-blue-50 border-l-4 border-blue-600 italic text-xs sm:text-sm text-blue-950">${item.quote}</div>` : ""}
+            <div class="space-y-2">
+              ${item.items.map((sub, si) => `
+                <div id="${secId}-tf-${idx}-sub-${si}" class="border border-slate-200 rounded-xl p-2.5 bg-white">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex-1 min-w-[220px] text-sm sm:text-base">
+                      <strong>${subLetters[si]})</strong> ${sub.text}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 cursor-pointer font-bold text-xs sm:text-sm">
+                        <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                      </label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 cursor-pointer font-bold text-xs sm:text-sm">
+                        <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                      </label>
+                    </div>
+                  </div>
+                  <div id="${secId}-tf-exp-${idx}-${si}" class="hidden mt-2 p-2 rounded-lg bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">${sub.exp}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="flex flex-wrap gap-2.5 mt-5">
+          <button type="button" id="${secId}-btn-submit" onclick="submitSection('${secId}')"
+            class="px-5 py-3 rounded-xl bg-red-700 hover:bg-red-800 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow transition disabled:opacity-50 disabled:cursor-not-allowed">
+            ✅ Nộp bài Mục ${st.meta.num}
+          </button>
+          <button type="button" onclick="retrySection('${secId}')"
+            class="px-5 py-3 rounded-xl bg-white hover:bg-red-50 text-red-700 border-2 border-red-700 font-extrabold text-sm sm:text-base transition">
+            🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}
+          </button>
+        </div>
+        <div id="${secId}-result" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-emerald-50 border-2 border-blue-300"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("⚠️ Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // 1. Phần I (12 câu * 0.5đ = 6.0đ)
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        const correctOptEl = document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`);
+        correctOptEl.classList.add("border-emerald-600", "bg-emerald-100", "font-semibold");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("border-emerald-500", "bg-emerald-50/40");
+        } else {
+          card.classList.add("border-red-400", "bg-red-50/40");
+          if (chosen) {
+            const wrongOptEl = document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`);
+            wrongOptEl.classList.add("border-red-600", "bg-red-100");
+          }
+        }
+        expEl.classList.remove("hidden");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // 2. Phần II (2 câu * 2.0đ = 4.0đ; quy tắc 0 - 0.2 - 0.5 - 1.0 - 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("border-emerald-500", "bg-emerald-100/70");
+          } else {
+            subBox.classList.add("border-red-400", "bg-red-100/70");
+          }
+          expEl.classList.remove("hidden");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("border-emerald-500", "bg-emerald-50/40");
+        else if (subRight === 0) card.classList.add("border-red-400", "bg-red-50/40");
+        else card.classList.add("border-amber-400", "bg-amber-50/40");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      localStorage.setItem(`su12_bai10_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="text-xl sm:text-2xl font-black text-red-700 mb-1">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="text-sm sm:text-base text-slate-700 font-medium mb-3">${feedback}</div>
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div id="${secId}-sync" class="mt-3 text-xs sm:text-sm font-semibold text-blue-700">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.remove("hidden");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        lesson: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (40 PHÚT • 24 TN + 4 Đ/S) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("examTimer");
+      if (el) {
+        el.textContent = `⏱️ ${mins}:${secs}`;
+        if (examRemainingSeconds <= 300) {
+          el.classList.add("bg-red-600", "text-white");
+        } else {
+          el.classList.remove("bg-red-600", "text-white");
+        }
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 40 * 60;
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 40 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 8 câu mỗi mục (8 × 3 = 24 câu)
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 8).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Rút 4 câu Đúng/Sai đảm bảo đủ cả 3 mục (1 câu mỗi mục + 1 câu ngẫu nhiên từ 3 câu còn lại)
+      const pickedTf = [];
+      const remainingTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffledTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shuffledTf[0]));
+        remainingTf.push(cloneTf(shuffledTf[1]));
+      });
+      pickedTf.push(shuffleArray(remainingTf)[0]);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: shuffleArray(pickedTf),
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("⚠️ Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const examContainer = document.getElementById("quiz-exam");
+      examContainer.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 40 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = "";
+
+      // PHẦN I: 24 TN = 6,0 điểm (0,25đ/câu)
+      html += `
+        <div class="mt-2 mb-3 px-3.5 py-2.5 rounded-xl bg-slate-100 border-l-4 border-[#0f294a] flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#0f294a] text-white text-xs font-bold">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div id="exam-mcq-${idx}" class="border border-slate-200 rounded-xl p-3.5 mb-3 bg-white transition">
+            <div class="font-bold text-slate-900 mb-2.5 text-sm sm:text-base">
+              <span class="text-[#0f294a] mr-1">Câu ${idx + 1}.</span>${item.q}
+            </div>
+            <div class="grid gap-2">
+              ${item.opts.map((opt, oi) => `
+                <label id="exam-mcq-${idx}-opt-${oi}" class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 cursor-pointer transition select-none text-sm sm:text-base">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" class="mt-0.5" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div id="exam-mcq-exp-${idx}" class="hidden mt-2.5 p-2.5 rounded-lg bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      // PHẦN II: 4 Đ/S = 4,0 điểm (chuẩn Bộ GD&ĐT 2025: 0,1 - 0,25 - 0,5 - 1,0)
+      html += `
+        <div class="mt-6 mb-3 px-3.5 py-2.5 rounded-xl bg-slate-100 border-l-4 border-[#0f294a] flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800">PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#0f294a] text-white text-xs font-bold">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div id="exam-tf-${idx}" class="border border-slate-200 rounded-xl p-3.5 mb-3 bg-white transition">
+            <div class="font-bold text-slate-900 mb-2 text-sm sm:text-base">
+              <span class="text-[#0f294a] mr-1">Câu ${idx + 1}.</span>${item.stem}
+            </div>
+            ${item.quote ? `<div class="mb-3 p-3 rounded-lg bg-blue-50 border-l-4 border-blue-600 italic text-xs sm:text-sm text-blue-950">${item.quote}</div>` : ""}
+            <div class="space-y-2">
+              ${item.items.map((sub, si) => `
+                <div id="exam-tf-${idx}-sub-${si}" class="border border-slate-200 rounded-xl p-2.5 bg-white">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex-1 min-w-[220px] text-sm sm:text-base">
+                      <strong>${subLetters[si]})</strong> ${sub.text}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 cursor-pointer font-bold text-xs sm:text-sm">
+                        <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                      </label>
+                      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 cursor-pointer font-bold text-xs sm:text-sm">
+                        <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                      </label>
+                    </div>
+                  </div>
+                  <div id="exam-tf-exp-${idx}-${si}" class="hidden mt-2 p-2 rounded-lg bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">${sub.exp}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="flex flex-wrap gap-2.5 mt-5">
+          <button type="button" id="exam-btn-submit" onclick="submitExam(false)"
+            class="px-5 py-3 rounded-xl bg-[#0f294a] hover:bg-blue-900 active:scale-95 text-white font-extrabold text-sm sm:text-base shadow transition disabled:opacity-50 disabled:cursor-not-allowed">
+            ✅ Nộp bài Kiểm tra chung
+          </button>
+          <button type="button" onclick="retryExam()"
+            class="px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-[#0f294a] border-2 border-[#0f294a] font-extrabold text-sm sm:text-base transition">
+            🔄 Tạo đề kiểm tra mới (Trộn câu khác)
+          </button>
+        </div>
+        <div id="exam-result" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-emerald-50 border-2 border-blue-400"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("⚠️ Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 24 câu * 0.25đ = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        const correctOptEl = document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`);
+        correctOptEl.classList.add("border-emerald-600", "bg-emerald-100", "font-semibold");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("border-emerald-500", "bg-emerald-50/40");
+        } else {
+          card.classList.add("border-red-400", "bg-red-50/40");
+          if (chosen) {
+            const wrongOptEl = document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`);
+            wrongOptEl.classList.add("border-red-600", "bg-red-100");
+          }
+        }
+        expEl.classList.remove("hidden");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * 1.0đ = 4.0đ (quy tắc chuẩn Bộ GD&ĐT 2025: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("border-emerald-500", "bg-emerald-100/70");
+          } else {
+            subBox.classList.add("border-red-400", "bg-red-100/70");
+          }
+          expEl.classList.remove("hidden");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("border-emerald-500", "bg-emerald-50/40");
+        else if (subRight === 0) card.classList.add("border-red-400", "bg-red-50/40");
+        else card.classList.add("border-amber-400", "bg-amber-50/40");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      localStorage.setItem("su12_bai10_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      const elapsed = 40 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Tạo đề kiểm tra mới' để rèn thêm kĩ năng làm đề nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 10 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng và Đúng/Sai để đạt điểm cao hơn nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại bảng tổng kết 3 giai đoạn rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="text-xl sm:text-2xl font-black text-[#0f294a] mb-1">🏆 Điểm Kiểm tra chung Bài 10: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div class="text-sm sm:text-base text-slate-700 font-medium mb-3">${feedback}</div>
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">Thời gian làm bài: ${eMin}:${eSec}</span>
+        </div>
+        <div id="exam-sync" class="mt-3 text-xs sm:text-sm font-semibold text-blue-700">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.remove("hidden");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        lesson: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        muc: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        section: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (40 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.className = "mt-3 text-xs sm:text-sm font-semibold text-emerald-700";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.className = "mt-3 text-xs sm:text-sm font-semibold text-amber-700";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>

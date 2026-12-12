@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực – Lịch sử 12</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 4 ô (3 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #991b1b 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #1e3a8a;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .keyword-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--green);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #fecaca;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- THÔNG BÁO NỔI -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 2 (TRANG 25 – 30)</div>
+      <h1>BÀI 5: CỘNG ĐỒNG ASEAN: TỪ Ý TƯỞNG ĐẾN HIỆN THỰC</h1>
+      <p>Tóm tắt lý thuyết kèm 4 sơ đồ tư duy SVG phóng to, luyện tập theo từng mục (12 TN + 2 Đ/S) và Bài kiểm tra chung cuối bài chuẩn đề thi tốt nghiệp THPT từ 2025 (24 TN + 4 Đ/S).</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 4 Ô -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Ý tưởng, mục tiêu, kế hoạch</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Ba trụ cột ASEAN</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> ASEAN sau năm 2015</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG 1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: Hành trình từ Ý tưởng đến Hiện thực của Cộng đồng ASEAN</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Hành trình xây dựng Cộng đồng ASEAN: Từ ý tưởng đến hiện thực')">
+          <rect x="0" y="0" width="820" height="250" rx="12" fill="#fffaf5"/>
+          <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">THÔNG ĐIỆP TEM 2015: “MỘT TẦM NHÌN, MỘT BẢN SẮC, MỘT CỘNG ĐỒNG”</text>
+
+          <!-- Trục ngang -->
+          <line x1="34" y1="86" x2="776" y2="86" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="776,78 796,86 776,94" fill="#dc2626"/>
+
+          <!-- 6 mốc -->
+          <!-- 1967 -->
+          <circle cx="72" cy="86" r="10" fill="#b91c1c" stroke="#fff" stroke-width="2.5"/>
+          <text x="72" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">1967</text>
+          <rect x="14" y="108" width="116" height="122" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+          <text x="72" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Khởi nguồn</text>
+          <text x="22" y="148" font-size="10.8" fill="#1f2937">Tuyên bố</text>
+          <text x="22" y="164" font-size="10.8" fill="#1f2937">Băng Cốc nêu</text>
+          <text x="22" y="180" font-size="10.8" fill="#1f2937">mục tiêu cộng</text>
+          <text x="22" y="196" font-size="10.8" fill="#1f2937">đồng hoà bình,</text>
+          <text x="22" y="212" font-size="10.8" fill="#1f2937">thịnh vượng.</text>
+
+          <!-- 1997 -->
+          <circle cx="206" cy="86" r="10" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+          <text x="206" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">15-12-1997</text>
+          <rect x="148" y="108" width="116" height="122" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="206" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b45309">Khẳng định</text>
+          <text x="156" y="148" font-size="10.8" fill="#1f2937">HN cấp cao ở</text>
+          <text x="156" y="164" font-size="10.8" fill="#1f2937">Ma-lai-xi-a:</text>
+          <text x="156" y="182" font-size="10.8" font-weight="bold" fill="#b45309">Tầm nhìn</text>
+          <text x="156" y="198" font-size="10.8" font-weight="bold" fill="#b45309">ASEAN 2020.</text>
+
+          <!-- 2003 -->
+          <circle cx="340" cy="86" r="10" fill="#15803d" stroke="#fff" stroke-width="2.5"/>
+          <text x="340" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">2003</text>
+          <rect x="282" y="108" width="116" height="122" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
+          <text x="340" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">Mục tiêu</text>
+          <text x="290" y="148" font-size="10.8" font-weight="bold" fill="#15803d">Thoả ước</text>
+          <text x="290" y="164" font-size="10.8" font-weight="bold" fill="#15803d">Ba-li II:</text>
+          <text x="290" y="182" font-size="10.8" fill="#1f2937">Xác lập 3 trụ</text>
+          <text x="290" y="198" font-size="10.8" fill="#1f2937">cột gắn kết</text>
+          <text x="290" y="214" font-size="10.8" fill="#1f2937">chặt chẽ.</text>
+
+          <!-- 2009–2015 -->
+          <circle cx="474" cy="86" r="10" fill="#1d4ed8" stroke="#fff" stroke-width="2.5"/>
+          <text x="474" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">2009 – 2015</text>
+          <rect x="416" y="108" width="116" height="122" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+          <text x="474" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">Lộ trình</text>
+          <text x="424" y="148" font-size="10.8" fill="#1f2937">HN cấp cao 14</text>
+          <text x="424" y="164" font-size="10.8" fill="#1f2937">(Thái Lan):</text>
+          <text x="424" y="182" font-size="10.8" fill="#1f2937">Lộ trình xây</text>
+          <text x="424" y="198" font-size="10.8" fill="#1f2937">dựng Cộng</text>
+          <text x="424" y="214" font-size="10.8" fill="#1f2937">đồng 6 năm.</text>
+
+          <!-- 31-12-2015 -->
+          <circle cx="608" cy="86" r="10" fill="#991b1b" stroke="#fff" stroke-width="2.5"/>
+          <text x="608" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">31-12-2015</text>
+          <rect x="550" y="108" width="116" height="122" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2"/>
+          <text x="608" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Hiện thực</text>
+          <text x="558" y="148" font-size="10.8" fill="#1f2937">Kí Tuyên bố</text>
+          <text x="558" y="164" font-size="10.8" fill="#1f2937">Cu-a-la Lăm-pơ</text>
+          <text x="558" y="180" font-size="10.8" fill="#1f2937">(22-11-2015)</text>
+          <text x="558" y="198" font-size="10.8" font-weight="bold" fill="#991b1b">→ Thành lập</text>
+          <text x="558" y="214" font-size="10.8" font-weight="bold" fill="#991b1b">CĐ ASEAN!</text>
+
+          <!-- Sau 2025 -->
+          <circle cx="742" cy="86" r="10" fill="#0f294a" stroke="#fff" stroke-width="2.5"/>
+          <text x="742" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f294a">Sau 2025</text>
+          <rect x="684" y="108" width="120" height="122" rx="8" fill="#eff6ff" stroke="#0f294a" stroke-width="1.8"/>
+          <text x="744" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f294a">Tầm nhìn mới</text>
+          <text x="692" y="148" font-size="10.8" fill="#1f2937">HN cấp cao 37</text>
+          <text x="692" y="164" font-size="10.8" fill="#1f2937">Hà Nội (2020):</text>
+          <text x="692" y="182" font-size="10.8" fill="#1f2937">Chuyển đổi số,</text>
+          <text x="692" y="198" font-size="10.8" fill="#1f2937">kinh tế số,</text>
+          <text x="692" y="214" font-size="10.8" fill="#1f2937">kinh tế xanh.</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> 1967 (Khởi nguồn) → 1997 (Tầm nhìn 2020) → 2003 (Ba-li II) → 2009 (Lộ trình) → <strong>31-12-2015</strong> (Thành lập) → Sau 2025.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Hành trình xây dựng Cộng đồng ASEAN: Từ ý tưởng đến hiện thực')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: Ý TƯỞNG, MỤC TIÊU VÀ KẾ HOẠCH XÂY DỰNG CỘNG ĐỒNG ASEAN
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Ý tưởng, mục tiêu và kế hoạch xây dựng Cộng đồng ASEAN</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 25 – 27)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Ý tưởng xây dựng Cộng đồng ASEAN:</strong> Khởi nguồn từ khi ASEAN thành lập trong <strong>Tuyên bố Băng Cốc (1967)</strong> (mục tiêu xây dựng cộng đồng thịnh vượng và hoà bình). Chính thức khẳng định tại <strong>Hội nghị cấp cao ASEAN không chính thức tại Ma-lai-xi-a (15 – 12 – 1997)</strong> với văn kiện <strong>Tầm nhìn ASEAN 2020</strong>.</li>
+            <li><strong>b) Mục tiêu xây dựng Cộng đồng ASEAN:</strong> Đưa ASEAN trở thành một cộng đồng với <strong>ba trụ cột</strong> có mức độ liên kết sâu rộng hơn, ràng buộc hơn trên cơ sở pháp lí là <strong>Hiến chương ASEAN</strong>, đồng thời mở rộng hợp tác với bên ngoài.</li>
+            <li><strong>c) Kế hoạch xây dựng Cộng đồng ASEAN:</strong> Văn bản <strong>“Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015)”</strong> được thông qua tại <strong>Hội nghị cấp cao ASEAN 14 ở Thái Lan (2009)</strong>. Sau 6 năm thực hiện, ngày <strong>22 – 11 – 2015</strong>, các nhà lãnh đạo kí <strong>Tuyên bố Cu-a-la Lăm-pơ</strong> chính thức thành lập Cộng đồng ASEAN kể từ ngày <strong>31 – 12 – 2015</strong>.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Toàn bộ Đông Nam Á sẽ là một cộng đồng ASEAN, nhận thức được các mối liên hệ lịch sử của mình, hiểu rõ di sản văn hoá của mình và gắn bó với nhau bằng một bản sắc chung của khu vực.”
+            <span class="quote-src">— Tư liệu 1 (Tầm nhìn ASEAN 2020 – Cổng Thông tin ASEAN – Việt Nam)</span>
+          </div>
+
+          <div class="quote-box">
+            “Cộng đồng ASEAN sẽ được thành lập gồm ba trụ cột là hợp tác chính trị và an ninh, hợp tác kinh tế và hợp tác văn hoá – xã hội được gắn kết chặt chẽ và cùng tăng cường cho mục đích đảm bảo hoà bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.”
+            <span class="quote-src">— Tư liệu 2 (Trích Thoả ước Ba-li II (2003), Bộ Ngoại giao)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Tuyên bố Băng Cốc (1967) • <strong>Tầm nhìn ASEAN 2020</strong> (Ma-lai-xi-a, 1997) • <strong>Thoả ước Ba-li II</strong> (2003) • Cơ sở pháp lí: <strong>Hiến chương ASEAN</strong> • Lộ trình 2009–2015 (Thái Lan, 2009) • <strong>Tuyên bố Cu-a-la Lăm-pơ</strong> (22-11-2015) → Chính thức thành lập <strong>31 – 12 – 2015</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Mốc thời gian</th>
+                <th style="width: 32%;">Sự kiện / Văn kiện</th>
+                <th style="width: 46%;">Nội dung chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1967</strong></td>
+                <td>Tuyên bố Băng Cốc</td>
+                <td>Khởi nguồn ý tưởng xây dựng một cộng đồng thịnh vượng và hoà bình ở Đông Nam Á.</td>
+              </tr>
+              <tr>
+                <td><strong>15 – 12 – 1997</strong></td>
+                <td>Hội nghị cấp cao không chính thức (Ma-lai-xi-a)</td>
+                <td>Chính thức khẳng định ý tưởng thành lập Cộng đồng ASEAN; thông qua văn kiện <strong>Tầm nhìn ASEAN 2020</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>2003</strong></td>
+                <td>Thoả ước Ba-li II</td>
+                <td>Nêu rõ Cộng đồng ASEAN gồm <strong>3 trụ cột</strong> gắn kết chặt chẽ vì hoà bình, ổn định và thịnh vượng.</td>
+              </tr>
+              <tr>
+                <td><strong>2009</strong></td>
+                <td>Hội nghị cấp cao ASEAN 14 (Thái Lan)</td>
+                <td>Thông qua <strong>“Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015)”</strong> triển khai trên cả 3 trụ cột.</td>
+              </tr>
+              <tr>
+                <td><strong>22 – 11 – 2015</strong></td>
+                <td>Tuyên bố Cu-a-la Lăm-pơ</td>
+                <td>Chính thức thành lập Cộng đồng ASEAN có hiệu lực kể từ ngày <strong>31 – 12 – 2015</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 1 -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Ý tưởng, Mục tiêu và Kế hoạch xây dựng Cộng đồng ASEAN')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="160" y="14" width="500" height="44" rx="10" fill="#b91c1c"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">QUÁ TRÌNH HÌNH THÀNH CỘNG ĐỒNG ASEAN</text>
+
+            <line x1="280" y1="58" x2="145" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="540" y1="58" x2="675" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Nhánh 1: Ý tưởng -->
+            <rect x="18" y="90" width="254" height="145" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="145" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">1. Ý TƯỞNG</text>
+            <text x="30" y="140" font-size="12" fill="#1f2937">• Khởi nguồn: Băng Cốc (1967)</text>
+            <text x="30" y="164" font-size="12" font-weight="bold" fill="#991b1b">• Khẳng định: 15-12-1997</text>
+            <text x="30" y="184" font-size="12" fill="#1f2937">  (HN Ma-lai-xi-a)</text>
+            <text x="30" y="208" font-size="12" fill="#1f2937">• Văn kiện: Tầm nhìn 2020</text>
+
+            <!-- Nhánh 2: Mục tiêu -->
+            <rect x="283" y="90" width="254" height="145" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="410" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">2. MỤC TIÊU</text>
+            <text x="295" y="140" font-size="12" fill="#1f2937">• Cộng đồng 3 trụ cột</text>
+            <text x="295" y="164" font-size="12" fill="#1f2937">• Liên kết sâu rộng, ràng buộc</text>
+            <text x="295" y="188" font-size="12" font-weight="bold" fill="#b45309">• Pháp lí: Hiến chương ASEAN</text>
+            <text x="295" y="212" font-size="12" fill="#1f2937">• Mở rộng hợp tác bên ngoài</text>
+
+            <!-- Nhánh 3: Kế hoạch -->
+            <rect x="548" y="90" width="254" height="145" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="675" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#15803d">3. KẾ HOẠCH</text>
+            <text x="560" y="140" font-size="12" fill="#1f2937">• Lộ trình 2009–2015 (Thái Lan)</text>
+            <text x="560" y="164" font-size="12" fill="#1f2937">• 22-11-2015: Kí Tuyên bố</text>
+            <text x="560" y="184" font-size="12" fill="#1f2937">  Cu-a-la Lăm-pơ</text>
+            <text x="560" y="212" font-size="12" font-weight="bold" fill="#15803d">→ Thành lập từ 31-12-2015</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Ý tưởng, Mục tiêu và Kế hoạch xây dựng Cộng đồng ASEAN')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: BA TRỤ CỘT CỦA CỘNG ĐỒNG ASEAN
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner amber">
+        <span>2. Ba trụ cột của Cộng đồng ASEAN (APSC – AEC – ASCC)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 27 – 29)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Cộng đồng Chính trị – An ninh ASEAN (APSC):</strong> Nhằm tạo dựng môi trường hoà bình và an ninh ở khu vực, nâng hợp tác chính trị – an ninh lên nấc thang mới cao hơn, chặt chẽ hơn trên cơ sở các nguyên tắc cơ bản của ASEAN.</li>
+            <li><strong>b) Cộng đồng Kinh tế ASEAN (AEC):</strong> Tiếp nối các chương trình hợp tác kinh tế trước đây, mở rộng phạm vi và mức độ hợp tác. Nội dung chính: tạo ra <strong>một thị trường và cơ sở sản xuất chung</strong> (lưu chuyển tự do của <strong>hàng hoá, dịch vụ, đầu tư, vốn và lao động có tay nghề</strong>); xây dựng khu vực kinh tế cạnh tranh cao, năng động, phát triển đồng đều, hội nhập đầy đủ vào kinh tế toàn cầu. <em>(Thương mại Việt Nam – ASEAN tăng từ hơn 41 tỉ USD năm 2016 lên hơn 70 tỉ USD năm 2021).</em></li>
+            <li><strong>c) Cộng đồng Văn hoá – Xã hội ASEAN (ASCC):</strong> Khuôn khổ hợp tác chặt chẽ với quy định và tiêu chuẩn chung nhằm tạo sự hài hoà, bình đẳng, công bằng xã hội, nâng cao ý thức cộng đồng và bản sắc chung ASEAN. Có vai trò <strong>gắn kết và tạo thuận lợi</strong> cho việc xây dựng hai trụ cột Kinh tế và Chính trị – An ninh.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Xây dựng một cộng đồng dựa trên các giá trị và chuẩn mực chung; Tạo dựng một khu vực gắn kết, hoà bình và tự cường với trách nhiệm chung đối với an ninh toàn diện; Hướng tới một khu vực năng động và rộng mở với bên ngoài trong một thế giới ngày càng liên kết và tuỳ thuộc.”
+            <span class="quote-src">— Tư liệu 3 (3 nội dung chính trong Kế hoạch Tổng thể xây dựng APSC 2009 – 2015)</span>
+          </div>
+
+          <div class="quote-box">
+            “Kế hoạch Tổng thể xây dựng Cộng đồng Văn hoá – Xã hội ASEAN (2009) xác định sáu nội dung chính bao gồm: Phát triển con người; Phúc lợi và bảo hiểm xã hội; Bình đẳng xã hội và các quyền; Bảo đảm bền vững về môi trường; Xây dựng bản sắc ASEAN; Thu hẹp khoảng cách phát triển.”
+            <span class="quote-src">— Tư liệu 4 (Bộ Công Thương, Cộng đồng Kinh tế ASEAN 2015, tr. 10)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> <strong>APSC</strong> (Chính trị – An ninh: 3 nội dung chính, môi trường hoà bình) • <strong>AEC</strong> (Kinh tế: thị trường chung, 5 lưu chuyển tự do, VN–ASEAN >41 lên >70 tỉ USD) • <strong>ASCC</strong> (Văn hoá – Xã hội: 6 nội dung chính, bản sắc chung, gắn kết 2 trụ cột kia).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 33%;">Chính trị – An ninh (APSC)</th>
+                <th style="width: 34%;">Kinh tế (AEC)</th>
+                <th style="width: 33%;">Văn hoá – Xã hội (ASCC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Tạo dựng môi trường hoà bình, an ninh khu vực.<br/>
+                  • 3 nội dung chính: (1) Dựa trên giá trị, chuẩn mực chung; (2) Khu vực gắn kết, hoà bình, tự cường, an ninh toàn diện; (3) Năng động, rộng mở với bên ngoài.
+                </td>
+                <td>
+                  • Tạo <strong>thị trường và cơ sở sản xuất chung</strong>: lưu chuyển tự do hàng hoá, dịch vụ, đầu tư, vốn, lao động có tay nghề.<br/>
+                  • Khu vực kinh tế cạnh tranh cao, năng động, phát triển đồng đều, hội nhập kinh tế toàn cầu.
+                </td>
+                <td>
+                  • Tạo sự hài hoà, bình đẳng, công bằng xã hội và bản sắc chung ASEAN.<br/>
+                  • 6 nội dung chính: Phát triển con người; Phúc lợi &amp; BHXH; Bình đẳng &amp; các quyền; Bền vững môi trường; Bản sắc ASEAN; Thu hẹp khoảng cách phát triển.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 2 -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ba trụ cột của Cộng đồng ASEAN (APSC – AEC – ASCC)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="180" y="14" width="460" height="44" rx="10" fill="#b45309"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BA TRỤ CỘT CỦA CỘNG ĐỒNG ASEAN</text>
+
+            <line x1="280" y1="58" x2="145" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="540" y1="58" x2="675" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Cột 1: APSC -->
+            <rect x="18" y="90" width="254" height="160" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="145" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">CHÍNH TRỊ – AN NINH (APSC)</text>
+            <text x="30" y="140" font-size="11.5" fill="#1f2937">• Giá trị và chuẩn mực chung.</text>
+            <text x="30" y="164" font-size="11.5" fill="#1f2937">• Gắn kết, hoà bình, tự cường,</text>
+            <text x="30" y="182" font-size="11.5" fill="#1f2937">  trách nhiệm an ninh toàn diện.</text>
+            <text x="30" y="208" font-size="11.5" fill="#1f2937">• Năng động, rộng mở với</text>
+            <text x="30" y="226" font-size="11.5" fill="#1f2937">  bên ngoài.</text>
+
+            <!-- Cột 2: AEC -->
+            <rect x="283" y="90" width="254" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="410" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">KINH TẾ (AEC)</text>
+            <text x="295" y="140" font-size="11.5" font-weight="bold" fill="#991b1b">• Thị trường &amp; cơ sở SX chung</text>
+            <text x="295" y="162" font-size="11.5" fill="#1f2937">• Lưu chuyển tự do: hàng hoá,</text>
+            <text x="295" y="180" font-size="11.5" fill="#1f2937">  dịch vụ, đầu tư, vốn, LĐ.</text>
+            <text x="295" y="206" font-size="11.5" fill="#1f2937">• Cạnh tranh cao, hội nhập</text>
+            <text x="295" y="224" font-size="11.5" fill="#1f2937">  đầy đủ kinh tế toàn cầu.</text>
+
+            <!-- Cột 3: ASCC -->
+            <rect x="548" y="90" width="254" height="160" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="675" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">VĂN HOÁ – XÃ HỘI (ASCC)</text>
+            <text x="560" y="140" font-size="11.5" fill="#1f2937">• Hài hoà, bình đẳng, công bằng.</text>
+            <text x="560" y="162" font-size="11.5" font-weight="bold" fill="#15803d">• 6 nội dung: Con người, Phúc</text>
+            <text x="560" y="180" font-size="11.5" fill="#1f2937">  lợi, Bình đẳng, Môi trường,</text>
+            <text x="560" y="198" font-size="11.5" fill="#1f2937">  Bản sắc, Thu hẹp khoảng cách.</text>
+            <text x="560" y="224" font-size="11.5" font-weight="bold" fill="#15803d">→ Gắn kết 2 trụ cột còn lại.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: Ba trụ cột của Cộng đồng ASEAN (APSC – AEC – ASCC)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: CỘNG ĐỒNG ASEAN SAU NĂM 2015
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Cộng đồng ASEAN sau năm 2015 (Tầm nhìn, Thách thức &amp; Triển vọng)</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 29 – 30)</h3>
+          <ul class="theory-list">
+            <li><strong>Tầm nhìn ASEAN sau năm 2015:</strong> Tiếp tục củng cố, làm sâu sắc hơn các lĩnh vực hợp tác. Tại <strong>Hội nghị Cấp cao ASEAN lần thứ 37 tại Hà Nội (2020)</strong>, các nước nhất trí xây dựng <strong>Tầm nhìn Cộng đồng ASEAN sau năm 2025</strong>, gắn kết chặt chẽ 3 trụ cột và bổ sung nội dung mới: <strong>chuyển đổi số, kinh tế số, kinh tế xanh...</strong></li>
+            <li><strong>Thách thức trong nội khối:</strong>
+              <br/>• <em>Chính trị:</em> Sự đa dạng về chế độ chính trị; tình hình chính trị ở một số nước còn phức tạp; còn tồn tại một số mâu thuẫn trong quan hệ song phương...
+              <br/>• <em>Kinh tế:</em> Sự chênh lệch về thu nhập, trình độ phát triển giữa các nước gây khó khăn trong hợp tác nội khối; sự tương đồng trong sản xuất một số ngành nghề tạo ra cạnh tranh trong xuất khẩu...
+            </li>
+            <li><strong>Thách thức từ bên ngoài:</strong> Cạnh tranh ảnh hưởng của các nước lớn đối với khu vực; diễn biến phức tạp của tình hình <strong>Biển Đông</strong> và tình hình quốc tế; biến đổi khí hậu, ô nhiễm môi trường, dịch bệnh...</li>
+            <li><strong>Triển vọng:</strong> Tiếp tục phát triển với mức độ liên kết, hợp tác ngày càng sâu rộng trên cả 3 trụ cột; tiếp tục là một trong những khu vực phát triển <strong>năng động nhất</strong> trên thế giới; quan hệ đối ngoại rộng mở, uy tín và vị thế ngày càng cao. <em>(Năm 2021, ASEAN là nền kinh tế lớn thứ 5 thế giới với GDP khoảng 3 300 tỉ USD, dự báo năm 2030 sẽ trở thành nền kinh tế lớn thứ 4 thế giới).</em></li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3:</strong> HN Cấp cao 37 Hà Nội (2020) → <strong>Tầm nhìn sau 2025</strong> (chuyển đổi số, kinh tế số, kinh tế xanh) • Thách thức nội khối (chế độ CT đa dạng, chênh lệch trình độ) &amp; bên ngoài (nước lớn, Biển Đông, biến đổi khí hậu) • Triển vọng: <strong>2021 đứng thứ 5</strong> (3 300 tỉ USD), <strong>2030 dự báo thứ 4</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">Thách thức nội khối</th>
+                <th style="width: 33%;">Thách thức bên ngoài</th>
+                <th style="width: 33%;">Triển vọng phát triển</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • <strong>Chính trị:</strong> Đa dạng chế độ chính trị, tình hình phức tạp ở một số nước, mâu thuẫn song phương.<br/>
+                  • <strong>Kinh tế:</strong> Chênh lệch thu nhập, trình độ phát triển; tương đồng ngành nghề gây cạnh tranh xuất khẩu.
+                </td>
+                <td>
+                  • Cạnh tranh ảnh hưởng của các nước lớn.<br/>
+                  • Diễn biến phức tạp ở Biển Đông và quốc tế.<br/>
+                  • Biến đổi khí hậu, ô nhiễm môi trường, dịch bệnh...
+                </td>
+                <td>
+                  • Liên kết ngày càng sâu rộng trên cả 3 trụ cột.<br/>
+                  • Khu vực phát triển năng động nhất thế giới (2021 thứ 5, dự báo 2030 thứ 4).<br/>
+                  • Đối ngoại rộng mở, vị thế và uy tín ngày càng cao.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG Mục 3 -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Cộng đồng ASEAN sau năm 2015 – Tầm nhìn, Thách thức và Triển vọng')">
+            <rect x="0" y="0" width="820" height="260" rx="12" fill="#ffffff"/>
+            <rect x="170" y="14" width="480" height="44" rx="10" fill="#15803d"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">CỘNG ĐỒNG ASEAN SAU NĂM 2015</text>
+
+            <line x1="280" y1="58" x2="145" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="540" y1="58" x2="675" y2="90" stroke="#15803d" stroke-width="2.5"/>
+
+            <!-- Cột 1: Tầm nhìn -->
+            <rect x="18" y="90" width="254" height="155" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="145" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">TẦM NHÌN SAU 2025</text>
+            <text x="30" y="140" font-size="11.5" font-weight="bold" fill="#1e40af">• HN cấp cao 37 (Hà Nội, 2020)</text>
+            <text x="30" y="164" font-size="11.5" fill="#1f2937">• Gắn kết chặt chẽ 3 trụ cột.</text>
+            <text x="30" y="188" font-size="11.5" fill="#1f2937">• Bổ sung nội dung mới:</text>
+            <text x="30" y="210" font-size="11.5" font-weight="bold" fill="#1e40af">  Chuyển đổi số, kinh tế số,</text>
+            <text x="30" y="228" font-size="11.5" font-weight="bold" fill="#1e40af">  kinh tế xanh...</text>
+
+            <!-- Cột 2: Thách thức -->
+            <rect x="283" y="90" width="254" height="155" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="410" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">THÁCH THỨC</text>
+            <text x="295" y="138" font-size="11.5" font-weight="bold" fill="#991b1b">• Nội khối:</text>
+            <text x="295" y="156" font-size="11.5" fill="#1f2937">  Chế độ CT đa dạng; chênh lệch</text>
+            <text x="295" y="174" font-size="11.5" fill="#1f2937">  thu nhập, cạnh tranh xuất khẩu.</text>
+            <text x="295" y="198" font-size="11.5" font-weight="bold" fill="#b45309">• Bên ngoài:</text>
+            <text x="295" y="216" font-size="11.5" fill="#1f2937">  Nước lớn, Biển Đông, biến đổi</text>
+            <text x="295" y="234" font-size="11.5" fill="#1f2937">  khí hậu, ô nhiễm, dịch bệnh.</text>
+
+            <!-- Cột 3: Triển vọng -->
+            <rect x="548" y="90" width="254" height="155" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="675" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">TRIỂN VỌNG</text>
+            <text x="560" y="140" font-size="11.5" fill="#1f2937">• Liên kết ngày càng sâu rộng.</text>
+            <text x="560" y="164" font-size="11.5" fill="#1f2937">• Khu vực năng động nhất TG.</text>
+            <text x="560" y="188" font-size="11.5" font-weight="bold" fill="#15803d">• 2021: KT lớn thứ 5 (3.300 tỉ)</text>
+            <text x="560" y="210" font-size="11.5" font-weight="bold" fill="#15803d">• 2030: Dự báo lớn thứ 4 TG.</text>
+            <text x="560" y="232" font-size="11.5" fill="#1f2937">• Đối ngoại rộng mở, vị thế cao.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: Cộng đồng ASEAN sau năm 2015 – Tầm nhìn, Thách thức và Triển vọng')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (CHUẨN 100% ĐỀ THI TỐT NGHIỆP THPT)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 5 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT TỪ 2025)</span>
+        <span class="timer-badge" id="examTimer">⏱️ 00:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn Bộ GD&amp;ĐT (28 câu = 10,0 điểm):</strong><br/>
+          • <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên cân đối 8 câu từ mỗi mục, 0,25 điểm/câu.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Gồm 2 câu tổng hợp toàn bài + 2 câu rút ngẫu nhiên. Mỗi câu tối đa 1,0 điểm (đúng 1 ý: <strong>0,1đ</strong>; 2 ý: <strong>0,25đ</strong>; 3 ý: <strong>0,5đ</strong>; 4 ý: <strong>1,0đ</strong>).
+        </div>
+        <div id="quiz-exam"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI 5
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng tổng kết nhanh toàn bộ Bài 5: Cộng đồng ASEAN</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nội dung</th>
+              <th style="width: 76%;">Kiến thức cốt lõi cần ghi nhớ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Từ ý tưởng đến hiện thực</strong></td>
+              <td>Khởi nguồn: Tuyên bố Băng Cốc (1967) → Khẳng định: Tầm nhìn ASEAN 2020 (Ma-lai-xi-a, 15-12-1997) → Mục tiêu 3 trụ cột: Thoả ước Ba-li II (2003), cơ sở pháp lí Hiến chương ASEAN → Lộ trình 2009–2015 (Thái Lan, 2009) → Kí Tuyên bố Cu-a-la Lăm-pơ (22-11-2015) → Thành lập chính thức <strong>31 – 12 – 2015</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Ba trụ cột</strong></td>
+              <td>• <strong>APSC (Chính trị – An ninh):</strong> Hoà bình, an ninh, 3 nội dung chính.<br/>• <strong>AEC (Kinh tế):</strong> Thị trường và cơ sở sản xuất chung, lưu chuyển tự do 5 yếu tố, hội nhập toàn cầu.<br/>• <strong>ASCC (Văn hoá – Xã hội):</strong> Hài hoà, công bằng, bản sắc chung, 6 nội dung chính, gắn kết 2 trụ cột kia.</td>
+            </tr>
+            <tr>
+              <td><strong>3. ASEAN sau 2015</strong></td>
+              <td>HN cấp cao 37 Hà Nội (2020) thông qua xây dựng Tầm nhìn sau 2025 (chuyển đổi số, kinh tế số, kinh tế xanh). Đối mặt thách thức nội khối &amp; bên ngoài nhưng triển vọng năng động (2021 kinh tế thứ 5 thế giới, dự báo 2030 thứ 4).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 5 – Lịch sử 12 (Kết nối tri thức) • Chuẩn cấu trúc thi THPT từ 2025 (6,0đ TN + 4,0đ Đ/S)
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Sử 12 - Bài 5";
+    const LESSON_NAME = "Sử 12 - Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực";
+
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI 3 MỤC (36 TN + 6 Đ/S)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Ý tưởng, Mục tiêu, Kế hoạch)",
+        mcq: [
+          {
+            q: "Tem “Chào mừng Cộng đồng ASEAN” do các hoạ sĩ Việt Nam thiết kế và phát hành năm 2015 mang thông điệp nào sau đây?",
+            opts: [
+              "“Một Tầm nhìn, một Bản sắc, một Cộng đồng”.",
+              "“Đoàn kết, hợp tác, cùng phát triển bền vững”.",
+              "“Hoà bình, độc lập, trung lập và tự cường”.",
+              "“Một thị trường, một đồng tiền, một chính phủ”."
+            ],
+            ans: 0,
+            exp: "Tem 'Chào mừng Cộng đồng ASEAN' (2015) mang thông điệp: 'Một Tầm nhìn, một Bản sắc, một Cộng đồng'."
+          },
+          {
+            q: "Ý tưởng xây dựng Cộng đồng ASEAN đã khởi nguồn từ văn kiện nào khi ASEAN mới thành lập?",
+            opts: [
+              "Tuyên bố Băng Cốc (1967).",
+              "Thoả ước Ba-li II (2003).",
+              "Tuyên bố Cu-a-la Lăm-pơ (2015).",
+              "Hiến chương Liên hợp quốc (1945)."
+            ],
+            ans: 0,
+            exp: "Ý tưởng xây dựng Cộng đồng ASEAN khởi nguồn từ Tuyên bố Băng Cốc (1967) với mục tiêu xây dựng một cộng đồng thịnh vượng và hoà bình ở Đông Nam Á."
+          },
+          {
+            q: "ASEAN chính thức khẳng định ý tưởng thành lập Cộng đồng ASEAN tại Hội nghị cấp cao ASEAN không chính thức được tổ chức ở đâu vào năm 1997?",
+            opts: [
+              "Ma-lai-xi-a.",
+              "Thái Lan.",
+              "Việt Nam.",
+              "Xin-ga-po."
+            ],
+            ans: 0,
+            exp: "Ngày 15 – 12 – 1997, tại Hội nghị cấp cao ASEAN không chính thức ở Ma-lai-xi-a, ASEAN chính thức khẳng định ý tưởng thành lập Cộng đồng ASEAN."
+          },
+          {
+            q: "Văn kiện nào được thông qua tại Hội nghị cấp cao ASEAN không chính thức ở Ma-lai-xi-a (1997), nêu rõ việc xây dựng Cộng đồng ASEAN?",
+            opts: [
+              "Tầm nhìn ASEAN 2020.",
+              "Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015).",
+              "Tuyên bố Cu-a-la Lăm-pơ.",
+              "Tầm nhìn Cộng đồng ASEAN sau năm 2025."
+            ],
+            ans: 0,
+            exp: "Tại Hội nghị cấp cao ở Ma-lai-xi-a (1997), các nước thành viên thông qua văn kiện Tầm nhìn ASEAN 2020."
+          },
+          {
+            q: "Theo Tầm nhìn ASEAN 2020, toàn bộ Đông Nam Á sẽ trở thành một cộng đồng ASEAN gắn bó với nhau bằng yếu tố nào?",
+            opts: [
+              "Một bản sắc chung của khu vực.",
+              "Một chế độ chính trị thống nhất.",
+              "Một liên minh quân sự phòng thủ chung.",
+              "Một ngôn ngữ duy nhất trong khu vực."
+            ],
+            ans: 0,
+            exp: "Tư liệu 1 (Tầm nhìn ASEAN 2020): Toàn bộ Đông Nam Á sẽ là một cộng đồng ASEAN, nhận thức mối liên hệ lịch sử, hiểu rõ di sản văn hoá và gắn bó bằng một bản sắc chung."
+          },
+          {
+            q: "Mục tiêu xây dựng Cộng đồng ASEAN là đưa ASEAN trở thành cộng đồng với ba trụ cột có mức độ liên kết sâu rộng hơn, ràng buộc hơn trên cơ sở pháp lí nào?",
+            opts: [
+              "Hiến chương ASEAN.",
+              "Tuyên bố Băng Cốc.",
+              "Công ước về Luật Biển (UNCLOS).",
+              "Hiệp định Giơ-ne-vơ."
+            ],
+            ans: 0,
+            exp: "Mục tiêu xây dựng Cộng đồng ASEAN là liên kết sâu rộng, ràng buộc hơn trên cơ sở pháp lí là Hiến chương ASEAN."
+          },
+          {
+            q: "Văn kiện nào năm 2003 đã khẳng định Cộng đồng ASEAN sẽ được thành lập gồm ba trụ cột: chính trị – an ninh, kinh tế và văn hoá – xã hội?",
+            opts: [
+              "Thoả ước Ba-li II (2003).",
+              "Tuyên bố Băng Cốc (1967).",
+              "Tầm nhìn ASEAN 2020 (1997).",
+              "Tuyên bố Cu-a-la Lăm-pơ (2015)."
+            ],
+            ans: 0,
+            exp: "Thoả ước Ba-li II (2003) nêu rõ Cộng đồng ASEAN gồm 3 trụ cột gắn kết chặt chẽ vì hoà bình, ổn định lâu dài và cùng thịnh vượng."
+          },
+          {
+            q: "Văn bản “Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015)” được thông qua tại Hội nghị cấp cao ASEAN lần thứ 14 tổ chức ở quốc gia nào?",
+            opts: [
+              "Thái Lan (năm 2009).",
+              "In-đô-nê-xi-a (năm 2003).",
+              "Ma-lai-xi-a (năm 2015).",
+              "Việt Nam (năm 2020)."
+            ],
+            ans: 0,
+            exp: "Văn bản 'Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015)' được thông qua tại Hội nghị cấp cao ASEAN 14 ở Thái Lan (2009)."
+          },
+          {
+            q: "Về quan hệ đối ngoại trong kế hoạch xây dựng Cộng đồng ASEAN, ASEAN mở rộng hợp tác với bên ngoài thông qua cơ chế hợp tác khu vực do ai giữ vai trò chủ đạo?",
+            opts: [
+              "Do ASEAN giữ vai trò chủ đạo.",
+              "Do Liên hợp quốc giữ vai trò chủ đạo.",
+              "Do các cường quốc bên ngoài giữ vai trò chủ đạo.",
+              "Do Liên minh châu Âu giữ vai trò chủ đạo."
+            ],
+            ans: 0,
+            exp: "ASEAN tăng cường mở rộng quan hệ hợp tác với bên ngoài thông qua cơ chế hợp tác khu vực do ASEAN giữ vai trò chủ đạo."
+          },
+          {
+            q: "Ngày 22 – 11 – 2015, các nhà lãnh đạo ASEAN đã kí văn kiện nào để chính thức thành lập Cộng đồng ASEAN?",
+            opts: [
+              "Tuyên bố Cu-a-la Lăm-pơ.",
+              "Tuyên bố Băng Cốc.",
+              "Thoả ước Ba-li II.",
+              "Tầm nhìn ASEAN 2020."
+            ],
+            ans: 0,
+            exp: "Ngày 22 – 11 – 2015, các nhà lãnh đạo ASEAN kí Tuyên bố Cu-a-la Lăm-pơ chính thức thành lập Cộng đồng ASEAN."
+          },
+          {
+            q: "Theo Tuyên bố Cu-a-la Lăm-pơ (22 – 11 – 2015), Cộng đồng ASEAN chính thức được thành lập kể từ ngày nào?",
+            opts: [
+              "Ngày 31 – 12 – 2015.",
+              "Ngày 8 – 8 – 2015.",
+              "Ngày 15 – 12 – 1997.",
+              "Ngày 1 – 1 – 2020."
+            ],
+            ans: 0,
+            exp: "Cộng đồng ASEAN chính thức được thành lập kể từ ngày 31 – 12 – 2015."
+          },
+          {
+            q: "Việc thông qua và thực hiện “Lộ trình xây dựng Cộng đồng ASEAN (2009 – 2015)” kéo dài trong bao nhiêu năm trước khi Cộng đồng ASEAN ra đời?",
+            opts: [
+              "Sáu năm (2009 – 2015).",
+              "Ba năm (2012 – 2015).",
+              "Mười năm (2005 – 2015).",
+              "Hai mươi năm (1995 – 2015)."
+            ],
+            ans: 0,
+            exp: "Sau sáu năm thực hiện Lộ trình (2009 – 2015), ASEAN đã hoàn thành về cơ bản các kế hoạch xây dựng cộng đồng."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Toàn bộ Đông Nam Á sẽ là một cộng đồng ASEAN, nhận thức được các mối liên hệ lịch sử của mình, hiểu rõ di sản văn hoá của mình và gắn bó với nhau bằng một bản sắc chung của khu vực.” (Theo Tầm nhìn ASEAN 2020)",
+            items: [
+              { text: "Đoạn tư liệu trích từ văn kiện Tầm nhìn ASEAN 2020 được thông qua năm 1997 tại Ma-lai-xi-a.", ans: true, exp: "Đúng. Văn kiện Tầm nhìn ASEAN 2020 được thông qua ngày 15 – 12 – 1997 tại Ma-lai-xi-a." },
+              { text: "Tầm nhìn ASEAN 2020 hướng tới một cộng đồng Đông Nam Á gắn bó với nhau bằng một bản sắc chung của khu vực.", ans: true, exp: "Đúng. Nội dung này được nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Theo tư liệu, việc xây dựng Cộng đồng ASEAN đòi hỏi các nước phải xoá bỏ hoàn toàn di sản văn hoá truyền thống của mình.", ans: false, exp: "Sai. Tư liệu nhấn mạnh các nước cần hiểu rõ di sản văn hoá của mình và gắn bó bằng bản sắc chung." },
+              { text: "Ý tưởng xây dựng Cộng đồng ASEAN đã khởi nguồn từ Tuyên bố Băng Cốc năm 1967.", ans: true, exp: "Đúng. Tuyên bố Băng Cốc (1967) đã nêu mục tiêu xây dựng cộng đồng thịnh vượng và hoà bình." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Cộng đồng ASEAN sẽ được thành lập gồm ba trụ cột là hợp tác chính trị và an ninh, hợp tác kinh tế và hợp tác văn hoá – xã hội được gắn kết chặt chẽ và cùng tăng cường cho mục đích đảm bảo hoà bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.” (Trích Thoả ước Ba-li II, 2003)",
+            items: [
+              { text: "Thoả ước Ba-li II (2003) xác định Cộng đồng ASEAN được xây dựng dựa trên ba trụ cột gắn kết chặt chẽ.", ans: true, exp: "Đúng. Ba trụ cột là chính trị – an ninh, kinh tế và văn hoá – xã hội." },
+              { text: "Mục đích của việc gắn kết ba trụ cột là đảm bảo hoà bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.", ans: true, exp: "Đúng. Nội dung này được khẳng định rõ trong Thoả ước Ba-li II." },
+              { text: "Cơ sở pháp lí cho sự liên kết sâu rộng và ràng buộc hơn của Cộng đồng ASEAN là Hiến chương ASEAN.", ans: true, exp: "Đúng. Hiến chương ASEAN là cơ sở pháp lí quan trọng của Cộng đồng ASEAN." },
+              { text: "Cộng đồng ASEAN chính thức được thành lập ngay trong năm 2003 sau khi kí Thoả ước Ba-li II.", ans: false, exp: "Sai. Cộng đồng ASEAN chính thức được thành lập kể từ ngày 31 – 12 – 2015." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Ba trụ cột ASEAN)",
+        mcq: [
+          {
+            q: "Ba trụ cột của Cộng đồng ASEAN bao gồm những cộng đồng nào sau đây?",
+            opts: [
+              "Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hoá – Xã hội (ASCC).",
+              "Cộng đồng Quân sự, Cộng đồng Tài chính và Cộng đồng Giáo dục.",
+              "Cộng đồng Kinh tế, Cộng đồng Ngoại giao và Cộng đồng Khoa học – Công nghệ.",
+              "Cộng đồng Chính trị, Cộng đồng Nông nghiệp và Cộng đồng Du lịch."
+            ],
+            ans: 0,
+            exp: "Ba trụ cột gồm: Cộng đồng Chính trị – An ninh ASEAN (APSC), Cộng đồng Kinh tế ASEAN (AEC) và Cộng đồng Văn hoá – Xã hội ASEAN (ASCC)."
+          },
+          {
+            q: "Mục tiêu chính của Cộng đồng Chính trị – An ninh ASEAN (APSC) là gì?",
+            opts: [
+              "Tạo dựng môi trường hoà bình và an ninh ở khu vực, nâng hợp tác chính trị – an ninh lên nấc thang mới cao hơn, chặt chẽ hơn.",
+              "Thành lập một liên minh quân sự chung có quân đội thường trực cho cả Đông Nam Á.",
+              "Xây dựng một thị trường tự do lưu chuyển hàng hoá và vốn đầu tư.",
+              "Phát hành một đồng tiền chung duy nhất cho 10 quốc gia thành viên."
+            ],
+            ans: 0,
+            exp: "APSC nhằm tạo dựng môi trường hoà bình và an ninh khu vực, nâng hợp tác chính trị – an ninh lên nấc thang mới trên cơ sở nguyên tắc cơ bản của ASEAN."
+          },
+          {
+            q: "Kế hoạch Tổng thể xây dựng Cộng đồng Chính trị – An ninh ASEAN (2009 – 2015) bao gồm mấy nội dung chính?",
+            opts: [
+              "Ba nội dung chính.",
+              "Hai nội dung chính.",
+              "Sáu nội dung chính.",
+              "Năm nội dung chính."
+            ],
+            ans: 0,
+            exp: "Tư liệu 3 nêu rõ Kế hoạch Tổng thể xây dựng APSC (2009 – 2015) gồm 3 nội dung chính."
+          },
+          {
+            q: "Nội dung nào sau đây thuộc Kế hoạch Tổng thể xây dựng Cộng đồng Chính trị – An ninh ASEAN (APSC)?",
+            opts: [
+              "Tạo dựng một khu vực gắn kết, hoà bình và tự cường với trách nhiệm chung đối với an ninh toàn diện.",
+              "Tạo ra một thị trường và cơ sở sản xuất chung với sự lưu chuyển tự do của hàng hoá.",
+              "Phát triển hệ thống phúc lợi và bảo hiểm xã hội cho người dân.",
+              "Thu hẹp khoảng cách phát triển về thu nhập giữa các địa phương."
+            ],
+            ans: 0,
+            exp: "Khu vực gắn kết, hoà bình, tự cường với trách nhiệm chung đối với an ninh toàn diện là nội dung cốt lõi của APSC."
+          },
+          {
+            q: "Cộng đồng Kinh tế ASEAN (AEC) hướng tới tạo ra một thị trường và cơ sở sản xuất chung, trong đó có sự lưu chuyển tự do của những yếu tố nào?",
+            opts: [
+              "Hàng hoá, dịch vụ, đầu tư, vốn và lao động có tay nghề.",
+              "Chỉ duy nhất hàng hoá nông sản và nguyên liệu thô.",
+              "Chỉ vốn đầu tư và vũ khí quốc phòng.",
+              "Tất cả mọi loại lao động phổ thông không cần tay nghề."
+            ],
+            ans: 0,
+            exp: "AEC tạo ra thị trường và cơ sở sản xuất chung với sự lưu chuyển tự do của hàng hoá, dịch vụ, đầu tư, vốn và lao động có tay nghề."
+          },
+          {
+            q: "Bên cạnh việc tạo thị trường chung, Cộng đồng Kinh tế ASEAN (AEC) còn hướng tới xây dựng khu vực kinh tế như thế nào?",
+            opts: [
+              "Có sức cạnh tranh cao, năng động, phát triển đồng đều, hội nhập đầy đủ vào nền kinh tế toàn cầu.",
+              "Khép kín, hạn chế tối đa giao thương với các nước ngoài Đông Nam Á.",
+              "Chỉ tập trung phát triển nông nghiệp truyền thống.",
+              "Hoạt động theo cơ chế kế hoạch hoá tập trung bao cấp."
+            ],
+            ans: 0,
+            exp: "AEC hướng tới khu vực kinh tế có sức cạnh tranh cao, năng động, phát triển đồng đều, hội nhập đầy đủ vào nền kinh tế toàn cầu."
+          },
+          {
+            q: "Sau khi Cộng đồng Kinh tế ASEAN (AEC) thành lập, kim ngạch thương mại giữa Việt Nam và ASEAN đã tăng trưởng như thế nào trong giai đoạn 2016 – 2021?",
+            opts: [
+              "Tăng từ hơn 41 tỉ USD (2016) lên hơn 70 tỉ USD (2021).",
+              "Giảm từ 70 tỉ USD (2016) xuống còn 41 tỉ USD (2021).",
+              "Giữ nguyên ở mức 20 tỉ USD trong suốt 5 năm.",
+              "Chỉ tăng nhẹ từ 10 tỉ USD lên 12 tỉ USD."
+            ],
+            ans: 0,
+            exp: "Mục 'Em có biết?' SGK trang 28: Thương mại Việt Nam – ASEAN tăng từ hơn 41 tỉ USD (2016) lên hơn 70 tỉ USD (2021)."
+          },
+          {
+            q: "Cộng đồng Văn hoá – Xã hội ASEAN (ASCC) được xây dựng nhằm mục tiêu cơ bản nào?",
+            opts: [
+              "Tạo sự hài hoà, bình đẳng và công bằng xã hội, nâng cao ý thức về cộng đồng và bản sắc chung ASEAN.",
+              "Xây dựng các căn cứ quân sự chung trên Biển Đông.",
+              "Xoá bỏ hoàn toàn hàng rào thuế quan giữa các nước thành viên.",
+              "Thống nhất hệ thống pháp luật hình sự của 10 nước."
+            ],
+            ans: 0,
+            exp: "ASCC là khuôn khổ hợp tác chặt chẽ nhằm tạo sự hài hoà, bình đẳng, công bằng xã hội, nâng cao ý thức cộng đồng và bản sắc chung."
+          },
+          {
+            q: "Kế hoạch Tổng thể xây dựng Cộng đồng Văn hoá – Xã hội ASEAN (2009) xác định bao nhiêu nội dung chính?",
+            opts: [
+              "Sáu nội dung chính.",
+              "Ba nội dung chính.",
+              "Bốn nội dung chính.",
+              "Tám nội dung chính."
+            ],
+            ans: 0,
+            exp: "Tư liệu 4: Kế hoạch Tổng thể xây dựng ASCC (2009) xác định 6 nội dung chính."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG nằm trong sáu nội dung chính của Cộng đồng Văn hoá – Xã hội ASEAN (ASCC)?",
+            opts: [
+              "Thành lập liên minh quân sự phòng thủ chung.",
+              "Phát triển con người; phúc lợi và bảo hiểm xã hội.",
+              "Bình đẳng xã hội và các quyền; bảo đảm bền vững về môi trường.",
+              "Xây dựng bản sắc ASEAN; thu hẹp khoảng cách phát triển."
+            ],
+            ans: 0,
+            exp: "6 nội dung chính của ASCC không bao gồm liên minh quân sự (ASEAN cũng không phải là khối quân sự)."
+          },
+          {
+            q: "Trụ cột Cộng đồng Văn hoá – Xã hội ASEAN (ASCC) có vai trò như thế nào đối với hai trụ cột còn lại của Cộng đồng ASEAN?",
+            opts: [
+              "Gắn kết và tạo thuận lợi cho việc xây dựng hai trụ cột Kinh tế và Chính trị – An ninh.",
+              "Hoạt động độc lập hoàn toàn, không liên quan đến hai trụ cột còn lại.",
+              "Thay thế hoàn toàn vai trò của Cộng đồng Kinh tế ASEAN.",
+              "Chỉ được triển khai sau khi hai trụ cột kia hoàn thành xong."
+            ],
+            ans: 0,
+            exp: "Có nền tảng từ các giá trị văn hoá truyền thống lâu đời, ASCC là trụ cột quan trọng gắn kết và tạo thuận lợi cho hai trụ cột Kinh tế và Chính trị – An ninh."
+          },
+          {
+            q: "Cộng đồng Kinh tế ASEAN (AEC) là sự tiếp nối của quá trình nào trước đây của tổ chức ASEAN?",
+            opts: [
+              "Các chương trình hợp tác kinh tế của ASEAN trước đây, được mở rộng hơn về phạm vi và mức độ.",
+              "Các hiệp ước phân chia phạm vi ảnh hưởng của Hội nghị I-an-ta.",
+              "Kế hoạch giải trừ quân bị của Liên hợp quốc.",
+              "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)."
+            ],
+            ans: 0,
+            exp: "AEC là sự tiếp nối các chương trình hợp tác kinh tế của ASEAN trước đây, được mở rộng hơn về phạm vi, mức độ hợp tác kinh tế, thương mại."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Kế hoạch Tổng thể xây dựng Cộng đồng Chính trị – An ninh ASEAN (2009 – 2015) bao gồm ba nội dung chính: ‘Xây dựng một cộng đồng dựa trên các giá trị và chuẩn mực chung; Tạo dựng một khu vực gắn kết, hoà bình và tự cường với trách nhiệm chung đối với an ninh toàn diện; Hướng tới một khu vực năng động và rộng mở với bên ngoài trong một thế giới ngày càng liên kết và tuỳ thuộc’.” (Cổng Thông tin ASEAN – Việt Nam)",
+            items: [
+              { text: "Cộng đồng Chính trị – An ninh ASEAN (APSC) hướng tới xây dựng cộng đồng dựa trên các giá trị và chuẩn mực chung.", ans: true, exp: "Đúng. Đây là nội dung chính thứ nhất trong Kế hoạch Tổng thể APSC." },
+              { text: "APSC chủ trương đóng cửa khu vực, hạn chế liên kết với các quốc gia bên ngoài Đông Nam Á.", ans: false, exp: "Sai. APSC hướng tới một khu vực năng động và rộng mở với bên ngoài." },
+              { text: "APSC đề cao trách nhiệm chung đối với an ninh toàn diện của khu vực.", ans: true, exp: "Đúng. Nội dung này được nêu trực tiếp trong Tư liệu 3." },
+              { text: "Việc xây dựng APSC được tiến hành trên cơ sở các nguyên tắc cơ bản của ASEAN.", ans: true, exp: "Đúng. APSC nâng hợp tác chính trị – an ninh lên nấc thang mới trên cơ sở các nguyên tắc cơ bản của ASEAN." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Kế hoạch Tổng thể xây dựng Cộng đồng Văn hoá – Xã hội ASEAN (2009) xác định sáu nội dung chính bao gồm: Phát triển con người; Phúc lợi và bảo hiểm xã hội; Bình đẳng xã hội và các quyền; Bảo đảm bền vững về môi trường; Xây dựng bản sắc ASEAN; Thu hẹp khoảng cách phát triển.” (Bộ Công Thương, Cộng đồng Kinh tế ASEAN 2015, tr. 10)",
+            items: [
+              { text: "Phát triển con người và bảo đảm bền vững về môi trường là hai trong sáu nội dung chính của Cộng đồng Văn hoá – Xã hội ASEAN.", ans: true, exp: "Đúng. Cả hai nội dung đều nằm trong 6 nội dung chính của ASCC." },
+              { text: "Thu hẹp khoảng cách phát triển và xây dựng bản sắc ASEAN thuộc nội dung của trụ cột ASCC.", ans: true, exp: "Đúng. Được nêu rõ trong Tư liệu 4." },
+              { text: "Cộng đồng Kinh tế ASEAN (AEC) và Cộng đồng Văn hoá – Xã hội ASEAN (ASCC) là hai trụ cột tách biệt, không hỗ trợ nhau.", ans: false, exp: "Sai. ASCC có vai trò gắn kết và tạo thuận lợi cho việc xây dựng hai trụ cột Kinh tế và Chính trị – An ninh." },
+              { text: "Sau khi AEC thành lập, thương mại giữa Việt Nam và ASEAN tăng trưởng mạnh từ hơn 41 tỉ USD (2016) lên hơn 70 tỉ USD (2021).", ans: true, exp: "Đúng. Đây là dẫn chứng thực tiễn về hiệu quả của AEC đối với Việt Nam." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (ASEAN sau năm 2015)",
+        mcq: [
+          {
+            q: "Định hướng chung của các nước ASEAN cho giai đoạn phát triển mới sau năm 2015 là gì?",
+            opts: [
+              "Tiếp tục củng cố, làm sâu sắc hơn các lĩnh vực hợp tác.",
+              "Tạm dừng mở rộng hợp tác với các đối tác bên ngoài.",
+              "Chuyển trọng tâm hoàn toàn sang hợp tác quân sự.",
+              "Thu hẹp phạm vi hoạt động của Cộng đồng Kinh tế ASEAN."
+            ],
+            ans: 0,
+            exp: "Sau khi thành lập Cộng đồng ASEAN (2015), các nước tiếp tục định hướng củng cố, làm sâu sắc hơn các lĩnh vực hợp tác."
+          },
+          {
+            q: "Hội nghị Cấp cao ASEAN lần thứ 37 (năm 2020) nhất trí thông qua việc xây dựng Tầm nhìn Cộng đồng ASEAN sau năm 2025 được tổ chức tại đâu?",
+            opts: [
+              "Hà Nội (Việt Nam).",
+              "Băng Cốc (Thái Lan).",
+              "Cu-a-la Lăm-pơ (Ma-lai-xi-a).",
+              "Gia-các-ta (In-đô-nê-xi-a)."
+            ],
+            ans: 0,
+            exp: "Hội nghị Cấp cao ASEAN lần thứ 37 tại Hà Nội (2020) đã nhất trí thông qua việc xây dựng Tầm nhìn Cộng đồng ASEAN sau năm 2025."
+          },
+          {
+            q: "Tầm nhìn Cộng đồng ASEAN sau năm 2025 đã bổ sung những nội dung hợp tác mới nào sau đây cho phù hợp với xu thế thời đại?",
+            opts: [
+              "Chuyển đổi số, phát triển nền kinh tế số, kinh tế xanh...",
+              "Khôi phục kinh tế kế hoạch hoá tập trung.",
+              "Thành lập khối quân sự đối đầu với các nước lớn.",
+              "Chấm dứt hợp tác về văn hoá – xã hội."
+            ],
+            ans: 0,
+            exp: "Tầm nhìn Cộng đồng ASEAN sau năm 2025 gắn kết 3 trụ cột và bổ sung nội dung mới như: chuyển đổi số, phát triển nền kinh tế số, kinh tế xanh..."
+          },
+          {
+            q: "Thách thức cơ bản về chính trị trong nội khối của Cộng đồng ASEAN hiện nay là gì?",
+            opts: [
+              "Sự đa dạng về chế độ chính trị, tình hình chính trị ở một số nước còn phức tạp, còn tồn tại một số mâu thuẫn song phương.",
+              "Tất cả các nước thành viên đều có chung một chế độ chính trị nên thiếu đa dạng.",
+              "Không còn bất kì mâu thuẫn song phương nào giữa các nước thành viên.",
+              "Sự thống nhất hoàn toàn về trình độ phát triển chính trị."
+            ],
+            ans: 0,
+            exp: "Trong nội khối về chính trị: sự đa dạng về chế độ chính trị, tình hình chính trị phức tạp ở một số nước, còn một số mâu thuẫn song phương."
+          },
+          {
+            q: "Thách thức cơ bản về kinh tế trong nội khối của Cộng đồng ASEAN là gì?",
+            opts: [
+              "Sự chênh lệch về thu nhập, trình độ phát triển giữa các nước và sự tương đồng ngành nghề gây cạnh tranh xuất khẩu.",
+              "Các nước ASEAN không có bất kì ngành hàng xuất khẩu nào.",
+              "Thu nhập bình quân đầu người giữa các nước ASEAN hoàn toàn bằng nhau.",
+              "ASEAN không có quan hệ thương mại với các nước ngoài khu vực."
+            ],
+            ans: 0,
+            exp: "Về kinh tế nội khối: chênh lệch thu nhập, trình độ phát triển gây khó khăn hợp tác; tương đồng một số ngành nghề tạo cạnh tranh trong xuất khẩu."
+          },
+          {
+            q: "Nội dung nào sau đây là thách thức từ bên ngoài tác động đến Cộng đồng ASEAN?",
+            opts: [
+              "Cạnh tranh ảnh hưởng của các nước lớn đối với khu vực và diễn biến phức tạp của tình hình Biển Đông.",
+              "Sự chênh lệch về trình độ phát triển kinh tế giữa các nước thành viên ASEAN.",
+              "Sự đa dạng về chế độ chính trị giữa các nước Đông Nam Á.",
+              "Sự tương đồng trong sản xuất một số mặt hàng xuất khẩu nội khối."
+            ],
+            ans: 0,
+            exp: "Cạnh tranh ảnh hưởng của nước lớn và diễn biến phức tạp ở Biển Đông là thách thức từ bên ngoài; 3 phương án còn lại là thách thức nội khối."
+          },
+          {
+            q: "Những thách thức phi truyền thống từ bên ngoài nào đang tác động mạnh đến Cộng đồng ASEAN?",
+            opts: [
+              "Biến đổi khí hậu, ô nhiễm môi trường, dịch bệnh...",
+              "Chạy đua vũ trang trong Chiến tranh lạnh.",
+              "Sự tồn tại của chế độ thuộc địa kiểu cũ.",
+              "Sự chia rẽ bởi Trật tự hai cực I-an-ta."
+            ],
+            ans: 0,
+            exp: "Các thách thức toàn cầu như biến đổi khí hậu, ô nhiễm môi trường, dịch bệnh đang tác động trực tiếp đến Cộng đồng ASEAN."
+          },
+          {
+            q: "Để vượt qua những thách thức trong nội khối và từ bên ngoài, các nước ASEAN đã và đang thực hiện biện pháp nào?",
+            opts: [
+              "Đẩy nhanh quá trình triển khai các kế hoạch đã đề ra vì lợi ích chung, lâu dài của cả cộng đồng.",
+              "Giải thể Cộng đồng Kinh tế ASEAN để mỗi nước tự phát triển riêng.",
+              "Tạm ngừng đối thoại với tất cả các cường quốc bên ngoài.",
+              "Chỉ tập trung giải quyết lợi ích riêng của từng quốc gia."
+            ],
+            ans: 0,
+            exp: "Các nước ASEAN đẩy nhanh quá trình triển khai các kế hoạch đã đề ra vì lợi ích chung, lâu dài của cả cộng đồng."
+          },
+          {
+            q: "Năm 2021, với GDP khoảng 3 300 tỉ USD, Cộng đồng ASEAN là nền kinh tế lớn thứ mấy trên thế giới?",
+            opts: [
+              "Thứ năm thế giới.",
+              "Thứ hai thế giới.",
+              "Thứ mười thế giới.",
+              "Thứ nhất thế giới."
+            ],
+            ans: 0,
+            exp: "Mục 'Em có biết?' SGK trang 30: Năm 2021, ASEAN là nền kinh tế lớn thứ năm thế giới với GDP khoảng 3 300 tỉ USD."
+          },
+          {
+            q: "Theo dự báo trong SGK Lịch sử 12, đến năm 2030 Cộng đồng ASEAN sẽ vươn lên trở thành nền kinh tế lớn thứ mấy thế giới?",
+            opts: [
+              "Thứ tư thế giới.",
+              "Thứ tám thế giới.",
+              "Thứ sáu thế giới.",
+              "Thứ nhất thế giới."
+            ],
+            ans: 0,
+            exp: "Dự báo đến năm 2030, ASEAN sẽ trở thành nền kinh tế lớn thứ tư thế giới."
+          },
+          {
+            q: "Về triển vọng đối ngoại, Cộng đồng ASEAN có lợi thế nổi bật nào sau đây?",
+            opts: [
+              "Có quan hệ rộng mở với các đối tác bên ngoài, đồng thời có uy tín, vị thế ngày càng cao trong khu vực và trên thế giới.",
+              "Chỉ duy trì quan hệ ngoại giao với các nước trong nội khối Đông Nam Á.",
+              "Phụ thuộc hoàn toàn vào một cường quốc duy nhất.",
+              "Không tham gia các diễn đàn hợp tác quốc tế đa phương."
+            ],
+            ans: 0,
+            exp: "Về đối ngoại, ASEAN có quan hệ rộng mở với các đối tác bên ngoài, đồng thời có uy tín, vị thế ngày càng cao."
+          },
+          {
+            q: "Nhận định nào sau đây phản ánh đúng triển vọng chung của Cộng đồng ASEAN trong tương lai?",
+            opts: [
+              "Tiếp tục phát triển với mức độ liên kết ngày càng sâu rộng trên cả 3 trụ cột và là một trong những khu vực năng động nhất thế giới.",
+              "Sẽ thu hẹp quy mô chỉ còn lại 5 nước thành viên sáng lập.",
+              "Sẽ tách thành 3 tổ chức riêng biệt cho 3 lĩnh vực khác nhau.",
+              "Sẽ ngừng mở rộng quan hệ hợp tác với các đối tác ngoài khu vực."
+            ],
+            ans: 0,
+            exp: "ASEAN tiếp tục liên kết ngày càng sâu rộng trên cả 3 trụ cột và là một trong những khu vực phát triển năng động nhất thế giới."
+          }
+        ],
+        tf: [
+          {
+            stem: "Xét Tầm nhìn và những thách thức của Cộng đồng ASEAN sau năm 2015, hãy chọn Đúng hoặc Sai:",
+            quote: "",
+            items: [
+              { text: "Hội nghị Cấp cao ASEAN lần thứ 37 tại Hà Nội (2020) nhất trí xây dựng Tầm nhìn Cộng đồng ASEAN sau năm 2025.", ans: true, exp: "Đúng. Đây là dấu mốc quan trọng do Việt Nam đảm nhiệm vai trò Chủ tịch ASEAN 2020." },
+              { text: "Tầm nhìn Cộng đồng ASEAN sau năm 2025 bổ sung các nội dung mới như chuyển đổi số, kinh tế số, kinh tế xanh.", ans: true, exp: "Đúng. Các nội dung mới này đáp ứng xu thế phát triển của thế giới hiện đại." },
+              { text: "Sự chênh lệch về thu nhập và trình độ phát triển giữa các nước là một thách thức lớn trong nội khối ASEAN.", ans: true, exp: "Đúng. Đây là thách thức kinh tế cơ bản trong nội khối." },
+              { text: "Cộng đồng ASEAN hoàn toàn không chịu tác động từ cạnh tranh ảnh hưởng của các nước lớn hay tình hình Biển Đông.", ans: false, exp: "Sai. Cạnh tranh ảnh hưởng của nước lớn và diễn biến phức tạp ở Biển Đông là những thách thức lớn từ bên ngoài." }
+            ]
+          },
+          {
+            stem: "Xét triển vọng phát triển của Cộng đồng ASEAN, hãy chọn Đúng hoặc Sai:",
+            quote: "",
+            items: [
+              { text: "ASEAN tiếp tục là một trong những khu vực phát triển năng động nhất trên thế giới.", ans: true, exp: "Đúng. Triển vọng hợp tác trên cả 3 trụ cột ngày càng sâu rộng và năng động." },
+              { text: "Năm 2021, ASEAN là nền kinh tế lớn thứ năm thế giới với GDP khoảng 3 300 tỉ USD.", ans: true, exp: "Đúng. Số liệu chính xác trong mục 'Em có biết?' SGK trang 30." },
+              { text: "Dự báo đến năm 2030, ASEAN sẽ trở thành nền kinh tế lớn thứ tư trên thế giới.", ans: true, exp: "Đúng. Đây là triển vọng kinh tế rất tích cực của Cộng đồng ASEAN." },
+              { text: "Sự tương đồng trong sản xuất một số ngành nghề giữa các nước ASEAN hoàn toàn không tạo ra sự cạnh tranh trong xuất khẩu.", ans: false, exp: "Sai. Sự tương đồng trong sản xuất một số ngành nghề tạo ra sự cạnh tranh trong xuất khẩu — đây là một thách thức nội khối." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2 CÂU ĐÚNG/SAI TỔNG HỢP TOÀN BÀI DÀNH RIÊNG CHO BÀI KIỂM TRA CHUNG
+    // =========================================================================
+    const EXAM_EXTRA_TF = [
+      {
+        stem: "Xét tổng thể quá trình từ ý tưởng đến hiện thực và sự vận hành của Cộng đồng ASEAN (1967 – nay), hãy chọn Đúng hoặc Sai cho mỗi nhận định:",
+        quote: "",
+        items: [
+          { text: "Hành trình từ khi khởi nguồn ý tưởng (Tuyên bố Băng Cốc 1967) đến khi Cộng đồng ASEAN chính thức thành lập (31 – 12 – 2015) là một quá trình chuẩn bị lâu dài, có lộ trình rõ ràng.", ans: true, exp: "Đúng. Trải qua các dấu mốc 1967 → 1997 (Tầm nhìn 2020) → 2003 (Ba-li II) → 2009–2015 (Lộ trình) → 31-12-2015." },
+          { text: "Ba trụ cột APSC, AEC và ASCC có mối quan hệ gắn kết chặt chẽ, trong đó trụ cột Văn hoá – Xã hội góp phần gắn kết và tạo thuận lợi cho hai trụ cột còn lại.", ans: true, exp: "Đúng. Ba trụ cột hỗ trợ lẫn nhau vì mục tiêu hoà bình, ổn định và thịnh vượng." },
+          { text: "Sau khi Cộng đồng ASEAN thành lập năm 2015, các nước thành viên đã dừng hoàn toàn việc hoạch định tầm nhìn phát triển cho giai đoạn sau năm 2025.", ans: false, exp: "Sai. Năm 2020 tại Hà Nội, HN Cấp cao ASEAN 37 đã nhất trí xây dựng Tầm nhìn Cộng đồng ASEAN sau năm 2025." },
+          { text: "Việc mở rộng hợp tác với các đối tác bên ngoài trên cơ sở ASEAN giữ vai trò chủ đạo góp phần nâng cao uy tín, vị thế của Cộng đồng ASEAN.", ans: true, exp: "Đúng. Đối ngoại rộng mở và vai trò trung tâm của ASEAN giúp nâng cao uy tín khu vực và quốc tế." }
+        ]
+      },
+      {
+        stem: "Đọc đoạn thông tin tổng hợp sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+        quote: "“Với thông điệp ‘Một Tầm nhìn, một Bản sắc, một Cộng đồng’, Cộng đồng ASEAN chính thức ra đời từ ngày 31 – 12 – 2015 trên cơ sở pháp lí là Hiến chương ASEAN. Tuy đối mặt với nhiều thách thức nội khối và từ bên ngoài, ASEAN vẫn vươn lên trở thành nền kinh tế lớn thứ năm thế giới vào năm 2021 và hướng tới Tầm nhìn sau năm 2025 với kinh tế số, kinh tế xanh.”",
+        items: [
+          { text: "Hiến chương ASEAN là cơ sở pháp lí quan trọng giúp Cộng đồng ASEAN liên kết sâu rộng và ràng buộc hơn.", ans: true, exp: "Đúng. Nội dung này được nêu rõ ở mục 1b SGK." },
+          { text: "Trong Cộng đồng Kinh tế ASEAN (AEC), hàng hoá, dịch vụ, đầu tư, vốn và lao động có tay nghề được lưu chuyển tự do.", ans: true, exp: "Đúng. Đây là đặc trưng cốt lõi của thị trường và cơ sở sản xuất chung AEC." },
+          { text: "Chuyển đổi số, phát triển kinh tế số và kinh tế xanh là những nội dung mới được bổ sung trong Tầm nhìn Cộng đồng ASEAN sau năm 2025.", ans: true, exp: "Đúng. Được thông qua định hướng tại Hội nghị Cấp cao ASEAN 37 (Hà Nội, 2020)." },
+          { text: "Kể từ năm 2015 đến nay, Cộng đồng ASEAN không còn gặp bất kì thách thức nào về biến đổi khí hậu, dịch bệnh hay chênh lệch phát triển.", ans: false, exp: "Sai. Đây vẫn là những thách thức lớn cả trong nội khối lẫn từ bên ngoài mà ASEAN đang nỗ lực vượt qua." }
+        ]
+      }
+    ];
+
+    // Trạng thái hiện tại của 3 mục và Bài kiểm tra chung
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examSeconds = 0;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3200);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      QUIZ_DATA.forEach(sec => {
+        const saved = localStorage.getItem(`su12_bai5_score_${sec.id}`);
+        const progEl = document.getElementById(`prog-${sec.id}`);
+        const scoreEl = document.getElementById(`score-${sec.id}`);
+        if (saved !== null) {
+          progEl.classList.add("done");
+          scoreEl.textContent = `${saved} / 10 đ`;
+        }
+      });
+      const savedExam = localStorage.getItem("su12_bai5_score_exam");
+      if (savedExam !== null) {
+        const progExam = document.getElementById("prog-exam");
+        const scoreExam = document.getElementById("score-exam");
+        progExam.classList.add("done");
+        scoreExam.textContent = `${savedExam} / 10 đ`;
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (Fisher-Yates) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return {
+        q: item.q,
+        opts: shuffleArray(indexed),
+        exp: item.exp
+      };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. CHUẨN BỊ & RENDER LUYỆN TẬP TỪNG MỤC (12 TN + 2 Đ/S) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = "";
+
+      // PHẦN I: 12 TN = 6,0 điểm (0,5đ/câu)
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      // PHẦN II: 2 Đ/S = 4,0 điểm (tối đa 2,0đ/câu: 0,2 – 0,5 – 1,0 – 2,0)
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 12 câu * 0.5 = 6.0đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      localStorage.setItem(`su12_bai5_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu sai bên trên để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em hãy ôn lại phần giải thích và thử làm lại lần nữa.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: "-",
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (24 TN + 4 Đ/S = 10,0 ĐIỂM) ----------
+    function startExamTimer() {
+      clearInterval(examTimerInterval);
+      examSeconds = 0;
+      updateExamTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        examSeconds++;
+        updateExamTimerDisplay();
+      }, 1000);
+    }
+
+    function updateExamTimerDisplay() {
+      const mins = String(Math.floor(examSeconds / 60)).padStart(2, "0");
+      const secs = String(examSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("examTimer");
+      if (el) el.textContent = `⏱️ ${mins}:${secs}`;
+    }
+
+    function prepareExamState() {
+      // Rút 8 câu ngẫu nhiên từ mỗi mục (8 x 3 = 24 câu)
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 8).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // 2 câu Đúng/Sai tổng hợp + 2 câu Đúng/Sai ngẫu nhiên từ 3 mục
+      const poolTf = [];
+      QUIZ_DATA.forEach(sec => sec.tf.forEach(t => poolTf.push(t)));
+      const pickedRandomTf = shuffleArray(poolTf).slice(0, 2).map(cloneTf);
+      const pickedTf = shuffleArray([
+        ...EXAM_EXTRA_TF.map(cloneTf),
+        ...pickedRandomTf
+      ]);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        submitted: false
+      };
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = "";
+
+      // PHẦN I: 24 TN = 6,0 điểm (0,25đ/câu)
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      // PHẦN II: 4 Đ/S = 4,0 điểm (chuẩn Bộ GD&ĐT: 0,1 – 0,25 – 0,5 – 1,0)
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam()">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Đổi đề Kiểm tra chung</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+      startExamTimer();
+    }
+
+    function submitExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 24 câu * 0.25 = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0, 0.1, 0.25, 0.5, 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      localStorage.setItem("su12_bai5_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy xem lại lời giải thích chi tiết và bấm 'Làm lại & Đổi đề' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 5 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại một vài câu sai bên trên để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big">🏆 Điểm Kiểm tra chung Bài 5: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${document.getElementById("examTimer").textContent.replace("⏱️ ", "")}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        section: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diemP3: "-",
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã sinh bộ đề Kiểm tra chung mới!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+      prepareExamState();
+      renderExamQuiz();
+    });
+  </script>
+</body>
+</html>

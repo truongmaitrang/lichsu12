@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bài 9: Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay – Lịch sử 12</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy: #0f294a;
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-soft: #f0fdf4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-nav.home {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-nav.home:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-nav.exam-nav {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-nav.exam-nav:hover {
+      background: var(--blue-dark);
+      color: #fff;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-font:hover {
+      background: #e5e7eb;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) - THAY THẾ ALERT
+    ========================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      max-width: 92%;
+      width: 400px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .toast-box.error {
+      background: #b91c1c;
+    }
+
+    /* =========================================================
+       CONTAINER & HERO BANNER
+    ========================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+
+    /* =========================================================
+       CARD & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.22rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Lưới tiến độ 5 phần (4 mục + Kiểm tra chung) */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .progress-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .prog-item.exam-prog {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      grid-column: 1 / -1;
+    }
+
+    .prog-item.done {
+      background: var(--green-soft);
+      border-color: #86efac;
+    }
+
+    .prog-score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.92rem;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    .prog-item.exam-prog .prog-score {
+      color: var(--blue-dark);
+    }
+
+    .prog-item.done .prog-score {
+      color: var(--green);
+    }
+
+    /* =========================================================
+       CÁC MỤC NỘI DUNG CHÍNH
+    ========================================================== */
+    .section-wrap {
+      scroll-margin-top: 68px;
+      margin-bottom: 28px;
+    }
+
+    .section-banner {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px 14px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner.amber {
+      background: linear-gradient(90deg, #b45309, #d97706);
+    }
+
+    .section-banner.green {
+      background: linear-gradient(90deg, #166534, #15803d);
+    }
+
+    .section-banner.blue {
+      background: linear-gradient(90deg, #1e40af, #1d4ed8);
+    }
+
+    .section-banner.exam {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #991b1b 100%);
+    }
+
+    .section-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+    }
+
+    /* Đồng hồ đếm ngược cố định gọn gàng khi đang thi */
+    .floating-timer {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      z-index: 150;
+      background: var(--navy);
+      color: #fef08a;
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-timer.show {
+      display: inline-flex;
+    }
+
+    .floating-timer.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .timer-badge.urgent {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Hộp lý thuyết, tư liệu, từ khóa */
+    .theory-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-box h3 {
+      margin: 0 0 8px;
+      color: #9a3412;
+      font-size: 1.04rem;
+    }
+
+    .theory-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    .quote-box {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-style: italic;
+      color: #1e3a8a;
+    }
+
+    .quote-src {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .keyword-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+    }
+
+    .keyword-box strong {
+      color: var(--green);
+    }
+
+    .exam-intro {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .exam-start-box {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       SƠ ĐỒ SVG & BẢNG CUỘN NGANG
+    ========================================================== */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 820px;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-zoom {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-zoom:hover {
+      background: #dbeafe;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #fef2f2;
+      color: var(--primary-dark);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #fecaca;
+      border-right: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       GIAO DIỆN BÀI TẬP LUYỆN TẬP
+    ========================================================== */
+    .quiz-divider {
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-divider.navy {
+      border-left-color: var(--navy);
+    }
+
+    .quiz-divider .pts-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .quiz-divider.navy .pts-tag {
+      background: var(--navy);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-card.partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .opt-label:hover {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .opt-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+
+    /* Đúng / Sai */
+    .tf-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 250px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+
+    .tf-choice input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .tf-item.tf-right {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .tf-item.tf-wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .explain-box {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 2px solid #93c5fd;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-score-big {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .result-pill {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sync-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* =========================================================
+       MODAL PHÓNG TO SƠ ĐỒ SVG
+    ========================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-body {
+      overflow: auto;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    #zoomContainer {
+      display: inline-block;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    #zoomContainer svg {
+      width: 820px;
+      max-width: none;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-nav home">← Trang chủ</a>
+        <a href="#muc1" class="btn-nav">Mục 1</a>
+        <a href="#muc2" class="btn-nav">Mục 2</a>
+        <a href="#muc3" class="btn-nav">Mục 3</a>
+        <a href="#muc4" class="btn-nav">Mục 4</a>
+        <a href="#tongket" class="btn-nav">Bảng tổng kết</a>
+        <a href="#kiemtrachung" class="btn-nav exam-nav">📝 Kiểm tra chung</a>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ĐỒNG HỒ ĐẾM NGƯỢC CỐ ĐỊNH KHI LÀM BÀI KIỂM TRA CHUNG -->
+  <div id="floatingTimer" class="floating-timer" aria-live="off">⏱️ 40:00</div>
+
+  <!-- THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER TIÊU ĐỀ -->
+    <header class="hero">
+      <div class="hero-badge">LỊCH SỬ 12 • KẾT NỐI TRI THỨC • CHỦ ĐỀ 3</div>
+      <h1>BÀI 9: CUỘC ĐẤU TRANH BẢO VỆ TỔ QUỐC TỪ SAU THÁNG 4 – 1975 ĐẾN NAY. MỘT SỐ BÀI HỌC LỊCH SỬ CỦA CÁC CUỘC KHÁNG CHIẾN BẢO VỆ TỔ QUỐC TỪ NĂM 1945 ĐẾN NAY</h1>
+      <p>4 mục lý thuyết bám sát SGK trang 54–60, 5 sơ đồ tư duy SVG phóng to, luyện tập chuẩn đề thi tốt nghiệp THPT 2024–2025 (48 câu TN + 8 câu Đúng/Sai) và Bài kiểm tra chung 40 phút.</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH & TIẾN ĐỘ 5 PHẦN -->
+    <section class="card" id="studentCard" style="scroll-margin-top: 72px;">
+      <h2 class="card-title">👤 Thông tin học sinh &amp; Tiến độ làm bài</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-primary" onclick="saveStudentInfo(true)">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+
+      <div class="progress-grid">
+        <a href="#muc1" class="prog-item" id="prog-muc1">
+          <span><strong>Mục 1:</strong> Bối cảnh lịch sử</span>
+          <span class="prog-score" id="score-muc1">Chưa làm</span>
+        </a>
+        <a href="#muc2" class="prog-item" id="prog-muc2">
+          <span><strong>Mục 2:</strong> Các cuộc đấu tranh</span>
+          <span class="prog-score" id="score-muc2">Chưa làm</span>
+        </a>
+        <a href="#muc3" class="prog-item" id="prog-muc3">
+          <span><strong>Mục 3:</strong> Ý nghĩa lịch sử</span>
+          <span class="prog-score" id="score-muc3">Chưa làm</span>
+        </a>
+        <a href="#muc4" class="prog-item" id="prog-muc4">
+          <span><strong>Mục 4:</strong> Bài học lịch sử</span>
+          <span class="prog-score" id="score-muc4">Chưa làm</span>
+        </a>
+        <a href="#kiemtrachung" class="prog-item exam-prog" id="prog-exam">
+          <span><strong>📝 Kiểm tra chung cuối bài (24 TN + 4 Đ/S • 40 phút)</strong></span>
+          <span class="prog-score" id="score-exam">Chưa làm</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ TỔNG QUAN TOÀN BÀI (SVG #1) -->
+    <section class="card">
+      <h2 class="card-title">🗺️ Nhìn nhanh toàn bài: 4 nội dung trọng tâm của Bài 9</h2>
+      <div class="diagram-box">
+        <svg id="svg-overview" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 9: Đấu tranh bảo vệ Tổ quốc (từ sau 4-1975) & Bài học lịch sử')">
+          <rect x="0" y="0" width="820" height="265" rx="12" fill="#fffaf5"/>
+          <rect x="145" y="14" width="530" height="44" rx="10" fill="#991b1b"/>
+          <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BÀI 9: BẢO VỆ TỔ QUỐC (SAU 4-1975) &amp; BÀI HỌC LỊCH SỬ (1945 – NAY)</text>
+
+          <line x1="220" y1="58" x2="108" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+          <line x1="345" y1="58" x2="309" y2="92" stroke="#b45309" stroke-width="2.5"/>
+          <line x1="475" y1="58" x2="511" y2="92" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="600" y1="58" x2="712" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+
+          <rect x="16" y="92" width="184" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="108" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. BỐI CẢNH</text>
+          <text x="28" y="142" font-size="11.5" fill="#1f2937">• Độc lập, thống nhất</text>
+          <text x="28" y="162" font-size="11.5" fill="#1f2937">  (Quốc hội VI – 1976)</text>
+          <text x="28" y="186" font-size="11.5" fill="#1f2937">• Mỹ bao vây, cấm vận</text>
+          <text x="28" y="206" font-size="11.5" fill="#1f2937">• Quan hệ VN–TQ–CPC</text>
+          <text x="28" y="226" font-size="11.5" fill="#1f2937">  diễn biến phức tạp</text>
+
+          <rect x="217" y="92" width="184" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="309" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">2. 3 MẶT TRẬN</text>
+          <text x="229" y="144" font-size="11.5" font-weight="bold" fill="#92400e">• Biên giới Tây Nam</text>
+          <text x="237" y="162" font-size="11" fill="#1f2937">(1975–1979: Phnôm Pênh)</text>
+          <text x="229" y="186" font-size="11.5" font-weight="bold" fill="#92400e">• Biên giới phía Bắc</text>
+          <text x="237" y="204" font-size="11" fill="#1f2937">(1979–1989: Vị Xuyên)</text>
+          <text x="229" y="228" font-size="11.5" font-weight="bold" fill="#92400e">• Biển Đông (1975–nay)</text>
+
+          <rect x="419" y="92" width="184" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+          <text x="511" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. 5 Ý NGHĨA</text>
+          <text x="431" y="142" font-size="11.5" fill="#1f2937">• Bảo vệ Tổ quốc XHCN</text>
+          <text x="431" y="164" font-size="11.5" fill="#1f2937">• Khẳng định độc lập</text>
+          <text x="431" y="186" font-size="11.5" fill="#1f2937">• Tạo ĐK xây dựng ĐN</text>
+          <text x="431" y="208" font-size="11.5" fill="#1f2937">• Để lại bài học quý giá</text>
+          <text x="431" y="230" font-size="11.5" fill="#1f2937">• Bảo vệ hoà bình KV</text>
+
+          <rect x="620" y="92" width="184" height="156" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="712" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">4. 4 BÀI HỌC</text>
+          <text x="632" y="142" font-size="11.5" fill="#1f2937">1. Tinh thần yêu nước</text>
+          <text x="632" y="166" font-size="11.5" fill="#1f2937">2. Đại đoàn kết toàn dân</text>
+          <text x="632" y="190" font-size="11.5" fill="#1f2937">3. SM dân tộc + thời đại</text>
+          <text x="632" y="210" font-size="11.5" fill="#1f2937">   &amp; Xây dựng + Bảo vệ</text>
+          <text x="632" y="232" font-size="11.5" fill="#1f2937">4. Chiến tranh nhân dân</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>💡 <strong>Mẹo nhớ nhanh:</strong> Bối cảnh → <strong>3 mặt trận</strong> → <strong>5 ý nghĩa</strong> → <strong>4 bài học</strong>.</span>
+          <button type="button" class="btn-zoom" onclick="openZoom('svg-overview', 'Sơ đồ tổng quan Bài 9: Đấu tranh bảo vệ Tổ quốc (từ sau 4-1975) & Bài học lịch sử')">🔍 Phóng to sơ đồ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 1: BỐI CẢNH LỊCH SỬ
+    ========================================================== -->
+    <section class="section-wrap" id="muc1">
+      <div class="section-banner">
+        <span>1. Bối cảnh lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm (SGK trang 54 – 55)</h3>
+          <ul class="theory-list">
+            <li><strong>Thuận lợi trong nước:</strong> Sau thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1975) và hoàn thành thống nhất đất nước về mặt Nhà nước (Kì họp thứ nhất Quốc hội khoá VI năm <strong>1976</strong>), Việt Nam chuyển sang giai đoạn độc lập, thống nhất, đi lên CNXH. Độc lập và thống nhất là điều kiện cơ bản để phát huy sức mạnh toàn diện của đất nước thực hiện nhiệm vụ bảo vệ Tổ quốc.</li>
+            <li><strong>Khó khăn trong nước:</strong> Hậu quả chiến tranh trên cả nước còn rất nặng nề; đất nước bị Mỹ bao vây, cấm vận; mối quan hệ giữa <strong>Việt Nam – Trung Quốc – Cam-pu-chia</strong> xuất hiện một số vấn đề phức tạp.</li>
+            <li><strong>Bối cảnh thế giới:</strong> Xu thế hoà hoãn Đông – Tây xuất hiện từ đầu những năm 70 của thế kỉ XX, nhưng tình trạng bất ổn, xung đột vẫn diễn ra ở nhiều nơi trên thế giới.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 1:</strong> Độc lập, thống nhất, đi lên CNXH • Quốc hội khoá VI (1976) • Hậu quả chiến tranh nặng nề • Mỹ bao vây, cấm vận • Quan hệ VN – TQ – Cam-pu-chia phức tạp • Hoà hoãn Đông – Tây nhưng vẫn còn xung đột.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 45%;">Thuận lợi cơ bản</th>
+                <th style="width: 55%;">Khó khăn &amp; Thách thức</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Đất nước hoàn toàn độc lập, thống nhất về mặt Nhà nước (1976), cả nước đi lên chủ nghĩa xã hội.<br/>
+                  • Tạo điều kiện cơ bản để phát huy sức mạnh toàn diện của dân tộc trong bảo vệ Tổ quốc.<br/>
+                  • Trên thế giới xuất hiện xu thế hoà hoãn Đông – Tây từ đầu những năm 70 của thế kỉ XX.
+                </td>
+                <td>
+                  • Hậu quả của chiến tranh trên cả nước còn hết sức nặng nề.<br/>
+                  • Đất nước bị Mỹ bao vây, cấm vận về kinh tế và ngoại giao.<br/>
+                  • Mối quan hệ Việt Nam – Trung Quốc – Cam-pu-chia nảy sinh nhiều vấn đề phức tạp.<br/>
+                  • Tình trạng bất ổn, xung đột vẫn diễn ra ở nhiều khu vực trên thế giới.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #2 (Mục 1) -->
+        <div class="diagram-box">
+          <svg id="svg-muc1" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Bối cảnh lịch sử sau tháng 4 – 1975')">
+            <rect x="0" y="0" width="820" height="250" rx="12" fill="#ffffff"/>
+            <rect x="220" y="14" width="380" height="44" rx="10" fill="#b91c1c"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">BỐI CẢNH LỊCH SỬ TỪ SAU THÁNG 4 – 1975</text>
+
+            <line x1="310" y1="58" x2="220" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="510" y1="58" x2="625" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="20" y="90" width="420" height="145" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="230" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">TRONG NƯỚC</text>
+            <text x="36" y="138" font-size="12.5" font-weight="bold" fill="#15803d">✓ Thuận lợi:</text>
+            <text x="120" y="138" font-size="12.5" fill="#1f2937">Độc lập, thống nhất (QH khoá VI – 1976), đi lên CNXH.</text>
+            <text x="36" y="166" font-size="12.5" font-weight="bold" fill="#dc2626">✗ Khó khăn:</text>
+            <text x="120" y="166" font-size="12.5" fill="#1f2937">Hậu quả chiến tranh nặng nề.</text>
+            <text x="120" y="190" font-size="12.5" fill="#1f2937">Bị Mỹ bao vây, cấm vận.</text>
+            <text x="120" y="214" font-size="12.5" fill="#1f2937">Quan hệ VN – Trung Quốc – Cam-pu-chia phức tạp.</text>
+
+            <rect x="460" y="90" width="340" height="145" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="630" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">THẾ GIỚI</text>
+            <text x="478" y="148" font-size="12.5" fill="#1f2937">• Xu thế hoà hoãn Đông – Tây xuất hiện</text>
+            <text x="488" y="170" font-size="12.5" fill="#1f2937">từ đầu những năm 70 của thế kỉ XX.</text>
+            <text x="478" y="202" font-size="12.5" fill="#1f2937">• Tuy nhiên, tình trạng bất ổn, xung đột</text>
+            <text x="488" y="224" font-size="12.5" fill="#1f2937">vẫn diễn ra ở nhiều nơi trên thế giới.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 1 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc1', 'Sơ đồ Mục 1: Bối cảnh lịch sử sau tháng 4 – 1975')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc1"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 2: CÁC CUỘC ĐẤU TRANH BẢO VỆ TỔ QUỐC
+    ========================================================== -->
+    <section class="section-wrap" id="muc2">
+      <div class="section-banner amber">
+        <span>2. Các cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 Tóm tắt lý thuyết trọng tâm 3 mặt trận (SGK trang 55 – 58)</h3>
+          <ul class="theory-list">
+            <li><strong>a) Biên giới Tây Nam (1975 – 1979):</strong> Sau khi lên nắm quyền (4–1975), chính quyền Pôn Pốt phát động xâm lược từ 5–1975 (đánh chiếm đảo Phú Quốc, Thổ Chu, xâm phạm đất liền); 30–4–1977 tấn công toàn tuyến biên giới An Giang. <strong>Giai đoạn 1 (30–4–1977 đến 5–1–1978):</strong> đánh lui địch kết hợp nỗ lực ngoại giao hoà bình. <strong>Giai đoạn 2 (6–1–1978 đến 7–1–1979):</strong> Pôn Pốt xâm lược toàn tuyến (thảm sát hơn 3.000 dân thường ở Ba Chúc – An Giang từ 18–4 đến 30–4–1978); 22–12–1978 huy động 19 sư đoàn bộ binh cùng pháo binh, xe tăng đánh Tây Ninh. Thực hiện quyền tự vệ chính đáng, quân dân ta tổng phản công và theo yêu cầu Mặt trận Đoàn kết dân tộc cứu nước Cam-pu-chia phối hợp giải phóng Thủ đô Phnôm Pênh ngày <strong>7 – 1 – 1979</strong>.</li>
+            <li><strong>b) Biên giới phía Bắc (1979 – 1989):</strong> Từ giữa 1975 quan hệ Việt – Trung căng thẳng, Trung Quốc đơn phương cắt viện trợ, khiêu khích biên giới. Sáng <strong>17 – 2 – 1979</strong>, hàng chục vạn quân Trung Quốc tấn công dọc tuyến biên giới dài hơn 1.000 km từ Móng Cái (Quảng Ninh) đến Phong Thổ (Lai Châu). Quân dân <strong>6 tỉnh biên giới</strong> (Lạng Sơn – pháo đài Đồng Đăng, Cao Bằng, Lào Cai...) chiến đấu quyết liệt, đánh bại mục tiêu “đánh nhanh, thắng nhanh”. Trung Quốc tuyên bố rút quân từ <strong>5 – 3 – 1979</strong> nhưng căng thẳng kéo dài đến cuối 1989, trọng điểm là mặt trận <strong>Vị Xuyên (Hà Giang)</strong> giai đoạn 1984–1989 với gần 5.000 chiến sĩ hi sinh.</li>
+            <li><strong>c) Bảo vệ chủ quyền quốc gia trên Biển Đông (1975 – nay):</strong> Nhà nước CHXHCN Việt Nam quản lí toàn bộ lãnh thổ gồm quần đảo Hoàng Sa và Trường Sa; ra <strong>Tuyên bố 12 – 5 – 1977</strong> về lãnh hải, vùng tiếp giáp, vùng đặc quyền kinh tế, thềm lục địa; thành lập huyện đảo Hoàng Sa (nay thuộc Đà Nẵng) và Trường Sa (nay thuộc Khánh Hoà) năm <strong>1982</strong>; tháng <strong>3 – 1988</strong> chiến đấu anh dũng bảo vệ Gạc Ma, Cô Lin, Len Đao (Trường Sa), báo Liên hợp quốc, gửi công hàm phản đối; năm <strong>1994</strong> là quốc gia thứ <strong>63</strong> phê chuẩn UNCLOS 1982; năm <strong>2007</strong> lập thị trấn Trường Sa cùng hai xã đảo Song Tử Tây, Sinh Tồn; năm <strong>2012</strong> Quốc hội thông qua <strong>Luật Biển Việt Nam</strong>; tích cực thúc đẩy thực hiện <strong>DOC</strong>, kiên quyết, kiên trì giải quyết tranh chấp bằng biện pháp hoà bình phù hợp luật pháp quốc tế.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 2:</strong> Tây Nam: <strong>7-1-1979</strong> (Phnôm Pênh), Ba Chúc, 19 sư đoàn vào Tây Ninh • Phía Bắc: <strong>17-2-1979</strong> → <strong>5-3-1979</strong>, 6 tỉnh, Đồng Đăng, <strong>Vị Xuyên</strong> • Biển Đông: Tuyên bố 1977, Huyện đảo 1982, Gạc Ma <strong>3-1988</strong>, UNCLOS <strong>1994</strong> (thứ 63), Luật Biển <strong>2012</strong>, <strong>DOC</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Mặt trận</th>
+                <th style="width: 48%;">Diễn biến &amp; Sự kiện chính</th>
+                <th style="width: 30%;">Kết quả / Nguyên tắc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Biên giới Tây Nam</strong><br/>(1975 – 1979)</td>
+                <td>
+                  • 5-1975: Pôn Pốt đánh chiếm Phú Quốc, Thổ Chu.<br/>
+                  • 30-4-1977 – 5-1-1978: Tấn công An Giang và nhiều tuyến biên giới; ta đánh lui &amp; tìm giải pháp hoà bình.<br/>
+                  • 4-1978: Thảm sát hơn 3.000 dân thường ở Ba Chúc (An Giang).<br/>
+                  • 22-12-1978: Pôn Pốt huy động 19 sư đoàn tấn công Tây Ninh → Ta mở tổng phản công.
+                </td>
+                <td>
+                  • Đánh tan quân xâm lược, bảo vệ biên giới Tây Nam.<br/>
+                  • Phối hợp giải phóng Phnôm Pênh (<strong>7-1-1979</strong>), giúp nhân dân Cam-pu-chia thoát hoạ diệt chủng.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Biên giới phía Bắc</strong><br/>(1979 – 1989)</td>
+                <td>
+                  • Sáng <strong>17-2-1979</strong>: Hàng chục vạn quân Trung Quốc tấn công dọc hơn 1.000 km từ Móng Cái (Quảng Ninh) đến Phong Thổ (Lai Châu).<br/>
+                  • Quân dân 6 tỉnh biên giới chiến đấu ác liệt ở Lạng Sơn (Đồng Đăng), Cao Bằng, Lào Cai...<br/>
+                  • 1984 – 1989: Căng thẳng kéo dài, trọng điểm là mặt trận Vị Xuyên (Hà Giang).
+                </td>
+                <td>
+                  • Làm thất bại mục tiêu “đánh nhanh, thắng nhanh”.<br/>
+                  • Buộc Trung Quốc tuyên bố rút quân từ <strong>5-3-1979</strong>; giữ vững chủ quyền biên giới phía Bắc.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Biển Đông</strong><br/>(1975 – nay)</td>
+                <td>
+                  • 12-5-1977: Tuyên bố về lãnh hải, vùng đặc quyền kinh tế, thềm lục địa.<br/>
+                  • 1982: Lập huyện đảo Hoàng Sa &amp; Trường Sa; 2007: lập thị trấn Trường Sa, xã Song Tử Tây, Sinh Tồn.<br/>
+                  • 3-1988: Chiến đấu bảo vệ Gạc Ma, Cô Lin, Len Đao.<br/>
+                  • 1994: Quốc gia thứ 63 phê chuẩn UNCLOS 1982; 2012: Thông qua Luật Biển Việt Nam.
+                </td>
+                <td>
+                  • Kiên quyết, kiên trì đấu tranh bằng biện pháp <strong>hoà bình</strong> phù hợp luật pháp quốc tế.<br/>
+                  • Thúc đẩy thực hiện <strong>DOC</strong>, thực thi chủ quyền toàn diện trên Hoàng Sa và Trường Sa.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #3 (Mục 2) -->
+        <div class="diagram-box">
+          <svg id="svg-muc2" viewBox="0 0 820 275" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 3 mặt trận đấu tranh bảo vệ Tổ quốc sau tháng 4 – 1975')">
+            <rect x="0" y="0" width="820" height="275" rx="12" fill="#ffffff"/>
+            <rect x="175" y="14" width="470" height="44" rx="10" fill="#b45309"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">3 MẶT TRẬN BẢO VỆ TỔ QUỐC TỪ SAU THÁNG 4 – 1975</text>
+
+            <line x1="290" y1="58" x2="145" y2="90" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="410" y1="58" x2="410" y2="90" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="530" y1="58" x2="675" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="18" y="90" width="254" height="170" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="145" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">BIÊN GIỚI TÂY NAM</text>
+            <text x="30" y="140" font-size="12" fill="#1f2937">• 5-1975: Pôn Pốt đánh Phú Quốc</text>
+            <text x="30" y="164" font-size="12" fill="#1f2937">• 30-4-1977: Đánh An Giang</text>
+            <text x="30" y="188" font-size="12" fill="#1f2937">• 4-1978: Thảm sát Ba Chúc</text>
+            <text x="30" y="212" font-size="12" fill="#1f2937">• 22-12-1978: 19 sư đoàn vào TN</text>
+            <text x="30" y="238" font-size="12" font-weight="bold" fill="#991b1b">→ 7-1-1979: Giải phóng Phnôm Pênh</text>
+
+            <rect x="283" y="90" width="254" height="170" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="410" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b45309">BIÊN GIỚI PHÍA BẮC</text>
+            <text x="295" y="140" font-size="12" font-weight="bold" fill="#92400e">• 17-2-1979: TQ tấn công &gt;1.000km</text>
+            <text x="295" y="164" font-size="12" fill="#1f2937">• Móng Cái → Phong Thổ (6 tỉnh)</text>
+            <text x="295" y="188" font-size="12" fill="#1f2937">• Đập tan “đánh nhanh thắng nhanh”</text>
+            <text x="295" y="212" font-size="12" font-weight="bold" fill="#92400e">• 5-3-1979: TQ tuyên bố rút quân</text>
+            <text x="295" y="238" font-size="12" fill="#1f2937">• 1984–1989: Ác liệt ở Vị Xuyên</text>
+
+            <rect x="548" y="90" width="254" height="170" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="675" y="114" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">BIỂN ĐÔNG (1975 – NAY)</text>
+            <text x="560" y="140" font-size="12" fill="#1f2937">• 1977: Tuyên bố vùng biển VN</text>
+            <text x="560" y="164" font-size="12" fill="#1f2937">• 1982: Huyện đảo HS, TS</text>
+            <text x="560" y="188" font-size="12" fill="#1f2937">• 3-1988: Gạc Ma, Cô Lin, Len Đao</text>
+            <text x="560" y="212" font-size="12" fill="#1f2937">• 1994: Phê chuẩn UNCLOS (thứ 63)</text>
+            <text x="560" y="238" font-size="12" font-weight="bold" fill="#1d4ed8">• 2012: Luật Biển VN &amp; thúc đẩy DOC</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 2 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc2', 'Sơ đồ Mục 2: 3 mặt trận đấu tranh bảo vệ Tổ quốc sau tháng 4 – 1975')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 3: Ý NGHĨA LỊCH SỬ
+    ========================================================== -->
+    <section class="section-wrap" id="muc3">
+      <div class="section-banner green">
+        <span>3. Ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 5 ý nghĩa lịch sử quan trọng (SGK trang 58)</h3>
+          <ul class="theory-list">
+            <li><strong>1.</strong> Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa, bảo vệ cuộc sống của nhân dân.</li>
+            <li><strong>2.</strong> Khẳng định ý chí độc lập, tự chủ và tinh thần đại đoàn kết dân tộc, đoàn kết quốc tế trong sáng của nhân dân Việt Nam.</li>
+            <li><strong>3.</strong> Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.</li>
+            <li><strong>4.</strong> Để lại những bài học kinh nghiệm quý giá cho sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai.</li>
+            <li><strong>5.</strong> Góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á và trên thế giới.</li>
+          </ul>
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 3 (5 ý):</strong> ① Bảo vệ Tổ quốc XHCN &amp; cuộc sống nhân dân • ② Độc lập tự chủ, đoàn kết dân tộc &amp; quốc tế trong sáng • ③ Điều kiện thuận lợi xây dựng đất nước • ④ Bài học kinh nghiệm quý giá • ⑤ Hoà bình, ổn định châu Á &amp; thế giới.
+          </div>
+        </div>
+
+        <!-- Sơ đồ SVG #4 (Mục 3) -->
+        <div class="diagram-box">
+          <svg id="svg-muc3" viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: 5 ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau 4-1975')">
+            <rect x="0" y="0" width="820" height="245" rx="12" fill="#ffffff"/>
+            <rect x="195" y="14" width="430" height="44" rx="10" fill="#15803d"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">5 Ý NGHĨA LỊCH SỬ (TỪ SAU THÁNG 4 – 1975 ĐẾN NAY)</text>
+
+            <line x1="300" y1="58" x2="255" y2="90" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="520" y1="58" x2="645" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="20" y="90" width="470" height="140" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="255" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">ĐỐI VỚI DÂN TỘC VIỆT NAM (4 Ý)</text>
+            <text x="36" y="140" font-size="12.5" fill="#1f2937">1. Bảo vệ vững chắc Tổ quốc XHCN, bảo vệ cuộc sống nhân dân.</text>
+            <text x="36" y="164" font-size="12.5" fill="#1f2937">2. Khẳng định ý chí độc lập, tự chủ, đại đoàn kết dân tộc &amp; quốc tế.</text>
+            <text x="36" y="188" font-size="12.5" fill="#1f2937">3. Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.</text>
+            <text x="36" y="212" font-size="12.5" fill="#1f2937">4. Để lại bài học kinh nghiệm quý giá cho tương lai.</text>
+
+            <rect x="510" y="90" width="290" height="140" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="655" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">ĐỐI VỚI QUỐC TẾ (1 Ý)</text>
+            <text x="528" y="150" font-size="12.5" fill="#1f2937">5. Góp phần bảo vệ hoà bình,</text>
+            <text x="542" y="174" font-size="12.5" fill="#1f2937">ổn định ở khu vực châu Á</text>
+            <text x="542" y="198" font-size="12.5" fill="#1f2937">và trên thế giới.</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 3 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc3', 'Sơ đồ Mục 3: 5 ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau 4-1975')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MỤC 4: MỘT SỐ BÀI HỌC LỊCH SỬ (1945 – NAY)
+    ========================================================== -->
+    <section class="section-wrap" id="muc4">
+      <div class="section-banner blue">
+        <span>4. Một số bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay</span>
+      </div>
+      <div class="section-body">
+        <div class="theory-box">
+          <h3>📌 4 bài học cơ bản và giá trị thực tiễn hiện nay (SGK trang 59 – 60)</h3>
+          <ul class="theory-list">
+            <li><strong>Bài học 1 – Không ngừng phát huy tinh thần yêu nước của các tầng lớp nhân dân:</strong> Tạo thành sức mạnh tổng hợp của dân tộc. Ngày nay cần đẩy mạnh giáo dục chính trị tư tưởng, đạo đức, lối sống để mỗi người Việt Nam, đặc biệt là thế hệ trẻ, nhận thức rõ và phát huy tinh thần yêu nước trong xây dựng và bảo vệ Tổ quốc.</li>
+            <li><strong>Bài học 2 – Củng cố, tăng cường khối đại đoàn kết toàn dân:</strong> Nhờ đoàn kết một lòng và vai trò các tổ chức mặt trận, dân tộc ta đã chiến thắng những kẻ thù hùng mạnh. Ngày nay <strong>Mặt trận Tổ quốc Việt Nam</strong> cần phát huy vai trò củng cố khối đại đoàn kết toàn dân tộc và bảo vệ quyền, lợi ích hợp pháp, chính đáng của nhân dân.</li>
+            <li><strong>Bài học 3 – Kết hợp sức mạnh dân tộc và sức mạnh thời đại, kết hợp chặt chẽ hai nhiệm vụ chiến lược (xây dựng và bảo vệ Tổ quốc):</strong> Trong đó <strong>sức mạnh dân tộc là yếu tố quyết định</strong>. Xây dựng đất nước vững mạnh là tạo điều kiện vững chắc cho bảo vệ Tổ quốc; ngược lại, tăng cường quốc phòng, an ninh tạo sức mạnh cho công cuộc xây dựng đất nước.</li>
+            <li><strong>Bài học 4 – Phát triển sáng tạo nghệ thuật chiến tranh nhân dân, xây dựng nền quốc phòng toàn dân:</strong> Nghệ thuật toàn dân đánh giặc, tiến công chủ động, kiên quyết, mưu trí, sáng tạo. Trong bối cảnh cách mạng KH–CN hiện nay, cần phát triển nghệ thuật quân sự ở trình độ khoa học cao, xây dựng thế trận quốc phòng toàn dân và có <strong>chiến lược bảo vệ Tổ quốc từ sớm, từ xa</strong>.</li>
+          </ul>
+
+          <div class="quote-box">
+            “Tinh thần yêu nước cũng giống như các thứ của quý. Có khi được trưng bày trong tủ kính, trong bình pha lê, rõ ràng, dễ thấy. Nhưng cũng có khi cất giấu kín đáo trong rương, trong hòm. Bổn phận của chúng ta là làm cho những thứ của quý kín đáo ấy đều được đưa ra trưng bày. Nghĩa là phải ra sức giải thích, tuyên truyền, tổ chức, lãnh đạo, làm cho tinh thần yêu nước của tất cả mọi người đều được thực hành vào công việc yêu nước, công việc kháng chiến.”
+            <span class="quote-src">— Tư liệu (Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 38 – 39)</span>
+          </div>
+
+          <div class="keyword-box">
+            <strong>🔑 Từ khóa dễ nhớ Mục 4:</strong> ① Yêu nước (“của quý”) • ② Đại đoàn kết toàn dân (Mặt trận Tổ quốc VN) • ③ Sức mạnh dân tộc (quyết định) + thời đại; Xây dựng + Bảo vệ • ④ Chiến tranh nhân dân, quốc phòng toàn dân, <strong>bảo vệ Tổ quốc từ sớm, từ xa</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 38%;">Bài học lịch sử (1945 – nay)</th>
+                <th style="width: 62%;">Giá trị thực tiễn &amp; Vận dụng hiện nay</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Phát huy tinh thần yêu nước</strong></td>
+                <td>Đẩy mạnh giáo dục chính trị tư tưởng, đạo đức, lối sống để mọi người, nhất là <strong>thế hệ trẻ</strong>, phát huy tinh thần yêu nước trong đổi mới và hội nhập.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Củng cố khối đại đoàn kết toàn dân</strong></td>
+                <td>Phát huy vai trò của <strong>Mặt trận Tổ quốc Việt Nam</strong> trong củng cố đại đoàn kết và bảo vệ quyền, lợi ích hợp pháp, chính đáng của nhân dân.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Kết hợp sức mạnh dân tộc với thời đại; kết hợp xây dựng &amp; bảo vệ Tổ quốc</strong></td>
+                <td>Tạo sức mạnh tổng hợp (sức mạnh dân tộc là <strong>quyết định</strong>) để tận dụng thời cơ, vượt thách thức; kinh tế – xã hội vững mạnh gắn với quốc phòng – an ninh vững chắc.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Nghệ thuật chiến tranh nhân dân, nền quốc phòng toàn dân</strong></td>
+                <td>Phát triển nghệ thuật quân sự ở trình độ khoa học cao, xây dựng thế trận quốc phòng toàn dân và chiến lược <strong>bảo vệ Tổ quốc từ sớm, từ xa</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sơ đồ SVG #5 (Mục 4) -->
+        <div class="diagram-box">
+          <svg id="svg-muc4" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 4 bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc (1945 – nay)')">
+            <rect x="0" y="0" width="820" height="265" rx="12" fill="#ffffff"/>
+            <rect x="170" y="14" width="480" height="44" rx="10" fill="#1d4ed8"/>
+            <text x="410" y="41" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ffffff">4 BÀI HỌC LỊCH SỬ BẢO VỆ TỔ QUỐC (1945 – NAY)</text>
+
+            <line x1="250" y1="58" x2="112" y2="92" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="360" y1="58" x2="310" y2="92" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="460" y1="58" x2="510" y2="92" stroke="#15803d" stroke-width="2.5"/>
+            <line x1="570" y1="58" x2="708" y2="92" stroke="#1d4ed8" stroke-width="2.5"/>
+
+            <rect x="18" y="92" width="188" height="156" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+            <text x="112" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. YÊU NƯỚC</text>
+            <text x="30" y="142" font-size="11.5" fill="#1f2937">• Sức mạnh tổng hợp</text>
+            <text x="30" y="164" font-size="11.5" fill="#1f2937">• Hồ Chí Minh ví như</text>
+            <text x="30" y="182" font-size="11.5" font-weight="bold" fill="#991b1b">  “các thứ của quý”</text>
+            <text x="30" y="208" font-size="11.5" fill="#1f2937">• Giáo dục thế hệ trẻ</text>
+            <text x="30" y="226" font-size="11.5" fill="#1f2937">  trong thời kì mới</text>
+
+            <rect x="216" y="92" width="188" height="156" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="310" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">2. ĐẠI ĐOÀN KẾT</text>
+            <text x="228" y="142" font-size="11.5" fill="#1f2937">• Đoàn kết một lòng</text>
+            <text x="228" y="162" font-size="11.5" fill="#1f2937">  thắng kẻ thù mạnh</text>
+            <text x="228" y="188" font-size="11.5" font-weight="bold" fill="#b45309">• Mặt trận Tổ quốc VN</text>
+            <text x="228" y="210" font-size="11.5" fill="#1f2937">  bảo vệ quyền, lợi ích</text>
+            <text x="228" y="228" font-size="11.5" fill="#1f2937">  chính đáng của dân</text>
+
+            <rect x="416" y="92" width="188" height="156" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+            <text x="510" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">3. KẾT HỢP</text>
+            <text x="428" y="142" font-size="11.5" fill="#1f2937">• SM dân tộc + thời đại</text>
+            <text x="428" y="162" font-size="11.5" font-weight="bold" fill="#15803d">  (Dân tộc quyết định)</text>
+            <text x="428" y="188" font-size="11.5" fill="#1f2937">• 2 nhiệm vụ chiến lược:</text>
+            <text x="428" y="208" font-size="11.5" font-weight="bold" fill="#15803d">  Xây dựng &amp; Bảo vệ</text>
+            <text x="428" y="228" font-size="11.5" fill="#1f2937">  gắn bó chặt chẽ</text>
+
+            <rect x="614" y="92" width="188" height="156" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+            <text x="708" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">4. QUỐC PHÒNG</text>
+            <text x="626" y="142" font-size="11.5" fill="#1f2937">• Nghệ thuật chiến tranh</text>
+            <text x="626" y="160" font-size="11.5" fill="#1f2937">  nhân dân sáng tạo</text>
+            <text x="626" y="186" font-size="11.5" fill="#1f2937">• Quốc phòng toàn dân</text>
+            <text x="626" y="208" font-size="11.5" font-weight="bold" fill="#1d4ed8">• Bảo vệ Tổ quốc</text>
+            <text x="626" y="226" font-size="11.5" font-weight="bold" fill="#1d4ed8">  từ sớm, từ xa</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>Sơ đồ tóm tắt Mục 4 (bấm vào sơ đồ để phóng to trên điện thoại).</span>
+            <button type="button" class="btn-zoom" onclick="openZoom('svg-muc4', 'Sơ đồ Mục 4: 4 bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc (1945 – nay)')">🔍 Phóng to sơ đồ</button>
+          </div>
+        </div>
+
+        <div id="quiz-muc4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BẢNG TỔNG KẾT TOÀN BÀI (#tongket)
+    ========================================================== -->
+    <section class="card" id="tongket" style="scroll-margin-top: 68px;">
+      <h2 class="card-title">📊 Bảng hệ thống tổng kết toàn bộ Bài 9</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Cuộc đấu tranh bảo vệ Tổ quốc</th>
+              <th style="width: 16%;">Thời gian</th>
+              <th style="width: 34%;">Diễn biến chính</th>
+              <th style="width: 26%;">Kết quả / Ý nghĩa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bảo vệ Tổ quốc ở vùng biên giới Tây Nam</strong></td>
+              <td>5-1975 – 7-1-1979</td>
+              <td>Pôn Pốt đánh chiếm Phú Quốc, Thổ Chu, tấn công An Giang, thảm sát Ba Chúc, đưa 19 sư đoàn đánh Tây Ninh (22-12-1978). Quân dân ta tổng phản công và phối hợp giải phóng Phnôm Pênh (7-1-1979).</td>
+              <td>Bảo vệ vững chắc biên giới Tây Nam; cứu nhân dân Cam-pu-chia khỏi chế độ diệt chủng Pôn Pốt.</td>
+            </tr>
+            <tr>
+              <td><strong>Bảo vệ Tổ quốc ở vùng biên giới phía Bắc</strong></td>
+              <td>17-2-1979 – cuối 1989</td>
+              <td>17-2-1979, quân Trung Quốc tấn công dọc hơn 1.000 km biên giới (6 tỉnh phía Bắc). Quân dân ta đánh quyết liệt ở Lạng Sơn, Cao Bằng, Lào Cai...; căng thẳng kéo dài đến 1989 (ác liệt nhất ở Vị Xuyên).</td>
+              <td>Đập tan mục tiêu “đánh nhanh, thắng nhanh”, buộc Trung Quốc rút quân (5-3-1979); giữ vững chủ quyền biên giới.</td>
+            </tr>
+            <tr>
+              <td><strong>Bảo vệ chủ quyền quốc gia trên Biển Đông</strong></td>
+              <td>Sau 4-1975 – nay</td>
+              <td>Tuyên bố vùng biển (1977), lập huyện đảo Hoàng Sa &amp; Trường Sa (1982), chiến đấu ở Gạc Ma – Cô Lin – Len Đao (3-1988), phê chuẩn UNCLOS (1994), Luật Biển VN (2012), thúc đẩy DOC.</td>
+              <td>Khẳng định và bảo vệ vững chắc chủ quyền biển đảo; giải quyết tranh chấp hoà bình theo luật pháp quốc tế.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 32%;">4 Bài học lịch sử (1945 – nay)</th>
+              <th style="width: 68%;">Nội dung cốt lõi &amp; Vận dụng thực tiễn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tinh thần yêu nước</strong></td>
+              <td>Phát huy tinh thần yêu nước của mọi tầng lớp nhân dân; đẩy mạnh giáo dục chính trị tư tưởng, đạo đức, lối sống cho thế hệ trẻ.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Khối đại đoàn kết toàn dân</strong></td>
+              <td>Phát huy vai trò Mặt trận Tổ quốc Việt Nam củng cố đại đoàn kết và bảo vệ quyền, lợi ích hợp pháp, chính đáng của nhân dân.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Sức mạnh dân tộc + thời đại; Xây dựng + Bảo vệ</strong></td>
+              <td>Sức mạnh dân tộc là quyết định; kết hợp chặt chẽ hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Chiến tranh nhân dân &amp; Quốc phòng toàn dân</strong></td>
+              <td>Phát triển nghệ thuật quân sự ở trình độ khoa học cao, xây dựng thế trận quốc phòng toàn dân, bảo vệ Tổ quốc từ sớm, từ xa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÀI KIỂM TRA CHUNG CUỐI BÀI (#kiemtrachung)
+    ========================================================== -->
+    <section class="section-wrap" id="kiemtrachung">
+      <div class="section-banner exam">
+        <span>📝 BÀI KIỂM TRA CHUNG CUỐI BÀI 9 (CHUẨN ĐỀ THI TỐT NGHIỆP THPT 2025)</span>
+        <span class="timer-badge" id="examTimerBadge">⏱️ 40:00</span>
+      </div>
+      <div class="section-body">
+        <div class="exam-intro">
+          <strong>📌 Cấu trúc chuẩn đề thi tốt nghiệp THPT môn Lịch sử (28 câu = 10,0 điểm • Thời gian: 40 phút):</strong><br/>
+          • <strong>Phần I (24 câu Trắc nghiệm nhiều phương án – 6,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>6 câu/mục × 4 mục = 24 câu</strong>, mỗi câu 0,25 điểm.<br/>
+          • <strong>Phần II (4 câu Trắc nghiệm Đúng/Sai – 4,0 điểm):</strong> Tự động rút ngẫu nhiên <strong>1 câu/mục × 4 mục = 4 câu</strong>, chấm đúng quy tắc chuẩn của Bộ GD&amp;ĐT: đúng 1 ý = <strong>0,1đ</strong>; 2 ý = <strong>0,25đ</strong>; 3 ý = <strong>0,5đ</strong>; 4 ý = <strong>1,0đ</strong>.
+        </div>
+
+        <div id="examStartScreen" class="exam-start-box">
+          <p style="margin: 0 0 14px; font-weight: 600; color: #334155;">
+            Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở đầu trang, sau đó bấm nút bên dưới để bắt đầu tính giờ 40 phút.
+          </p>
+          <button type="button" class="btn-navy" onclick="startExam()">🚀 Bắt đầu làm bài (40 phút)</button>
+        </div>
+
+        <div id="quiz-exam" class="hidden"></div>
+      </div>
+    </section>
+
+    <footer>
+      Trường Trung cấp Kỹ thuật Vân Phong • Bài 9 – Lịch sử 12 (Kết nối tri thức) • Chuẩn đề thi tốt nghiệp THPT 2024 – 2025
+    </footer>
+  </main>
+
+  <!-- MODAL PHÓNG TO SƠ ĐỒ SVG -->
+  <div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="zoomTitle">Sơ đồ minh họa</strong>
+        <div class="font-controls">
+          <button type="button" class="btn-font" onclick="zoomDiagram(-0.2)">➖ Thu nhỏ</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0)">100%</button>
+          <button type="button" class="btn-font" onclick="zoomDiagram(0.2)">➕ Phóng to</button>
+          <button type="button" class="btn-nav home" onclick="closeZoom()">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="zoomContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE APPS SCRIPT LƯU ĐIỂM
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+    const SHEET_NAME = "Sử 12 - Bài 9";
+    const LESSON_NAME = "Sử 12 - Bài 9: Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay";
+
+    // =========================================================================
+    // NGÂN HÀNG 48 CÂU TN + 8 CÂU ĐÚNG/SAI (32 Ý) CHUẨN ĐỀ THPT 2024 – 2025
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: "muc1",
+        num: 1,
+        sheetLabel: "Mục 1 (Bối cảnh)",
+        mcq: [
+          {
+            q: "Sau thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước và hoàn thành thống nhất đất nước về mặt Nhà nước, Việt Nam chuyển sang giai đoạn lịch sử nào?",
+            opts: [
+              "Độc lập, thống nhất, đi lên chủ nghĩa xã hội.",
+              "Khôi phục kinh tế, hàn gắn vết thương chiến tranh ở miền Bắc.",
+              "Tạm thời chia cắt hai miền với hai chế độ chính trị khác nhau.",
+              "Đẩy mạnh công nghiệp hoá, hiện đại hoá và hội nhập sâu rộng."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sau tháng 4 – 1975 và thống nhất đất nước về mặt Nhà nước (1976), Việt Nam chuyển sang giai đoạn độc lập, thống nhất, đi lên CNXH."
+          },
+          {
+            q: "Sự kiện nào vào năm 1976 đã quyết định nhiều vấn đề quan trọng để thống nhất đất nước Việt Nam về mặt Nhà nước?",
+            opts: [
+              "Kì họp thứ nhất của Quốc hội khoá VI.",
+              "Đại hội đại biểu toàn quốc lần thứ IV của Đảng.",
+              "Hội nghị Hiệp thương chính trị tại Sài Gòn.",
+              "Kì họp thứ nhất của Quốc hội khoá I."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Hình 2 SGK trang 55: Kì họp thứ nhất của Quốc hội khoá VI (1976) quyết định nhiều vấn đề quan trọng để thống nhất đất nước về mặt Nhà nước."
+          },
+          {
+            q: "Sau tháng 4 – 1975, chính sách đối ngoại nào của Mỹ đã gây ra nhiều khó khăn cho công cuộc xây dựng và bảo vệ Tổ quốc của Việt Nam?",
+            opts: [
+              "Bao vây, cấm vận Việt Nam.",
+              "Trực tiếp đưa quân viễn chinh quay trở lại miền Nam.",
+              "Thiết lập quan hệ ngoại giao nhưng cắt viện trợ kinh tế.",
+              "Tổ chức các cuộc tập kích đường không vào miền Bắc."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Sau năm 1975, Mỹ thực hiện chính sách bao vây, cấm vận đối với Việt Nam."
+          },
+          {
+            q: "Từ sau tháng 4 – 1975, mối quan hệ giữa Việt Nam với hai quốc gia láng giềng nào sau đây xuất hiện một số vấn đề phức tạp?",
+            opts: [
+              "Trung Quốc và Cam-pu-chia.",
+              "Lào và Thái Lan.",
+              "In-đô-nê-xi-a và Ma-lai-xi-a.",
+              "Lào và Cam-pu-chia."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 55: Mối quan hệ giữa Việt Nam – Trung Quốc – Cam-pu-chia đã xuất hiện một số vấn đề phức tạp."
+          },
+          {
+            q: "Trên thế giới, xu thế quan hệ quốc tế nào đã xuất hiện từ đầu những năm 70 của thế kỉ XX?",
+            opts: [
+              "Xu thế hoà hoãn Đông – Tây.",
+              "Xu thế toàn cầu hoá và đa cực sau Chiến tranh lạnh.",
+              "Xu thế đối đầu căng thẳng đỉnh điểm của hai khối NATO và Vác-sa-va.",
+              "Xu thế khu vực hoá ở châu Phi và Mỹ La-tinh."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ đầu những năm 70 của thế kỉ XX, xu thế hoà hoãn Đông – Tây xuất hiện trên thế giới."
+          },
+          {
+            q: "Yếu tố nào trở thành điều kiện cơ bản nhằm phát huy sức mạnh toàn diện của đất nước để thực hiện nhiệm vụ bảo vệ Tổ quốc trong thời kì mới sau năm 1975?",
+            opts: [
+              "Độc lập và thống nhất đất nước.",
+              "Sự chấm dứt hoàn toàn của cuộc Chiến tranh lạnh.",
+              "Việc bình thường hoá quan hệ ngoại giao với Mỹ.",
+              "Thành tựu của công cuộc Đổi mới kinh tế từ năm 1986."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Độc lập và thống nhất trở thành điều kiện cơ bản để phát huy sức mạnh toàn diện của đất nước. Mẹo loại trừ: các phương án khác đều diễn ra vào thập niên 1980–1990."
+          },
+          {
+            q: "Đặc điểm nổi bật của tình hình thế giới tác động đến Việt Nam từ sau tháng 4 – 1975 là gì?",
+            opts: [
+              "Xu thế hoà hoãn Đông – Tây xuất hiện nhưng tình trạng bất ổn, xung đột vẫn diễn ra ở nhiều nơi.",
+              "Chiến tranh lạnh đã kết thúc, hoà bình và hợp tác trở thành xu thế duy nhất.",
+              "Hệ thống xã hội chủ nghĩa ở Đông Âu và Liên Xô đã hoàn toàn sụp đổ.",
+              "Mọi cuộc xung đột khu vực ở châu Á đều đã được giải quyết bằng thương lượng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Tình hình thế giới có nhiều chuyển biến: hoà hoãn Đông – Tây xuất hiện nhưng bất ổn, xung đột vẫn diễn ra nhiều nơi."
+          },
+          {
+            q: "Nội dung nào sau đây phản ánh đúng khó khăn về kinh tế – xã hội của Việt Nam ngay sau tháng 4 – 1975?",
+            opts: [
+              "Hậu quả của nhiều năm chiến tranh trên cả nước còn hết sức nặng nề.",
+              "Nền kinh tế bị khủng hoảng do tác động của đại dịch toàn cầu.",
+              "Thiếu hụt nghiêm trọng nguồn nhân lực do dân số suy giảm.",
+              "Hàng hoá sản xuất trong nước dư thừa không có thị trường tiêu thụ."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Sau 30 năm chiến tranh cách mạng (1945 – 1975), hậu quả chiến tranh để lại trên cả nước còn rất nặng nề."
+          },
+          {
+            q: "Bối cảnh lịch sử trong nước và quốc tế từ sau tháng 4 – 1975 đặt ra cho nhân dân Việt Nam yêu cầu cấp thiết nào?",
+            opts: [
+              "Phát huy sức mạnh toàn diện để vừa xây dựng chủ nghĩa xã hội, vừa bảo vệ vững chắc Tổ quốc.",
+              "Tạm dừng nhiệm vụ xây dựng chủ nghĩa xã hội để tập trung cải cách ruộng đất.",
+              "Tiếp tục tiến hành cuộc cách mạng dân tộc dân chủ nhân dân ở miền Nam.",
+              "Chỉ tập trung phát triển kinh tế đối ngoại, cắt giảm lực lượng quốc phòng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đất nước độc lập, thống nhất nhưng đứng trước nguy cơ xâm phạm biên giới nên phải kết hợp xây dựng CNXH và bảo vệ Tổ quốc."
+          },
+          {
+            q: "Điểm khác biệt cơ bản về bối cảnh lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 so với cuộc kháng chiến chống Mỹ (1954 – 1975) là gì?",
+            opts: [
+              "Việt Nam tiến hành bảo vệ Tổ quốc trong điều kiện cả nước đã độc lập, thống nhất và đi lên chủ nghĩa xã hội.",
+              "Việt Nam nhận được sự viện trợ kinh tế, quân sự to lớn từ phía Mỹ và các nước phương Tây.",
+              "Việt Nam phải tiến hành đồng thời hai nhiệm vụ cách mạng khác nhau ở hai miền Nam – Bắc.",
+              "Cuộc đấu tranh diễn ra trong bối cảnh Trật tự hai cực I-an-ta đã hoàn toàn sụp đổ."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Giai đoạn 1954–1975 đất nước tạm chia cắt 2 miền; từ sau 4–1975 cả nước đã độc lập, thống nhất, đi lên CNXH."
+          },
+          {
+            q: "Chính sách bao vây, cấm vận của Mỹ và những vấn đề phức tạp trong quan hệ Việt Nam – Trung Quốc – Cam-pu-chia sau năm 1975 đã tác động trực tiếp như thế nào đến Việt Nam?",
+            opts: [
+              "Gây ra nhiều khó khăn gay gắt cho công cuộc khôi phục kinh tế và đe doạ trực tiếp an ninh, chủ quyền biên giới.",
+              "Buộc Việt Nam phải từ bỏ mục tiêu thống nhất đất nước về mặt Nhà nước.",
+              "Khiến Việt Nam không thể thiết lập quan hệ ngoại giao với bất kì nước xã hội chủ nghĩa nào.",
+              "Làm gián đoạn hoàn toàn việc thực thi chủ quyền của Việt Nam trên Biển Đông."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Bao vây cấm vận làm khó khăn thêm công cuộc khôi phục kinh tế, còn quan hệ phức tạp với TQ và Cam-pu-chia trực tiếp dẫn tới xung đột biên giới."
+          },
+          {
+            q: "Nhận xét nào sau đây khái quát chính xác nhất về bối cảnh lịch sử Việt Nam từ sau tháng 4 – 1975?",
+            opts: [
+              "Vừa có thuận lợi cơ bản từ nền độc lập, thống nhất, vừa đối mặt với nhiều thử thách nặng nề cả trong nước và đối ngoại.",
+              "Hoàn toàn thuận lợi về kinh tế và đối ngoại nhờ xu thế hoà hoãn Đông – Tây trên thế giới.",
+              "Chỉ gặp khó khăn về kinh tế trong nước, còn tình hình biên giới và khu vực hoàn toàn ổn định.",
+              "Đứng trước tình thế 'ngàn cân treo sợi tóc' khi chưa có chính quyền thống nhất trên cả nước."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Bối cảnh sau 4–1975 là sự đan xen giữa thuận lợi cơ bản (độc lập, thống nhất) và thách thức nặng nề (hậu quả chiến tranh, cấm vận, quan hệ khu vực phức tạp)."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Sau thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước và hoàn thành thống nhất đất nước về mặt Nhà nước, Việt Nam chuyển sang giai đoạn độc lập, thống nhất, đi lên chủ nghĩa xã hội. Độc lập và thống nhất trở thành điều kiện cơ bản nhằm phát huy sức mạnh toàn diện của đất nước để thực hiện nhiệm vụ bảo vệ Tổ quốc trong thời kì lịch sử mới. Tuy nhiên, hậu quả của chiến tranh trên cả nước còn rất nặng nề; đất nước lại bị Mỹ bao vây, cấm vận; mối quan hệ giữa Việt Nam – Trung Quốc – Cam-pu-chia đã xuất hiện một số vấn đề phức tạp.” (SGK Lịch sử 12, Kết nối tri thức, tr. 54 – 55)",
+            items: [
+              { text: "Sau tháng 4 – 1975, Việt Nam bước vào thời kì cả nước độc lập, thống nhất và đi lên chủ nghĩa xã hội.", ans: true, exp: "[Nhận biết] Đúng. Thông tin được nêu trực tiếp ở câu đầu đoạn tư liệu." },
+              { text: "Hậu quả chiến tranh nặng nề và chính sách bao vây, cấm vận của Mỹ là những khó khăn lớn của Việt Nam sau năm 1975.", ans: true, exp: "[Nhận biết] Đúng. Đây là hai thách thức lớn về kinh tế – đối ngoại sau ngày thống nhất." },
+              { text: "Nền độc lập và thống nhất là điều kiện cơ bản giúp Việt Nam phát huy sức mạnh toàn diện để bảo vệ Tổ quốc.", ans: true, exp: "[Thông hiểu] Đúng. Khi đất nước thống nhất, ta có thể huy động sức mạnh của cả nước cho nhiệm vụ bảo vệ Tổ quốc." },
+              { text: "Ngay sau khi thống nhất đất nước về mặt Nhà nước (1976), quan hệ giữa Việt Nam với Trung Quốc và Cam-pu-chia luôn phát triển ổn định, không có bất đồng.", ans: false, exp: "[Vận dụng] Sai. Tư liệu nêu rõ mối quan hệ giữa Việt Nam – Trung Quốc – Cam-pu-chia xuất hiện nhiều vấn đề phức tạp, dẫn tới các cuộc chiến tranh bảo vệ biên giới." }
+            ]
+          },
+          {
+            stem: "Đọc bảng dữ kiện bối cảnh Việt Nam và thế giới sau tháng 4 – 1975 sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Trong nước: Tháng 4 – 1975 giải phóng hoàn toàn miền Nam; năm 1976 Kì họp thứ nhất Quốc hội khoá VI quyết định nhiều vấn đề quan trọng thống nhất đất nước về mặt Nhà nước; kinh tế chịu hậu quả chiến tranh nặng nề và bị Mỹ bao vây, cấm vận. | Thế giới: Xu thế hoà hoãn Đông – Tây xuất hiện từ đầu những năm 70 của thế kỉ XX, nhưng tình trạng bất ổn, xung đột vẫn diễn ra nhiều nơi.”",
+            items: [
+              { text: "Kì họp thứ nhất Quốc hội khoá VI (1976) đã hoàn thành việc thống nhất đất nước về mặt Nhà nước.", ans: true, exp: "[Nhận biết] Đúng. Đây là dấu mốc quan trọng hoàn thành thống nhất về mặt Nhà nước." },
+              { text: "Xu thế hoà hoãn Đông – Tây xuất hiện từ đầu những năm 70 của thế kỉ XX là một chuyển biến của tình hình thế giới.", ans: true, exp: "[Nhận biết] Đúng. Dữ kiện nêu rõ đặc điểm này." },
+              { text: "Xu thế hoà hoãn Đông – Tây đã chấm dứt hoàn toàn mọi cuộc xung đột, bất ổn trên thế giới từ giữa thập niên 1970.", ans: false, exp: "[Thông hiểu] Sai. Dù có xu thế hoà hoãn Đông – Tây nhưng bất ổn, xung đột vẫn diễn ra nhiều nơi." },
+              { text: "Bối cảnh lịch sử sau tháng 4 – 1975 đòi hỏi Việt Nam phải kiên định độc lập, tự chủ và sẵn sàng chiến đấu bảo vệ chủ quyền lãnh thổ.", ans: true, exp: "[Vận dụng] Đúng. Trước nguy cơ từ nhiều phía, nhiệm vụ bảo vệ Tổ quốc trở nên hết sức cấp thiết." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc2",
+        num: 2,
+        sheetLabel: "Mục 2 (Các cuộc đấu tranh)",
+        mcq: [
+          {
+            q: "Từ tháng 5 – 1975, quân Pôn Pốt đã gây ra nhiều vụ khiêu khích, đánh chiếm hai hòn đảo nào của Việt Nam?",
+            opts: [
+              "Đảo Phú Quốc và đảo Thổ Chu.",
+              "Đảo Gạc Ma và đảo Cô Lin.",
+              "Đảo Song Tử Tây và đảo Sinh Tồn.",
+              "Đảo Côn Đảo và đảo Phú Quý."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Từ tháng 5 – 1975, quân Pôn Pốt đánh chiếm đảo Phú Quốc, đảo Thổ Chu và xâm nhập nhiều vùng biên giới trên đất liền Việt Nam."
+          },
+          {
+            q: "Ngày 22 – 12 – 1978, quân Pôn Pốt huy động 19 sư đoàn bộ binh cùng nhiều đơn vị pháo binh, xe tăng tấn công quy mô lớn vào tỉnh nào của Việt Nam?",
+            opts: [
+              "Tây Ninh.",
+              "An Giang.",
+              "Lạng Sơn.",
+              "Hà Giang."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Ngày 22 – 12 – 1978, quân Pôn Pốt huy động 19 sư đoàn tấn công quy mô lớn vào Tây Ninh. (Lưu ý: 30-4-1977 mới là tấn công toàn tuyến biên giới An Giang)."
+          },
+          {
+            q: "Sáng ngày 17 – 2 – 1979, hàng chục vạn quân Trung Quốc đã tấn công dọc tuyến biên giới phía Bắc dài hơn 1.000 km của Việt Nam từ đâu đến đâu?",
+            opts: [
+              "Từ Móng Cái (Quảng Ninh) đến Phong Thổ (Lai Châu).",
+              "Từ Đồng Đăng (Lạng Sơn) đến Vị Xuyên (Hà Giang).",
+              "Từ Hà Tiên (Kiên Giang) đến Tây Ninh.",
+              "Từ Cao Bằng đến Lào Cai."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Quân Trung Quốc tấn công dọc tuyến biên giới phía Bắc dài hơn 1.000 km từ Móng Cái (Quảng Ninh) đến Phong Thổ (Lai Châu)."
+          },
+          {
+            q: "Địa bàn trọng điểm nào trên tuyến biên giới phía Bắc diễn ra cuộc chiến đấu ác liệt kéo dài nhất (đặc biệt giai đoạn 1984 – 1989 với gần 5.000 chiến sĩ hi sinh)?",
+            opts: [
+              "Vị Xuyên (Hà Giang).",
+              "Pháo đài Đồng Đăng (Lạng Sơn).",
+              "Phong Thổ (Lai Châu).",
+              "Móng Cái (Quảng Ninh)."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Vị Xuyên (Hà Giang) là địa bàn trọng điểm ác liệt nhất kéo dài đến cuối năm 1989."
+          },
+          {
+            q: "Tháng 3 – 1988, quân đội Trung Quốc đã huy động lực lượng lớn tấn công các đảo nào thuộc quần đảo Trường Sa của Việt Nam?",
+            opts: [
+              "Gạc Ma, Cô Lin, Len Đao.",
+              "Song Tử Tây, Sinh Tồn, Trường Sa Lớn.",
+              "Phú Quốc, Thổ Chu, Côn Đảo.",
+              "Hoàng Sa, Gạc Ma, Song Tử Tây."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Tháng 3 – 1988, quân đội Trung Quốc tấn công các đảo Gạc Ma, Cô Lin, Len Đao thuộc quần đảo Trường Sa của Việt Nam."
+          },
+          {
+            q: "Trong giai đoạn 1 của cuộc chiến đấu bảo vệ biên giới Tây Nam (30 – 4 – 1977 đến 5 – 1 – 1978), bên cạnh việc tổ chức lực lượng vũ trang đánh lui quân địch, Đảng và Nhà nước Việt Nam đã làm gì?",
+            opts: [
+              "Nỗ lực hoạt động ngoại giao nhằm tìm kiếm giải pháp hoà bình.",
+              "Mở ngay cuộc tổng phản công giải phóng Thủ đô Phnôm Pênh.",
+              "Nhờ lực lượng gìn giữ hoà bình Liên hợp quốc can thiệp quân sự.",
+              "Chấm dứt mọi hoạt động ngoại giao với khu vực Đông Nam Á."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Trong giai đoạn 1, Việt Nam vừa đánh lui địch vừa nỗ lực hoạt động ngoại giao tìm kiếm giải pháp hoà bình, thể hiện thiện chí hoà bình."
+          },
+          {
+            q: "Sự kiện quân dân 6 tỉnh biên giới phía Bắc chiến đấu quyết liệt ở Lạng Sơn, Cao Bằng, Lào Cai... (tháng 2 – 3/1979) đã đạt được kết quả trực tiếp nào?",
+            opts: [
+              "Làm thất bại mục tiêu “đánh nhanh, thắng nhanh” và buộc Trung Quốc phải tuyên bố rút quân từ ngày 5 – 3 – 1979.",
+              "Chấm dứt hoàn toàn mọi căng thẳng trên tuyến biên giới phía Bắc ngay trong tháng 3 – 1979.",
+              "Kí kết ngay Hiệp ước biên giới trên đất liền Việt Nam – Trung Quốc.",
+              "Đánh đổ hoàn toàn chế độ diệt chủng Pôn Pốt ở Cam-pu-chia."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Quân dân ta đập tan mục tiêu 'đánh nhanh, thắng nhanh', buộc Trung Quốc tuyên bố rút quân ngày 5 – 3 – 1979 (căng thẳng sau đó vẫn kéo dài đến cuối 1989)."
+          },
+          {
+            q: "Việc Quốc hội Việt Nam thông qua Luật Biển Việt Nam (năm 2012) có ý nghĩa quan trọng nào sau đây?",
+            opts: [
+              "Tạo cơ sở pháp lí vững chắc để bảo vệ chủ quyền biển đảo và phát triển kinh tế biển.",
+              "Là văn bản đầu tiên Việt Nam tuyên bố về lãnh hải và thềm lục địa.",
+              "Chính thức thành lập hai huyện đảo Hoàng Sa và Trường Sa.",
+              "Thay thế hoàn toàn Công ước của Liên hợp quốc về Luật Biển (UNCLOS 1982)."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Luật Biển Việt Nam (2012) là cơ sở pháp lí để bảo vệ vững chắc chủ quyền biển đảo và phát triển kinh tế biển. Loại trừ: Tuyên bố đầu tiên là 12-5-1977; lập huyện đảo năm 1982."
+          },
+          {
+            q: "Hoạt động nào sau đây thể hiện việc quản lí hành chính trực tiếp của Nhà nước Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa?",
+            opts: [
+              "Thành lập huyện đảo Hoàng Sa, huyện đảo Trường Sa (1982) và thị trấn Trường Sa cùng hai xã đảo Song Tử Tây, Sinh Tồn (2007).",
+              "Tham gia kí kết Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (TAC).",
+              "Cử đoàn sĩ quan tham gia lực lượng gìn giữ hoà bình Liên hợp quốc.",
+              "Đàm phán kí kết Hiệp định thương mại tự do với Liên minh châu Âu."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Thành lập các đơn vị hành chính cấp huyện (1982) và cấp xã, thị trấn (2007) là hoạt động quản lí hành chính trực tiếp thực thi chủ quyền."
+          },
+          {
+            q: "Việc quân tình nguyện Việt Nam cùng quân dân Cam-pu-chia đánh đổ chính quyền Pôn Pốt, giải phóng Thủ đô Phnôm Pênh (7 – 1 – 1979) thể hiện sâu sắc điều gì?",
+            opts: [
+              "Quyền tự vệ chính đáng của Việt Nam kết hợp với tinh thần quốc tế cao cả, cứu nhân dân Cam-pu-chia khỏi hoạ diệt chủng.",
+              "Sự can thiệp quân sự nhằm mở rộng phạm vi ảnh hưởng của Việt Nam ở Đông Nam Á.",
+              "Chiến lược 'đánh nhanh, thắng nhanh' nhằm thay đổi đường biên giới Tây Nam.",
+              "Sự phối hợp quân sự theo hiệp ước với các nước phương Tây."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Việt Nam vừa thực hiện quyền tự vệ chính đáng vừa đáp ứng yêu cầu của Mặt trận Đoàn kết dân tộc cứu nước Cam-pu-chia, thể hiện tính nhân văn, chính nghĩa và tinh thần quốc tế cao cả."
+          },
+          {
+            q: "Điểm tương đồng trong chủ trương giải quyết xung đột, tranh chấp của Việt Nam ở biên giới Tây Nam (giai đoạn đầu), biên giới phía Bắc và Biển Đông là gì?",
+            opts: [
+              "Luôn coi trọng giải pháp hoà bình, thương lượng trên cơ sở tôn trọng chủ quyền và luật pháp quốc tế, đồng thời kiên quyết tự vệ khi bị xâm lược.",
+              "Chỉ sử dụng biện pháp đấu tranh quân sự, không tiến hành đàm phán ngoại giao.",
+              "Nhượng bộ một phần lãnh thổ, biển đảo để đổi lấy môi trường hoà bình.",
+              "Chờ đợi sự phán quyết duy nhất của các cường quốc bên ngoài khu vực."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Ở cả 3 mặt trận, Việt Nam đều kiên trì hoà bình, thương lượng, gửi công hàm, tuân thủ luật pháp quốc tế nhưng kiên quyết tự vệ bảo vệ chủ quyền."
+          },
+          {
+            q: "Trong cuộc đấu tranh bảo vệ chủ quyền trên Biển Đông hiện nay, việc Việt Nam phê chuẩn UNCLOS 1982 (năm 1994), ban hành Luật Biển (2012) và thúc đẩy DOC mang lại lợi thế nào?",
+            opts: [
+              "Tạo hành lang pháp lí quốc tế và quốc gia vững chắc, tranh thủ sự ủng hộ của cộng đồng quốc tế cho giải pháp hoà bình.",
+              "Chấm dứt ngay lập tức mọi tranh chấp chủ quyền trên Biển Đông.",
+              "Giúp Việt Nam không cần triển khai các hoạt động dân sự và kinh tế trên các đảo.",
+              "Tạo cơ sở để Việt Nam đơn phương đóng cửa tuyến hàng hải quốc tế qua Biển Đông."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Kết hợp luật pháp quốc gia (Luật Biển 2012) và luật pháp quốc tế (UNCLOS 1982, DOC) tạo cơ sở pháp lí vững chắc để bảo vệ chủ quyền bằng biện pháp hoà bình."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu về cuộc chiến đấu bảo vệ biên giới Tây Nam sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Ngày 22 – 12 – 1978, quân Pôn Pốt huy động 19 sư đoàn bộ binh cùng nhiều đơn vị pháo binh, xe tăng tấn công quy mô lớn vào Tây Ninh. Thực hiện quyền tự vệ chính đáng, quân dân Việt Nam mở cuộc tổng phản công, làm tan rã đại bộ phận quân chủ lực đối phương. Theo yêu cầu của Mặt trận Đoàn kết dân tộc cứu nước Cam-pu-chia, quân tình nguyện Việt Nam cùng quân dân Cam-pu-chia đánh đổ chính quyền Pôn Pốt. Ngày 7 – 1 – 1979, Thủ đô Phnôm Pênh (Cam-pu-chia) được hoàn toàn giải phóng.” (SGK Lịch sử 12, Kết nối tri thức, tr. 55)",
+            items: [
+              { text: "Ngày 22 – 12 – 1978, quân Pôn Pốt mở cuộc tấn công quy mô lớn với 19 sư đoàn vào tỉnh Tây Ninh.", ans: true, exp: "[Nhận biết] Đúng. Dữ kiện nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Ngày 7 – 1 – 1979, Thủ đô Phnôm Pênh được hoàn toàn giải phóng khỏi chế độ Pôn Pốt.", ans: true, exp: "[Nhận biết] Đúng. Đây là mốc kết thúc thắng lợi cuộc chiến đấu bảo vệ biên giới Tây Nam." },
+              { text: "Cuộc tổng phản công của quân dân Việt Nam là hành động thực hiện quyền tự vệ chính đáng trước sự xâm lược quy mô lớn.", ans: true, exp: "[Thông hiểu] Đúng. Việt Nam chỉ tổng phản công sau khi bị xâm lược toàn tuyến và các nỗ lực hoà bình bị khước từ." },
+              { text: "Việc quân tình nguyện Việt Nam tiến vào Cam-pu-chia được thực hiện đơn phương, không có sự đề nghị từ lực lượng yêu nước Cam-pu-chia.", ans: false, exp: "[Vận dụng] Sai. Tư liệu khẳng định rõ: 'Theo yêu cầu của Mặt trận Đoàn kết dân tộc cứu nước Cam-pu-chia'." }
+            ]
+          },
+          {
+            stem: "Đọc bảng niên biểu một số sự kiện bảo vệ chủ quyền quốc gia trên Biển Đông sau đây và chọn Đúng hoặc Sai:",
+            quote: "“• 12 – 5 – 1977: Chính phủ CHXHCN Việt Nam ra Tuyên bố về lãnh hải, vùng tiếp giáp, vùng đặc quyền kinh tế và thềm lục địa. | • 1982: Thành lập huyện đảo Hoàng Sa và huyện đảo Trường Sa. | • 3 – 1988: Chiến đấu bảo vệ các đảo Gạc Ma, Cô Lin, Len Đao; thông báo LHQ và đề nghị thương lượng hoà bình. | • 1994: Quốc gia thứ 63 phê chuẩn UNCLOS 1982. | • 2012: Quốc hội thông qua Luật Biển Việt Nam.”",
+            items: [
+              { text: "Năm 1982, Chính phủ Việt Nam thành lập hai huyện đảo Hoàng Sa và Trường Sa.", ans: true, exp: "[Nhận biết] Đúng. Nay huyện đảo Hoàng Sa thuộc TP. Đà Nẵng, huyện đảo Trường Sa thuộc tỉnh Khánh Hoà." },
+              { text: "Năm 1994, Việt Nam là quốc gia thứ 63 phê chuẩn Công ước của Liên hợp quốc về Luật Biển (UNCLOS 1982).", ans: true, exp: "[Nhận biết] Đúng. Việt Nam phê chuẩn trước khi Công ước có hiệu lực vào tháng 12 – 1994." },
+              { text: "Trong sự kiện tháng 3 – 1988 tại Trường Sa, Việt Nam vừa kiên quyết chiến đấu bảo vệ đảo, vừa kiên trì đề nghị thương lượng hoà bình.", ans: true, exp: "[Thông hiểu] Đúng. Hàng chục chiến sĩ Hải quân đã anh dũng hi sinh; đồng thời Chính phủ thông báo LHQ, gửi công hàm phản đối và đề nghị thương lượng." },
+              { text: "Bảng niên biểu cho thấy Việt Nam chỉ bắt đầu khẳng định chủ quyền đối với Hoàng Sa và Trường Sa từ khi ban hành Luật Biển năm 2012.", ans: false, exp: "[Vận dụng] Sai. Việt Nam đã liên tục thực thi chủ quyền ngay từ sau Đại thắng Xuân 1975 (Tuyên bố 1977, lập huyện đảo 1982, phê chuẩn UNCLOS 1994...)." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc3",
+        num: 3,
+        sheetLabel: "Mục 3 (Ý nghĩa lịch sử)",
+        mcq: [
+          {
+            q: "Ý nghĩa trực tiếp và hàng đầu của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay là gì?",
+            opts: [
+              "Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa, bảo vệ cuộc sống của nhân dân.",
+              "Chấm dứt ách thống trị của chủ nghĩa thực dân kiểu mới ở miền Nam.",
+              "Hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên cả nước.",
+              "Mở ra kỉ nguyên độc lập, tự do dưới chế độ dân chủ cộng hoà."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 58: Ý nghĩa đầu tiên là bảo vệ vững chắc Tổ quốc XHCN, bảo vệ cuộc sống của nhân dân. Mẹo loại trừ: 3 phương án kia thuộc ý nghĩa của CM tháng Tám (1945) và chống Mỹ (1975)."
+          },
+          {
+            q: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay đã khẳng định phẩm chất nổi bật nào của nhân dân Việt Nam?",
+            opts: [
+              "Ý chí độc lập, tự chủ và tinh thần đại đoàn kết dân tộc, đoàn kết quốc tế trong sáng.",
+              "Khả năng tự cung tự cấp hoàn toàn không cần hợp tác quốc tế.",
+              "Chủ trương ưu tiên giải quyết mọi tranh chấp bằng vũ lực.",
+              "Vai trò đứng đầu của Việt Nam trong khối quân sự khu vực."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Khẳng định ý chí độc lập, tự chủ và tinh thần đại đoàn kết dân tộc, đoàn kết quốc tế trong sáng."
+          },
+          {
+            q: "Đối với sự nghiệp phát triển đất nước trong thời kì mới, cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 có ý nghĩa nào sau đây?",
+            opts: [
+              "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước.",
+              "Thay thế hoàn toàn nhiệm vụ phát triển kinh tế – xã hội.",
+              "Đưa Việt Nam trở thành nước công nghiệp phát triển ngay lập tức.",
+              "Buộc Việt Nam phải trì hoãn vô thời hạn công cuộc Đổi mới."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Giữ vững độc lập, chủ quyền đã tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước."
+          },
+          {
+            q: "Đối với sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai, cuộc đấu tranh từ sau tháng 4 – 1975 đến nay có giá trị gì?",
+            opts: [
+              "Để lại những bài học kinh nghiệm quý giá cho sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai.",
+              "Chứng minh Việt Nam không cần tiếp tục củng cố nền quốc phòng toàn dân.",
+              "Khẳng định chỉ cần bảo vệ biên giới trên bộ, không cần chú trọng biển đảo.",
+              "Kết thúc hoàn toàn nhu cầu đấu tranh ngoại giao bảo vệ chủ quyền."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Để lại những bài học kinh nghiệm quý giá cho sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai."
+          },
+          {
+            q: "Về phương diện quốc tế, cuộc đấu tranh bảo vệ Tổ quốc của Việt Nam từ sau tháng 4 – 1975 đến nay có đóng góp quan trọng nào?",
+            opts: [
+              "Góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á và trên thế giới.",
+              "Làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa đế quốc.",
+              "Đưa đến sự thành lập của tổ chức Liên hợp quốc.",
+              "Chấm dứt trực tiếp cuộc Chiến tranh lạnh giữa Liên Xô và Mỹ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 58: Góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á và trên thế giới."
+          },
+          {
+            q: "Khu di tích Nhà mồ Ba Chúc (An Giang) – nơi tưởng niệm hơn 3.000 dân thường bị quân Pôn Pốt sát hại – góp phần khẳng định ý nghĩa nào của cuộc chiến đấu bảo vệ biên giới Tây Nam?",
+            opts: [
+              "Tính nhân văn, chính nghĩa của cuộc chiến đấu bảo vệ Tổ quốc và tinh thần quốc tế cao cả của nhân dân Việt Nam.",
+              "Thắng lợi của nghệ thuật chiến tranh chớp nhoáng trong lịch sử hiện đại.",
+              "Sự kết thúc của chính sách bao vây, cấm vận từ phía Mỹ.",
+              "Thành công của đường lối đối ngoại đa phương hoá từ năm 1986."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Mục 'Em có biết?' SGK trang 56 khẳng định công trình tưởng niệm này thể hiện tính nhân văn, chính nghĩa và tinh thần quốc tế cao cả."
+          },
+          {
+            q: "Vì sao cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 của Việt Nam lại góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á?",
+            opts: [
+              "Ngăn chặn hành động xâm lược, lấn chiếm biên giới, diệt chủng và thúc đẩy giải quyết tranh chấp biển đảo bằng luật pháp quốc tế.",
+              "Việt Nam đã thành lập một liên minh quân sự lớn nhất khu vực châu Á – Thái Bình Dương.",
+              "Việt Nam đã buộc tất cả các nước lớn phải rút hết lực lượng khỏi châu Á.",
+              "Việt Nam đóng cửa toàn bộ biên giới để ngăn ngừa mọi giao thương khu vực."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Đập tan chế độ diệt chủng Pôn Pốt, bảo vệ biên giới và kiên trì luật pháp quốc tế ở Biển Đông trực tiếp giữ gìn hoà bình, ổn định khu vực."
+          },
+          {
+            q: "Nội dung nào sau đây KHÔNG phải là ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay?",
+            opts: [
+              "Lật đổ chế độ quân chủ chuyên chế tồn tại hơn 1.000 năm ở Việt Nam.",
+              "Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa và cuộc sống nhân dân.",
+              "Khẳng định ý chí độc lập, tự chủ và tinh thần đại đoàn kết dân tộc.",
+              "Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Lật đổ chế độ quân chủ hơn 1.000 năm là ý nghĩa của Cách mạng tháng Tám năm 1945."
+          },
+          {
+            q: "Ý nghĩa “khẳng định tinh thần đoàn kết quốc tế trong sáng” của nhân dân Việt Nam sau tháng 4 – 1975 được thể hiện rõ nét nhất qua sự kiện nào?",
+            opts: [
+              "Quân tình nguyện Việt Nam giúp nhân dân Cam-pu-chia đánh đổ chế độ diệt chủng Pôn Pốt, hồi sinh đất nước.",
+              "Việt Nam kí kết Hiệp định Sơ bộ với thực dân Pháp năm 1946.",
+              "Việt Nam hoàn thành cải cách ruộng đất ở miền Bắc năm 1956.",
+              "Việt Nam tổ chức Kì họp thứ nhất Quốc hội khoá VI năm 1976."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Giúp nhân dân Cam-pu-chia thoát khỏi hoạ diệt chủng Pôn Pốt là biểu tượng sáng ngời của tinh thần đoàn kết quốc tế trong sáng."
+          },
+          {
+            q: "Thành quả của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 có tác động như thế nào đến công cuộc Đổi mới đất nước từ năm 1986 đến nay?",
+            opts: [
+              "Giữ vững độc lập, chủ quyền, toàn vẹn lãnh thổ, tạo môi trường ổn định để tiến hành Đổi mới và hội nhập.",
+              "Làm gián đoạn hoàn toàn quá trình triển khai đường lối Đổi mới của Đại hội VI.",
+              "Khiến Việt Nam không thể mở rộng quan hệ đối ngoại với các nước ASEAN.",
+              "Không có bất kì mối liên hệ nào với sự nghiệp phát triển kinh tế – xã hội."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Chỉ khi giữ vững độc lập, chủ quyền và môi trường hoà bình, đất nước mới có điều kiện thuận lợi để tiến hành Đổi mới thành công."
+          },
+          {
+            q: "Điểm giống nhau về ý nghĩa lịch sử giữa cuộc kháng chiến chống Mỹ (1954 – 1975) và cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay là gì?",
+            opts: [
+              "Đều khẳng định ý chí độc lập, tự chủ, sức mạnh đại đoàn kết dân tộc và góp phần bảo vệ hoà bình khu vực, thế giới.",
+              "Đều kết thúc ách thống trị của chủ nghĩa thực dân cũ trên bán đảo Đông Dương.",
+              "Đều dẫn tới việc thống nhất đất nước về mặt Nhà nước giữa hai miền Nam – Bắc.",
+              "Đều trực tiếp làm sụp đổ Trật tự thế giới hai cực I-an-ta."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Cả hai giai đoạn đều khẳng định bản lĩnh độc lập, tự chủ, đại đoàn kết dân tộc và đóng góp cho hoà bình khu vực, thế giới."
+          },
+          {
+            q: "Từ ý nghĩa của cuộc đấu tranh bảo vệ Tổ quốc sau tháng 4 – 1975, thế hệ trẻ Việt Nam ngày nay cần rút ra trách nhiệm thiết thực nào?",
+            opts: [
+              "Trân trọng giá trị hoà bình, biết ơn các anh hùng liệt sĩ, tích cực học tập và sẵn sàng góp phần bảo vệ Tổ quốc khi Tổ quốc cần.",
+              "Chỉ tập trung phát triển bản thân, coi việc bảo vệ chủ quyền là trách nhiệm riêng của lực lượng vũ trang.",
+              "Ủng hộ việc dùng vũ lực để giải quyết mọi bất đồng trên Biển Đông.",
+              "Hạn chế tiếp xúc với bạn bè quốc tế để giữ gìn bản sắc dân tộc."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Yêu cầu cần đạt của Bài 9: Trân trọng bài học lịch sử, biết ơn thế hệ cha ông và sẵn sàng góp phần bảo vệ Tổ quốc khi Tổ quốc cần."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay có ý nghĩa lịch sử quan trọng: Bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa, bảo vệ cuộc sống của nhân dân; Khẳng định ý chí độc lập, tự chủ và tinh thần đại đoàn kết dân tộc, đoàn kết quốc tế trong sáng của nhân dân Việt Nam; Tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước; Để lại những bài học kinh nghiệm quý giá cho sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai; Góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á và trên thế giới.” (SGK Lịch sử 12, Kết nối tri thức, tr. 58)",
+            items: [
+              { text: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đã bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa và cuộc sống nhân dân.", ans: true, exp: "[Nhận biết] Đúng. Đây là ý nghĩa hàng đầu được nêu trực tiếp trong tư liệu." },
+              { text: "Cuộc đấu tranh này đã để lại những bài học kinh nghiệm quý giá cho sự nghiệp xây dựng và bảo vệ Tổ quốc trong tương lai.", ans: true, exp: "[Nhận biết] Đúng. Được nêu rõ trong đoạn tư liệu." },
+              { text: "Thắng lợi của cuộc đấu tranh chỉ có ý nghĩa trong phạm vi lãnh thổ Việt Nam, không tác động tới khu vực châu Á.", ans: false, exp: "[Thông hiểu] Sai. Cuộc đấu tranh góp phần bảo vệ hoà bình, ổn định ở khu vực châu Á và trên thế giới." },
+              { text: "Ý nghĩa 'tạo điều kiện thuận lợi cho công cuộc xây dựng đất nước' cho thấy nhiệm vụ bảo vệ Tổ quốc là tiền đề quan trọng của sự phát triển bền vững.", ans: true, exp: "[Vận dụng] Đúng. Môi trường hoà bình, độc lập là điều kiện tiên quyết để xây dựng và phát triển đất nước." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn thông tin về hai di tích lịch sử tiêu biểu sau năm 1975 và chọn Đúng hoặc Sai:",
+            quote: "“Khu di tích Nhà mồ Ba Chúc (An Giang) lưu giữ hài cốt hơn 3.000 người dân vô tội bị quân Pôn Pốt sát hại trong 12 ngày đêm (4 – 1978), khẳng định tính nhân văn, chính nghĩa của cuộc chiến đấu bảo vệ Tổ quốc và tinh thần quốc tế cao cả. Nghĩa trang liệt sĩ Vị Xuyên (Hà Giang) là nơi yên nghỉ của hàng nghìn chiến sĩ đã anh dũng hi sinh bảo vệ từng tấc đất thiêng liêng nơi biên cương phía Bắc (1984 – 1989).”",
+            items: [
+              { text: "Khu di tích Nhà mồ Ba Chúc nằm ở tỉnh An Giang, gắn với cuộc chiến đấu bảo vệ biên giới Tây Nam.", ans: true, exp: "[Nhận biết] Đúng. Ba Chúc thuộc tỉnh An Giang." },
+              { text: "Nghĩa trang liệt sĩ Vị Xuyên nằm ở tỉnh Hà Giang, gắn với cuộc chiến đấu bảo vệ biên giới phía Bắc.", ans: true, exp: "[Nhận biết] Đúng. Vị Xuyên là mặt trận ác liệt nhất giai đoạn 1984 – 1989." },
+              { text: "Cả hai di tích đều là minh chứng cho sự hi sinh to lớn của quân dân Việt Nam để giữ vững độc lập, chủ quyền và cuộc sống bình yên của nhân dân.", ans: true, exp: "[Thông hiểu] Đúng. Cả hai mặt trận đều mang tính chính nghĩa, bảo vệ lãnh thổ và nhân dân." },
+              { text: "Sự kiện tại Ba Chúc và Vị Xuyên đều diễn ra trước khi đất nước Việt Nam hoàn thành thống nhất về mặt Nhà nước.", ans: false, exp: "[Vận dụng] Sai. Thống nhất Nhà nước diễn ra năm 1976; còn Ba Chúc là năm 1978 và Vị Xuyên là giai đoạn 1984 – 1989." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "muc4",
+        num: 4,
+        sheetLabel: "Mục 4 (Bài học lịch sử)",
+        mcq: [
+          {
+            q: "Trong Tư liệu trích từ Hồ Chí Minh Toàn tập (Tập 7, tr. 38 – 39), Chủ tịch Hồ Chí Minh đã ví tinh thần yêu nước của nhân dân ta giống như điều gì?",
+            opts: [
+              "Các thứ của quý.",
+              "Ngọn đuốc soi đường.",
+              "Dòng sông không bao giờ cạn.",
+              "Bức tường thành bằng sắt."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bác Hồ viết: 'Tinh thần yêu nước cũng giống như các thứ của quý. Có khi được trưng bày trong tủ kính, trong bình pha lê... Nhưng cũng có khi cất giấu kín đáo trong rương, trong hòm'."
+          },
+          {
+            q: "Theo bài học lịch sử thứ hai, tổ chức nào hiện nay cần phát huy vai trò trong việc củng cố khối đại đoàn kết toàn dân tộc và bảo vệ quyền, lợi ích hợp pháp, chính đáng của nhân dân?",
+            opts: [
+              "Mặt trận Tổ quốc Việt Nam.",
+              "Mặt trận Việt Minh.",
+              "Mặt trận Liên Việt.",
+              "Mặt trận Dân tộc giải phóng miền Nam."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 59: Ngày nay, Mặt trận Tổ quốc Việt Nam cần phát huy vai trò củng cố, tăng cường khối đại đoàn kết toàn dân tộc."
+          },
+          {
+            q: "Trong bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại, yếu tố nào được xác định là yếu tố quyết định?",
+            opts: [
+              "Sức mạnh dân tộc.",
+              "Sức mạnh thời đại.",
+              "Sự ủng hộ của các tổ chức quốc tế.",
+              "Thành tựu của cách mạng khoa học – công nghệ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 59 khẳng định rõ: Trong kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh dân tộc là yếu tố quyết định."
+          },
+          {
+            q: "Hai nhiệm vụ chiến lược cần được kết hợp chặt chẽ theo bài học lịch sử thứ ba là gì?",
+            opts: [
+              "Xây dựng Tổ quốc và bảo vệ Tổ quốc.",
+              "Phát triển công nghiệp và phát triển nông nghiệp.",
+              "Đấu tranh quân sự và đấu tranh ngoại giao.",
+              "Đổi mới kinh tế và đổi mới văn hoá."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] Bài học thứ ba: Kết hợp chặt chẽ hai nhiệm vụ chiến lược là xây dựng và bảo vệ Tổ quốc."
+          },
+          {
+            q: "Trong bối cảnh cách mạng khoa học – công nghệ hiện nay, bài học thứ tư đặt ra yêu cầu gì cho chiến lược bảo vệ Tổ quốc của Việt Nam?",
+            opts: [
+              "Phát triển nghệ thuật quân sự ở trình độ khoa học cao, xây dựng thế trận quốc phòng toàn dân và bảo vệ Tổ quốc từ sớm, từ xa.",
+              "Chỉ duy trì nghệ thuật đánh du kích truyền thống bằng vũ khí thô sơ.",
+              "Tập trung xây dựng quân đội chính quy, giảm vai trò của thế trận quốc phòng toàn dân.",
+              "Chỉ triển khai các biện pháp phòng thủ khi chiến tranh đã bùng nổ."
+            ],
+            ans: 0,
+            exp: "[Nhận biết] SGK trang 60: Phát triển nghệ thuật quân sự ở trình độ khoa học cao, xây dựng thế trận quốc phòng toàn dân và có chiến lược bảo vệ Tổ quốc từ sớm, từ xa."
+          },
+          {
+            q: "Theo Chủ tịch Hồ Chí Minh, để “những thứ của quý kín đáo ấy đều được đưa ra trưng bày”, bổn phận của chúng ta là gì?",
+            opts: [
+              "Ra sức giải thích, tuyên truyền, tổ chức, lãnh đạo làm cho tinh thần yêu nước của mọi người được thực hành vào công việc yêu nước.",
+              "Chỉ cần ghi chép lại truyền thống yêu nước trong sách vở lịch sử.",
+              "Chờ đợi đến khi có chiến tranh thì tinh thần yêu nước sẽ tự phát huy.",
+              "Chỉ tuyên truyền tinh thần yêu nước trong lực lượng quân đội."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Khơi dậy tinh thần yêu nước tiềm ẩn đòi hỏi công tác tuyên truyền, giáo dục, tổ chức và lãnh đạo thành hành động thực tế."
+          },
+          {
+            q: "Mối quan hệ giữa hai nhiệm vụ chiến lược “xây dựng Tổ quốc” và “bảo vệ Tổ quốc” được phân tích như thế nào trong SGK?",
+            opts: [
+              "Xây dựng đất nước vững mạnh tạo điều kiện vững chắc cho bảo vệ Tổ quốc; ngược lại, tăng cường quốc phòng – an ninh tạo sức mạnh cho công cuộc xây dựng.",
+              "Thực hiện xong nhiệm vụ bảo vệ Tổ quốc mới bắt đầu thực hiện nhiệm vụ xây dựng đất nước.",
+              "Trong thời kì hoà bình, nhiệm vụ xây dựng đất nước thay thế hoàn toàn nhiệm vụ bảo vệ Tổ quốc.",
+              "Hai nhiệm vụ này hoạt động độc lập, không có sự tác động qua lại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] Hai nhiệm vụ chiến lược gắn bó mật thiết, hỗ trợ và tạo điều kiện lẫn nhau."
+          },
+          {
+            q: "Trong bối cảnh đổi mới và hội nhập sâu rộng hiện nay, việc kết hợp sức mạnh dân tộc với sức mạnh thời đại mang lại tác dụng trực tiếp nào?",
+            opts: [
+              "Tăng cường sức mạnh tổng hợp để tận dụng thời cơ, vượt qua thách thức, tạo ra thế và lực để đất nước ổn định và phát triển.",
+              "Làm giảm bớt vai trò của nội lực và truyền thống yêu nước trong nước.",
+              "Tách Việt Nam ra khỏi xu thế toàn cầu hoá và cách mạng khoa học – công nghệ.",
+              "Chỉ phục vụ cho mục tiêu phát triển kinh tế, không liên quan đến quốc phòng."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 59: Kết hợp sức mạnh dân tộc với sức mạnh thời đại góp phần tăng cường sức mạnh tổng hợp để tận dụng thời cơ, vượt qua thách thức."
+          },
+          {
+            q: "Nội dung cốt lõi của nghệ thuật quân sự Việt Nam được Đảng và Chủ tịch Hồ Chí Minh phát triển sáng tạo từ năm 1945 đến nay là gì?",
+            opts: [
+              "Nghệ thuật toàn dân đánh giặc, nghệ thuật tiến công chủ động, kiên quyết, mưu trí, sáng tạo.",
+              "Nghệ thuật lấy lực lượng quân sự chuyên nghiệp thay thế hoàn toàn vai trò của nhân dân.",
+              "Nghệ thuật phòng ngự bị động trong các căn cứ địa cố định.",
+              "Nghệ thuật chỉ dựa vào ưu thế tuyệt đối về vũ khí hiện đại."
+            ],
+            ans: 0,
+            exp: "[Thông hiểu] SGK trang 60: Đó là nghệ thuật toàn dân đánh giặc, nghệ thuật tiến công chủ động, kiên quyết, mưu trí, sáng tạo."
+          },
+          {
+            q: "Vì sao chiến lược “bảo vệ Tổ quốc từ sớm, từ xa” lại đặc biệt quan trọng trong bối cảnh hiện nay?",
+            opts: [
+              "Giúp chủ động phòng ngừa, ngăn chặn sớm các nguy cơ xung đột, giữ vững môi trường hoà bình, ổn định để phát triển đất nước.",
+              "Giúp Việt Nam có thể chủ động tiến hành chiến tranh ở ngoài biên giới.",
+              "Giúp giảm bớt hoàn toàn nhu cầu xây dựng thế trận quốc phòng toàn dân trong nước.",
+              "Vì các thách thức an ninh phi truyền thống không còn tồn tại trong thế kỉ XXI."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Bảo vệ Tổ quốc từ sớm, từ xa là chủ động giữ nước từ khi nước chưa nguy, phòng ngừa xung đột bằng tổng hợp sức mạnh quốc phòng – ngoại giao – kinh tế."
+          },
+          {
+            q: "Thực tiễn các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay cho thấy bài học nào là cội nguồn sức mạnh nội sinh giúp một dân tộc nhỏ chiến thắng những kẻ thù hùng mạnh?",
+            opts: [
+              "Phát huy tinh thần yêu nước và củng cố, tăng cường khối đại đoàn kết toàn dân tộc.",
+              "Chỉ dựa vào sự viện trợ quân sự từ các cường quốc bên ngoài.",
+              "Lợi thế tuyệt đối về quy mô dân số và diện tích lãnh thổ.",
+              "Sự phát triển vượt trội về công nghiệp vũ khí ngay từ năm 1945."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Tinh thần yêu nước kết hợp với khối đại đoàn kết toàn dân là cội nguồn sức mạnh nội sinh quyết định mọi thắng lợi."
+          },
+          {
+            q: "Hành động nào sau đây của học sinh THPT thể hiện đúng nhất việc vận dụng các bài học lịch sử bảo vệ Tổ quốc trong giai đoạn hiện nay?",
+            opts: [
+              "Tích cực học tập, rèn luyện đạo đức, tuân thủ pháp luật, lan toả thông tin đúng về chủ quyền biển đảo và sẵn sàng thực hiện nghĩa vụ với Tổ quốc.",
+              "Chỉ quan tâm đến kết quả thi cử, không cần tìm hiểu tình hình thời sự đất nước.",
+              "Chia sẻ các thông tin chưa kiểm chứng trên mạng xã hội về vấn đề biên giới.",
+              "Cho rằng bảo vệ Tổ quốc chỉ có ý nghĩa khi đất nước xảy ra chiến tranh."
+            ],
+            ans: 0,
+            exp: "[Vận dụng] Đây là biểu hiện thiết thực của tinh thần yêu nước và trách nhiệm công dân trẻ trong sự nghiệp xây dựng, bảo vệ Tổ quốc hiện nay."
+          }
+        ],
+        tf: [
+          {
+            stem: "Đọc đoạn tư liệu sau đây và chọn Đúng hoặc Sai cho mỗi nhận định:",
+            quote: "“Tinh thần yêu nước cũng giống như các thứ của quý. Có khi được trưng bày trong tủ kính, trong bình pha lê, rõ ràng, dễ thấy. Nhưng cũng có khi cất giấu kín đáo trong rương, trong hòm. Bổn phận của chúng ta là làm cho những thứ của quý kín đáo ấy đều được đưa ra trưng bày. Nghĩa là phải ra sức giải thích, tuyên truyền, tổ chức, lãnh đạo, làm cho tinh thần yêu nước của tất cả mọi người đều được thực hành vào công việc yêu nước, công việc kháng chiến.” (Hồ Chí Minh: Toàn tập, Tập 7, NXB Chính trị quốc gia, 2011, tr. 38 – 39)",
+            items: [
+              { text: "Chủ tịch Hồ Chí Minh ví tinh thần yêu nước giống như các thứ của quý, có khi biểu hiện rõ ràng, có khi tiềm ẩn kín đáo.", ans: true, exp: "[Nhận biết] Đúng. Nội dung được nêu trực tiếp trong đoạn tư liệu." },
+              { text: "Để tinh thần yêu nước được thực hành vào thực tiễn, cần phải giải thích, tuyên truyền, tổ chức và lãnh đạo.", ans: true, exp: "[Nhận biết] Đúng. Đây là bổn phận mà Chủ tịch Hồ Chí Minh chỉ rõ." },
+              { text: "Tư liệu trên khẳng định tinh thần yêu nước chỉ phát huy tác dụng trong thời chiến, không cần thiết trong thời bình.", ans: false, exp: "[Thông hiểu] Sai. Ngày nay trong bối cảnh đổi mới và hội nhập, vẫn cần đẩy mạnh giáo dục để phát huy tinh thần yêu nước vào xây dựng và bảo vệ Tổ quốc." },
+              { text: "Trong bối cảnh toàn cầu hoá hiện nay, việc giáo dục chính trị tư tưởng, đạo đức, lối sống cho thế hệ trẻ là cách thiết thực để vận dụng tư tưởng trên.", ans: true, exp: "[Vận dụng] Đúng. Đây là giá trị thực tiễn của bài học phát huy tinh thần yêu nước hiện nay." }
+            ]
+          },
+          {
+            stem: "Đọc đoạn tư liệu tổng hợp về các bài học lịch sử (1945 – nay) sau đây và chọn Đúng hoặc Sai:",
+            quote: "“Kết hợp sức mạnh dân tộc với sức mạnh thời đại là một trong những bài học lớn, xuyên suốt trong quá trình đấu tranh giành độc lập dân tộc, bảo vệ và xây dựng đất nước, trong đó, sức mạnh dân tộc là yếu tố quyết định. Các cuộc kháng chiến bảo vệ Tổ quốc cũng cho thấy cần kết hợp chặt chẽ hai nhiệm vụ chiến lược: xây dựng và bảo vệ Tổ quốc... Trong bối cảnh cách mạng khoa học – công nghệ hiện nay, nghệ thuật quân sự Việt Nam cần tiếp tục phát triển ở trình độ khoa học cao đồng thời xây dựng thế trận quốc phòng toàn dân và có chiến lược bảo vệ Tổ quốc từ sớm, từ xa.” (SGK Lịch sử 12, Kết nối tri thức, tr. 59 – 60)",
+            items: [
+              { text: "Trong bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh dân tộc giữ vai trò quyết định.", ans: true, exp: "[Nhận biết] Đúng. Nội lực của dân tộc luôn là yếu tố quyết định." },
+              { text: "Xây dựng Tổ quốc và bảo vệ Tổ quốc là hai nhiệm vụ chiến lược cần được kết hợp chặt chẽ với nhau.", ans: true, exp: "[Nhận biết] Đúng. Hai nhiệm vụ này tác động qua lại và hỗ trợ nhau." },
+              { text: "Trong thời đại cách mạng khoa học – công nghệ, nghệ thuật quân sự Việt Nam không cần thay đổi mà chỉ cần giữ nguyên phương thức truyền thống.", ans: false, exp: "[Thông hiểu] Sai. Cần phát triển nghệ thuật quân sự ở trình độ khoa học cao gắn với thế trận quốc phòng toàn dân." },
+              { text: "Chiến lược ‘bảo vệ Tổ quốc từ sớm, từ xa’ thể hiện tư duy chủ động giữ nước từ khi nước chưa nguy trong điều kiện hội nhập quốc tế hiện nay.", ans: true, exp: "[Vận dụng] Đúng. Đây là bước phát triển sáng tạo bài học lịch sử vào thực tiễn bảo vệ Tổ quốc ngày nay." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const sectionState = {};
+    let examState = null;
+    let examTimerInterval = null;
+    let examRemainingSeconds = 40 * 60;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.className = "toast-box show" + (isError ? " error" : "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast-box";
+      }, 3400);
+    }
+
+    // ---------- TIỆN ÍCH CỠ CHỮ ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- PHÓNG TO SƠ ĐỒ SVG ----------
+    let currentZoom = 1;
+    function openZoom(svgId, title) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      document.getElementById("zoomTitle").textContent = title;
+      const container = document.getElementById("zoomContainer");
+      container.innerHTML = "";
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("onclick");
+      clone.style.cursor = "default";
+      container.appendChild(clone);
+      currentZoom = 1;
+      container.style.transform = "scale(1)";
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function zoomDiagram(delta) {
+      if (delta === 0) currentZoom = 1;
+      else currentZoom = Math.min(2.2, Math.max(0.6, Math.round((currentZoom + delta) * 10) / 10));
+      document.getElementById("zoomContainer").style.transform = `scale(${currentZoom})`;
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
+    // ---------- LƯU THÔNG TIN HỌC SINH (localStorage) ----------
+    function loadStudentInfo() {
+      const savedName = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const savedClass = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = savedName;
+      document.getElementById("studentClass").value = savedClass;
+      if (savedName && savedClass) {
+        document.getElementById("saveStatus").textContent = `✅ Đã tự động điền thông tin: ${savedName} – Lớp ${savedClass}`;
+      }
+      refreshProgressUI();
+    }
+
+    function saveStudentInfo(showFeedback) {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      if (!name || !cls) {
+        if (showFeedback) {
+          document.getElementById("saveStatus").style.color = "#dc2626";
+          document.getElementById("saveStatus").textContent = "⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!";
+          showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", true);
+        }
+        return false;
+      }
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+      if (showFeedback) {
+        document.getElementById("saveStatus").style.color = "#15803d";
+        document.getElementById("saveStatus").textContent = `✅ Đã lưu: ${name} – Lớp ${cls}`;
+        showToast("Đã lưu thông tin học sinh!");
+      }
+      return true;
+    }
+
+    function refreshProgressUI() {
+      QUIZ_DATA.forEach(sec => {
+        const saved = localStorage.getItem(`su12_bai9_score_${sec.id}`);
+        const progEl = document.getElementById(`prog-${sec.id}`);
+        const scoreEl = document.getElementById(`score-${sec.id}`);
+        if (saved !== null) {
+          progEl.classList.add("done");
+          scoreEl.textContent = `${saved} / 10 đ`;
+        }
+      });
+      const savedExam = localStorage.getItem("su12_bai9_score_exam");
+      if (savedExam !== null) {
+        document.getElementById("prog-exam").classList.add("done");
+        document.getElementById("score-exam").textContent = `${savedExam} / 10 đ`;
+      }
+    }
+
+    // ---------- XÁO TRỘN NGẪU NHIÊN (Fisher-Yates) ----------
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleMcq(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      return { q: item.q, opts: shuffleArray(indexed), exp: item.exp };
+    }
+
+    function cloneTf(item) {
+      return {
+        stem: item.stem,
+        quote: item.quote,
+        items: item.items.map(it => ({ ...it }))
+      };
+    }
+
+    // ---------- A. LUYỆN TẬP TỪNG MỤC (12 TN = 6,0đ + 2 Đ/S = 4,0đ) ----------
+    function prepareSectionState(sec, shuffleQuestions) {
+      let mcqList = sec.mcq.map(cloneAndShuffleMcq);
+      if (shuffleQuestions) mcqList = shuffleArray(mcqList);
+
+      let tfList = sec.tf.map(cloneTf);
+      if (shuffleQuestions) tfList = shuffleArray(tfList);
+
+      sectionState[sec.id] = {
+        meta: sec,
+        mcq: mcqList,
+        tf: tfList,
+        submitted: false
+      };
+    }
+
+    function renderSectionQuiz(secId) {
+      const st = sectionState[secId];
+      const container = document.getElementById(`quiz-${secId}`);
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu – 0,5 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      st.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="${secId}-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="${secId}_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="${secId}-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (2 câu – 1 ý: 0,2đ; 2 ý: 0,5đ; 3 ý: 1,0đ; 4 ý: 2,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      st.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="${secId}-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="${secId}-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="${secId}_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="${secId}-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="${secId}-btn-submit" onclick="submitSection('${secId}')">✅ Nộp bài Mục ${st.meta.num}</button>
+          <button type="button" class="btn-secondary" onclick="retrySection('${secId}')">🔄 Làm lại &amp; Trộn đề Mục ${st.meta.num}</button>
+        </div>
+        <div class="result-box" id="${secId}-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitSection(secId) {
+      const st = sectionState[secId];
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentClass = document.getElementById("studentClass").value.trim();
+
+      // Phần I: 12 câu * 0.5 = 6.0đ
+      let mcqRight = 0;
+      st.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="${secId}_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`${secId}-mcq-${idx}`);
+        const expEl = document.getElementById(`${secId}-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="${secId}_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`${secId}-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`${secId}-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.5 * 100) / 100;
+
+      // Phần II: 2 câu * max 2.0đ = 4.0đ (0, 0.2, 0.5, 1.0, 2.0)
+      const tfScaleSection = [0, 0.2, 0.5, 1.0, 2.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      st.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="${secId}_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`${secId}-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`${secId}-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="${secId}_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleSection[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`${secId}-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      st.submitted = true;
+      document.getElementById(`${secId}-btn-submit`).disabled = true;
+
+      localStorage.setItem(`su12_bai9_score_${secId}`, totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      let feedback = "Em hãy đọc lại phần tóm tắt lý thuyết và bấm 'Làm lại & Trộn đề' để củng cố kiến thức nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã nắm rất vững kiến thức mục này theo chuẩn đề thi tốt nghiệp!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem kĩ phần giải thích các câu sai để đạt điểm tuyệt đối nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các từ khóa và thử làm lại lần nữa nhé.";
+
+      const resBox = document.getElementById(`${secId}-result`);
+      resBox.innerHTML = `
+        <div class="result-score-big">🎯 Điểm Mục ${st.meta.num}: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/12 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/8 ý (${scoreP2.toFixed(2)} đ)</span>
+        </div>
+        <div class="sync-msg" id="${secId}-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: st.meta.sheetLabel,
+        section: st.meta.sheetLabel,
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, `${secId}-sync`);
+    }
+
+    function retrySection(secId) {
+      const sec = QUIZ_DATA.find(s => s.id === secId);
+      if (!sec) return;
+      prepareSectionState(sec, true);
+      renderSectionQuiz(secId);
+      document.getElementById(`quiz-${secId}`).scrollIntoView({ behavior: "smooth" });
+      showToast(`Đã trộn lại đề Mục ${sec.num}!`);
+    }
+
+    // ---------- B. BÀI KIỂM TRA CHUNG CUỐI BÀI (40 PHÚT • 24 TN + 4 Đ/S) ----------
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examRemainingSeconds / 60)).padStart(2, "0");
+      const secs = String(examRemainingSeconds % 60).padStart(2, "0");
+      const text = `⏱️ ${mins}:${secs}`;
+      const badge = document.getElementById("examTimerBadge");
+      const floatEl = document.getElementById("floatingTimer");
+      if (badge) {
+        badge.textContent = text;
+        badge.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+      if (floatEl) {
+        floatEl.textContent = text;
+        floatEl.classList.toggle("urgent", examRemainingSeconds <= 300);
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(examTimerInterval);
+      examRemainingSeconds = 40 * 60;
+      document.getElementById("floatingTimer").classList.add("show");
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examRemainingSeconds--;
+        updateExamTimerUI();
+        if (examRemainingSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 40 phút! Hệ thống tự động nộp bài Kiểm tra chung.", true);
+          if (examState && !examState.submitted) {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function prepareExamState() {
+      // Rút ngẫu nhiên 6 câu từ mỗi mục × 4 mục = 24 câu TN
+      let pickedMcq = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffled = shuffleArray(sec.mcq);
+        pickedMcq = pickedMcq.concat(shuffled.slice(0, 6).map(cloneAndShuffleMcq));
+      });
+      pickedMcq = shuffleArray(pickedMcq);
+
+      // Rút ngẫu nhiên 1 câu Đúng/Sai từ mỗi mục × 4 mục = 4 câu Đ/S
+      let pickedTf = [];
+      QUIZ_DATA.forEach(sec => {
+        const shuffledTf = shuffleArray(sec.tf);
+        pickedTf.push(cloneTf(shuffledTf[0]));
+      });
+      pickedTf = shuffleArray(pickedTf);
+
+      examState = {
+        mcq: pickedMcq,
+        tf: pickedTf,
+        submitted: false
+      };
+    }
+
+    function startExam() {
+      if (!saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi bắt đầu!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+      prepareExamState();
+      document.getElementById("examStartScreen").classList.add("hidden");
+      const container = document.getElementById("quiz-exam");
+      container.classList.remove("hidden");
+      renderExamQuiz();
+      startCountdown();
+      showToast("Đã bắt đầu tính giờ 40 phút cho Bài kiểm tra chung!");
+    }
+
+    function renderExamQuiz() {
+      const container = document.getElementById("quiz-exam");
+      const letters = ["A", "B", "C", "D"];
+      const subLetters = ["a", "b", "c", "d"];
+
+      let html = `
+        <div class="quiz-divider navy">
+          <span>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (24 câu – 0,25 điểm/câu)</span>
+          <span class="pts-tag">6,0 điểm</span>
+        </div>
+      `;
+
+      examState.mcq.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-mcq-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oi) => `
+                <label class="opt-label" id="exam-mcq-${idx}-opt-${oi}">
+                  <input type="radio" name="exam_mcq_${idx}" value="${oi}" />
+                  <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="explain-box" id="exam-mcq-exp-${idx}">
+              <strong>Giải thích:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-divider navy">
+          <span>PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</span>
+          <span class="pts-tag">4,0 điểm</span>
+        </div>
+      `;
+
+      examState.tf.forEach((item, idx) => {
+        html += `
+          <div class="q-card" id="exam-tf-${idx}">
+            <div class="q-text"><span class="q-num">Câu ${idx + 1}.</span> ${item.stem}</div>
+            ${item.quote ? `<div class="quote-box">${item.quote}</div>` : ""}
+            ${item.items.map((sub, si) => `
+              <div class="tf-item" id="exam-tf-${idx}-sub-${si}">
+                <div class="tf-row">
+                  <div class="tf-text"><strong>${subLetters[si]})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="true" /> Đúng
+                    </label>
+                    <label class="tf-choice">
+                      <input type="radio" name="exam_tf_${idx}_${si}" value="false" /> Sai
+                    </label>
+                  </div>
+                </div>
+                <div class="explain-box" id="exam-tf-exp-${idx}-${si}">${sub.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="quiz-actions">
+          <button type="button" class="btn-navy" id="exam-btn-submit" onclick="submitExam(false)">✅ Nộp bài Kiểm tra chung</button>
+          <button type="button" class="btn-secondary" onclick="retryExam()">🔄 Làm lại &amp; Tạo đề mới</button>
+        </div>
+        <div class="result-box" id="exam-result"></div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function submitExam(isAuto) {
+      if (!isAuto && !saveStudentInfo(false)) {
+        showToast("Em hãy nhập đầy đủ Họ và tên và Lớp ở đầu trang trước khi nộp bài nhé!", true);
+        document.getElementById("studentCard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      clearInterval(examTimerInterval);
+      document.getElementById("floatingTimer").classList.remove("show");
+
+      const studentName = document.getElementById("studentName").value.trim() || "Chưa nhập tên";
+      const studentClass = document.getElementById("studentClass").value.trim() || "Chưa nhập lớp";
+
+      // Phần I: 24 câu * 0.25 = 6.0đ
+      let mcqRight = 0;
+      examState.mcq.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="exam_mcq_${idx}"]:checked`);
+        const card = document.getElementById(`exam-mcq-${idx}`);
+        const expEl = document.getElementById(`exam-mcq-exp-${idx}`);
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+
+        document.querySelectorAll(`input[name="exam_mcq_${idx}"]`).forEach(el => el.disabled = true);
+        document.getElementById(`exam-mcq-${idx}-opt-${correctIdx}`).classList.add("opt-correct");
+
+        if (chosen && parseInt(chosen.value, 10) === correctIdx) {
+          mcqRight++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) {
+            document.getElementById(`exam-mcq-${idx}-opt-${chosen.value}`).classList.add("opt-wrong");
+          }
+        }
+        expEl.classList.add("show");
+      });
+      const scoreP1 = Math.round(mcqRight * 0.25 * 100) / 100;
+
+      // Phần II: 4 câu * max 1.0đ = 4.0đ (chuẩn Bộ GD&ĐT: 0 - 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScaleExam = [0, 0.1, 0.25, 0.5, 1.0];
+      let scoreP2 = 0;
+      let tfSubRightTotal = 0;
+      examState.tf.forEach((item, idx) => {
+        let subRight = 0;
+        item.items.forEach((sub, si) => {
+          const chosen = document.querySelector(`input[name="exam_tf_${idx}_${si}"]:checked`);
+          const subBox = document.getElementById(`exam-tf-${idx}-sub-${si}`);
+          const expEl = document.getElementById(`exam-tf-exp-${idx}-${si}`);
+
+          document.querySelectorAll(`input[name="exam_tf_${idx}_${si}"]`).forEach(el => el.disabled = true);
+
+          if (chosen && (chosen.value === "true") === sub.ans) {
+            subRight++;
+            tfSubRightTotal++;
+            subBox.classList.add("tf-right");
+          } else {
+            subBox.classList.add("tf-wrong");
+          }
+          expEl.classList.add("show");
+        });
+        scoreP2 = Math.round((scoreP2 + tfScaleExam[subRight]) * 100) / 100;
+
+        const card = document.getElementById(`exam-tf-${idx}`);
+        if (subRight === 4) card.classList.add("correct");
+        else if (subRight === 0) card.classList.add("wrong");
+        else card.classList.add("partial");
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2) * 100) / 100;
+      examState.submitted = true;
+      document.getElementById("exam-btn-submit").disabled = true;
+
+      localStorage.setItem("su12_bai9_score_exam", totalScore.toFixed(2).replace(/\.00$/, ""));
+      refreshProgressUI();
+
+      const elapsed = 40 * 60 - examRemainingSeconds;
+      const eMin = String(Math.floor(elapsed / 60)).padStart(2, "0");
+      const eSec = String(elapsed % 60).padStart(2, "0");
+
+      let feedback = "Em hãy xem kĩ phần giải thích từng câu và bấm 'Làm lại & Tạo đề mới' để rèn luyện thêm nhé!";
+      if (totalScore >= 8.5) feedback = "Xuất sắc! Em đã hoàn toàn làm chủ kiến thức Bài 9 theo chuẩn đề thi tốt nghiệp THPT!";
+      else if (totalScore >= 6.5) feedback = "Khá tốt! Em xem lại các câu vận dụng và Đúng/Sai để nâng điểm lên mức giỏi nhé.";
+      else if (totalScore >= 5) feedback = "Đạt yêu cầu! Em ôn lại các sơ đồ tư duy rồi thử làm đề mới nhé.";
+
+      const resBox = document.getElementById("exam-result");
+      resBox.innerHTML = `
+        <div class="result-score-big" style="color: #0f294a;">🏆 Điểm Kiểm tra chung Bài 9: ${totalScore.toFixed(2)} / 10 điểm</div>
+        <div>${feedback}</div>
+        <div class="result-breakdown">
+          <span class="result-pill">Phần I: ${mcqRight}/24 câu (${scoreP1.toFixed(2)} đ)</span>
+          <span class="result-pill">Phần II: ${tfSubRightTotal}/16 ý (${scoreP2.toFixed(2)} đ)</span>
+          <span class="result-pill">Thời gian: ${eMin}:${eSec}</span>
+        </div>
+        <div class="sync-msg" id="exam-sync">⏳ Đang gửi điểm về bảng theo dõi của giáo viên...</div>
+      `;
+      resBox.classList.add("show");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      sendScoreToSheet({
+        sheetName: SHEET_NAME,
+        hoTen: studentName,
+        name: studentName,
+        lop: studentClass,
+        className: studentClass,
+        baiHoc: LESSON_NAME,
+        lesson: SHEET_NAME,
+        muc: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        section: "Kiểm tra chung (24 TN + 4 Đ/S)",
+        diemP1: scoreP1.toFixed(2),
+        diemP2: scoreP2.toFixed(2),
+        diem: totalScore.toFixed(2),
+        score: totalScore.toFixed(2),
+        tongDiem: totalScore.toFixed(2),
+        thoiGian: new Date().toLocaleString("vi-VN")
+      }, "exam-sync");
+    }
+
+    function retryExam() {
+      prepareExamState();
+      renderExamQuiz();
+      startCountdown();
+      document.getElementById("kiemtrachung").scrollIntoView({ behavior: "smooth" });
+      showToast("Đã tạo bộ đề Kiểm tra chung mới (40 phút)!");
+    }
+
+    // ---------- GỬI ĐIỂM GOOGLE APPS SCRIPT ----------
+    function sendScoreToSheet(payload, statusElId) {
+      const statusEl = document.getElementById(statusElId);
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.style.color = "#15803d";
+          statusEl.textContent = "✅ Đã gửi kết quả thành công lên hệ thống theo dõi!";
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.style.color = "#d97706";
+          statusEl.textContent = "⚠️ Chưa gửi được trực tuyến (kiểm tra mạng), nhưng điểm đã được lưu trên máy của em.";
+        }
+      });
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      QUIZ_DATA.forEach(sec => {
+        prepareSectionState(sec, false);
+        renderSectionQuiz(sec.id);
+      });
+    });
+  </script>
+</body>
+</html>
