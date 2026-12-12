@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn tập Lịch sử 12 – Kết nối tri thức | Trường Trung cấp Kỹ thuật Vân Phong</title>
+  <style>
+    :root {
+      --navy-900: #0f294a;
+      --navy-800: #1e3a8a;
+      --navy-50: #eff6ff;
+      --crimson: #b91c1c;
+      --crimson-dark: #991b1b;
+      --crimson-soft: #fef2f2;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       THANH CÔNG CỤ CỐ ĐỊNH TRÊN CÙNG (STICKY TOPBAR)
+    ========================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 41, 74, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35);
+      flex-shrink: 0;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-font {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-font:hover,
+    .btn-font:active {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* =========================================================
+       KHUNG CHỨA CHÍNH
+    ========================================================== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* =========================================================
+       BANNER ĐẦU TRANG (HERO)
+    ========================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 58%, var(--crimson-dark) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 41, 74, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-school {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .hero-desc {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fde68a;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       THẺ CHUNG (CARD) & FORM HỌC SINH
+    ========================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1fr 160px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    }
+
+    .btn-save {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      min-height: 44px;
+    }
+
+    .btn-save:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-save:active {
+      transform: scale(0.98);
+    }
+
+    .save-status {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 1.25em;
+      color: var(--green);
+    }
+
+    /* =========================================================
+       TÌM KIẾM & BỘ LỌC CHỦ ĐỀ (PILLS CUỘN NGANG)
+    ========================================================== */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: flex;
+    }
+
+    .pills-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--navy-800);
+      color: var(--navy-800);
+    }
+
+    .pill-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       DANH SÁCH CHỦ ĐỀ & THẺ BÀI HỌC
+    ========================================================== */
+    .topic-group {
+      margin-bottom: 22px;
+    }
+
+    .topic-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--navy-900), var(--navy-800));
+      color: #ffffff;
+      border-radius: 12px;
+      border-left: 5px solid var(--gold);
+    }
+
+    .topic-num {
+      background: var(--gold);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .lesson-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 41, 74, 0.1);
+      border-color: var(--navy-800);
+    }
+
+    .lesson-card.is-ready {
+      border-color: #22c55e;
+      border-width: 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .lesson-card.is-ready:hover {
+      border-color: var(--green);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.14);
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid #fecaca;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ready {
+      background: #dcfce7;
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-soon {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .lesson-name {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #0f172a;
+    }
+
+    .lesson-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.82rem;
+    }
+
+    .progress-pill {
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .progress-pill.has-score {
+      color: var(--navy-800);
+      background: var(--navy-50);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .lesson-arrow {
+      font-weight: 800;
+      color: var(--crimson);
+      font-size: 0.84rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    /* =========================================================
+       THÔNG BÁO NỔI (TOAST) & FOOTER
+    ========================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      max-width: 92%;
+      width: 360px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      background: var(--navy-900);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .toast.error {
+      background: var(--crimson);
+    }
+
+    .toast.success {
+      background: var(--green);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH CÔNG CỤ CỐ ĐỊNH -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>LỊCH SỬ 12 • KNTT</span>
+      </a>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" class="btn-font" onclick="changeFont(-0.1)" title="Giảm cỡ chữ">A-</button>
+        <button type="button" class="btn-font" onclick="resetFont()" title="Cỡ chữ mặc định">A</button>
+        <button type="button" class="btn-font" onclick="changeFont(0.1)" title="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- THÔNG BÁO NỔI -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- BANNER ĐẦU TRANG (HERO) -->
+    <header class="hero">
+      <div class="hero-school">TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG</div>
+      <h1>ÔN TẬP LỊCH SỬ 12 – KẾT NỐI TRI THỨC</h1>
+      <p class="hero-desc">
+        Hệ thống tóm tắt lý thuyết bằng sơ đồ tư duy và luyện tập trắc nghiệm chuẩn cấu trúc mới (4 – 2 – 4), tự động lưu điểm.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Chủ đề SGK</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">17</span>
+          <span class="stat-label">Bài học</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statCompleted">0 / 17</span>
+          <span class="stat-label">Bài đã luyện</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KHUNG THÔNG TIN HỌC SINH -->
+    <section class="card" aria-labelledby="studentTitle">
+      <h2 class="card-title" id="studentTitle">👤 Thông tin học sinh (đồng bộ tất cả các bài)</h2>
+      <div class="student-grid">
+        <div class="field">
+          <label for="studentName">Họ và tên học sinh (*)</label>
+          <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="studentClass">Lớp (*)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" />
+        </div>
+        <button type="button" class="btn-save" onclick="saveStudentInfo()">Lưu thông tin</button>
+      </div>
+      <div id="saveStatus" class="save-status"></div>
+    </section>
+
+    <!-- TÌM KIẾM & BỘ LỌC CHỦ ĐỀ -->
+    <section class="card" aria-label="Tìm kiếm và lọc bài học">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="🔍 Tìm bài học hoặc từ khóa (VD: Liên hợp quốc, ASEAN, Điện Biên Phủ, Đổi mới, Hồ Chí Minh...)"
+          oninput="handleSearch()"
+        />
+        <button type="button" id="searchClear" class="search-clear" onclick="clearSearch()" title="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="pills-wrap" id="topicPills" role="tablist" aria-label="Lọc theo chủ đề">
+        <button type="button" class="pill-btn active" data-topic="all" onclick="selectTopic('all')">Tất cả (17)</button>
+        <button type="button" class="pill-btn" data-topic="1" onclick="selectTopic('1')">Chủ đề 1</button>
+        <button type="button" class="pill-btn" data-topic="2" onclick="selectTopic('2')">Chủ đề 2</button>
+        <button type="button" class="pill-btn" data-topic="3" onclick="selectTopic('3')">Chủ đề 3</button>
+        <button type="button" class="pill-btn" data-topic="4" onclick="selectTopic('4')">Chủ đề 4</button>
+        <button type="button" class="pill-btn" data-topic="5" onclick="selectTopic('5')">Chủ đề 5</button>
+        <button type="button" class="pill-btn" data-topic="6" onclick="selectTopic('6')">Chủ đề 6</button>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH 6 CHỦ ĐỀ VÀ 17 BÀI HỌC -->
+    <section id="curriculumList" aria-label="Danh sách bài học Lịch sử 12"></section>
+
+    <div id="emptyState" class="empty-state">
+      <strong>Không tìm thấy bài học phù hợp!</strong><br />
+      Em hãy thử nhập từ khóa khác hoặc bấm chọn <em>“Tất cả (17)”</em>.
+    </div>
+
+    <footer>
+      <strong>Trường Trung cấp Kỹ thuật Vân Phong</strong> • Cổng ôn tập Lịch sử 12 (Kết nối tri thức với cuộc sống)
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH CUỐN CHIẾU CHO GIÁO VIÊN:
+    // Khi soạn xong và tải thêm bài nào lên GitHub, chỉ cần thêm số bài vào mảng dưới đây.
+    // Ví dụ: const READY_LESSONS = [1, 2, 10, 11];
+    // =========================================================================
+    const READY_LESSONS = [10];
+
+    // Dữ liệu đầy đủ 6 Chủ đề và 17 Bài học theo Mục lục SGK Lịch sử 12 (Kết nối tri thức)
+    const CURRICULUM = [
+      {
+        topicId: 1,
+        topicTitle: "Thế giới trong và sau Chiến tranh lạnh",
+        lessons: [
+          { num: 1, title: "Liên hợp quốc", keywords: "lien hop quoc un hien chuong hoa binh" },
+          { num: 2, title: "Trật tự thế giới trong Chiến tranh lạnh", keywords: "i-an-ta yalta hai cuc lien xo my chien tranh lanh" },
+          { num: 3, title: "Trật tự thế giới sau Chiến tranh lạnh", keywords: "da cuc toan cau hoa xu the phat trien" }
+        ]
+      },
+      {
+        topicId: 2,
+        topicTitle: "ASEAN: Những chặng đường lịch sử",
+        lessons: [
+          { num: 4, title: "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)", keywords: "asean bang coc dong nam a asean 5 asean 10" },
+          { num: 5, title: "Cộng đồng ASEAN: Từ ý tưởng đến hiện thực", keywords: "cong dong asean ba tru cot apsc aec ascc" }
+        ]
+      },
+      {
+        topicId: 3,
+        topicTitle: "Cách mạng tháng Tám năm 1945, chiến tranh giải phóng dân tộc và chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam (từ tháng 8 năm 1945 đến nay)",
+        lessons: [
+          { num: 6, title: "Cách mạng tháng Tám năm 1945", keywords: "cach mang thang tam 1945 tan trao tuyen ngon doc lap" },
+          { num: 7, title: "Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)", keywords: "khang chien chong phap dien bien phu viet bac bien gioi gio-ne-vo" },
+          { num: 8, title: "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)", keywords: "khang chien chong my dong khoi mau than pari ho chi minh 1975" },
+          { num: 9, title: "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay. Một số bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay", keywords: "bao ve to quoc bien gioi tay nam phia bac bien dong hoang sa truong sa bai hoc lich su" }
+        ]
+      },
+      {
+        topicId: 4,
+        topicTitle: "Công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+        lessons: [
+          { num: 10, title: "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay", keywords: "doi moi 1986 dai hoi vi viii x cong nghiep hoa hien dai hoa hoi nhap" },
+          { num: 11, title: "Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay", keywords: "thanh tuu doi moi gdp kinh te chinh tri van hoa xa hoi bai hoc" }
+        ]
+      },
+      {
+        topicId: 5,
+        topicTitle: "Lịch sử đối ngoại của Việt Nam thời cận – hiện đại",
+        lessons: [
+          { num: 12, title: "Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến Cách mạng tháng Tám năm 1945)", keywords: "doi ngoai phan boi chau phan chau trinh nguyen ai quoc dong du viet minh" },
+          { num: 13, title: "Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp (1945 – 1954) và kháng chiến chống Mỹ (1954 – 1975)", keywords: "doi ngoai hiep dinh so bo tam uoc gio-ne-vo pa-ri" },
+          { num: 14, title: "Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay", keywords: "doi ngoai 1975 lien hop quoc asean wto hoi nhap quoc te" }
+        ]
+      },
+      {
+        topicId: 6,
+        topicTitle: "Hồ Chí Minh trong lịch sử Việt Nam",
+        lessons: [
+          { num: 15, title: "Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", keywords: "ho chi minh tieu su nghe an kim lien ben nha rong" },
+          { num: 16, title: "Hồ Chí Minh – Anh hùng giải phóng dân tộc", keywords: "ho chi minh tim duong cuu nuoc sang lap dang viet minh anh hung giai phong dan toc" },
+          { num: 17, title: "Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam", keywords: "dau an ho chi minh unesco danh nhan van hoa tu tuong dao duc phong cach" }
+        ]
+      }
+    ];
+
+    let activeTopic = "all";
+    let searchQuery = "";
+    let toastTimer = null;
+
+    // ---------- THÔNG BÁO NỔI (TOAST) ----------
+    function showToast(message, type = "success") {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.className = "toast";
+      }, 3000);
+    }
+
+    // ---------- ĐIỀU CHỈNH CỠ CHỮ (LƯU localStorage) ----------
+    let fontScale = parseFloat(localStorage.getItem("su12_font_scale") || "1");
+    function applyFont() {
+      fontScale = Math.min(1.4, Math.max(0.85, Math.round(fontScale * 10) / 10));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("su12_font_scale", fontScale);
+    }
+    function changeFont(delta) {
+      fontScale += delta;
+      applyFont();
+    }
+    function resetFont() {
+      fontScale = 1;
+      applyFont();
+    }
+
+    // ---------- ĐỒNG BỘ THÔNG TIN HỌC SINH ----------
+    function loadStudentInfo() {
+      const name = localStorage.getItem("su12_student_name") || localStorage.getItem("studentName") || "";
+      const cls = localStorage.getItem("su12_student_class") || localStorage.getItem("studentClass") || "";
+      document.getElementById("studentName").value = name;
+      document.getElementById("studentClass").value = cls;
+      if (name && cls) {
+        const statusEl = document.getElementById("saveStatus");
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = `✅ Xin chào ${name} – Lớp ${cls} (đã tự động đồng bộ với các bài học).`;
+      }
+    }
+
+    function saveStudentInfo() {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const statusEl = document.getElementById("saveStatus");
+
+      if (!name || !cls) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "⚠️ Em vui lòng nhập đầy đủ Họ và tên và Lớp trước khi lưu!";
+        showToast("Vui lòng nhập đầy đủ Họ tên và Lớp!", "error");
+        return;
+      }
+
+      localStorage.setItem("su12_student_name", name);
+      localStorage.setItem("su12_student_class", cls);
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("studentClass", cls);
+
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = `✅ Đã lưu thành công: ${name} – Lớp ${cls}. Thông tin sẽ tự động điền khi em mở các bài học!`;
+      showToast("Đã lưu thông tin học sinh thành công!", "success");
+    }
+
+    // ---------- ĐỌC TIẾN ĐỘ ĐIỂM TỪ localStorage ----------
+    function getLessonProgress(lessonNum) {
+      const prefix = `su12_bai${lessonNum}_score_`;
+      const scores = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith(prefix)) {
+            const val = parseFloat(localStorage.getItem(key));
+            if (!isNaN(val)) scores.push(val);
+          }
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn storage
+      }
+      if (scores.length === 0) return null;
+      const avg = scores.reduce((sum, v) => sum + v, 0) / scores.length;
+      return {
+        count: scores.length,
+        avg: Math.round(avg * 100) / 100
+      };
+    }
+
+    // ---------- CHUẨN HÓA TIẾNG VIỆT KHÔNG DẤU ĐỂ TÌM KIẾM NHANH ----------
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
+
+    // ---------- LỌC & TÌM KIẾM ----------
+    function selectTopic(topicId) {
+      activeTopic = String(topicId);
+      document.querySelectorAll("#topicPills .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.topic === activeTopic);
+      });
+      renderCurriculum();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById("searchInput");
+      searchQuery = input.value;
+      document.getElementById("searchClear").classList.toggle("show", searchQuery.trim().length > 0);
+      renderCurriculum();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      searchQuery = "";
+      document.getElementById("searchClear").classList.remove("show");
+      renderCurriculum();
+    }
+
+    // ---------- HIỂN THỊ DANH SÁCH CHỦ ĐỀ & BÀI HỌC ----------
+    function renderCurriculum() {
+      const container = document.getElementById("curriculumList");
+      const emptyEl = document.getElementById("emptyState");
+      const normQuery = normalizeText(searchQuery);
+
+      let html = "";
+      let visibleCount = 0;
+      let totalCompletedLessons = 0;
+
+      // Tính tổng số bài học sinh đã có điểm trên toàn bộ 17 bài
+      for (let n = 1; n <= 17; n++) {
+        if (getLessonProgress(n) !== null) totalCompletedLessons++;
+      }
+      document.getElementById("statCompleted").textContent = `${totalCompletedLessons} / 17`;
+
+      CURRICULUM.forEach(group => {
+        if (activeTopic !== "all" && String(group.topicId) !== activeTopic) return;
+
+        const matchedLessons = group.lessons.filter(lesson => {
+          if (!normQuery) return true;
+          const haystack = normalizeText(`bai ${lesson.num} ${lesson.title} ${lesson.keywords} chu de ${group.topicId} ${group.topicTitle}`);
+          return haystack.includes(normQuery);
+        });
+
+        if (matchedLessons.length === 0) return;
+
+        visibleCount += matchedLessons.length;
+
+        html += `
+          <div class="topic-group">
+            <div class="topic-header">
+              <span class="topic-num">CHỦ ĐỀ ${group.topicId}</span>
+              <h2 class="topic-title">${group.topicTitle}</h2>
+            </div>
+            <div class="lessons-grid">
+              ${matchedLessons.map(lesson => {
+                const isReady = READY_LESSONS.includes(lesson.num);
+                const prog = getLessonProgress(lesson.num);
+                const progHtml = prog
+                  ? `<span class="progress-pill has-score">📊 Đã làm ${prog.count} mục • TB ${prog.avg} đ</span>`
+                  : `<span class="progress-pill">Chưa làm bài</span>`;
+
+                return `
+                  <a href="bai${lesson.num}.html" class="lesson-card ${isReady ? "is-ready" : ""}">
+                    <div>
+                      <div class="lesson-top">
+                        <span class="lesson-tag">Bài ${lesson.num}</span>
+                        <span class="badge-status ${isReady ? "badge-ready" : "badge-soon"}">
+                          ${isReady ? "✅ Sẵn sàng học" : "⏳ Sắp mở"}
+                        </span>
+                      </div>
+                      <h3 class="lesson-name">${lesson.title}</h3>
+                    </div>
+                    <div class="lesson-footer">
+                      ${progHtml}
+                      <span class="lesson-arrow">Vào học →</span>
+                    </div>
+                  </a>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      emptyEl.classList.toggle("show", visibleCount === 0);
+    }
+
+    // ---------- KHỞI TẠO TRANG ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFont();
+      loadStudentInfo();
+      renderCurriculum();
+    });
+  </script>
+</body>
+</html>
